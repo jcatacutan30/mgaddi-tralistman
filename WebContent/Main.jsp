@@ -17,6 +17,7 @@
 		<label><%= session.getAttribute("UserType") %></label>
 	<br><br>
 	
+	
 	<a href="AddDescription.jsp" class="underline"><button type="button">Add Description</button>	</a>
 	
 </body>
