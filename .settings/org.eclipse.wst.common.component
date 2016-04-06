@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
-    <wb-module deploy-name="CMS">
+    <wb-module deploy-name="CMS-eds">
         <wb-resource deploy-path="/" source-path="/WebContent" tag="defaultRootSource"/>
         <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
-        <property name="context-root" value="CMS"/>
-        <property name="java-output-path" value="/CMS/build/classes"/>
+        <property name="context-root" value="CMS-eds"/>
+        <property name="java-output-path" value="/CMS-eds/build/classes"/>
     </wb-module>
 </project-modules>
