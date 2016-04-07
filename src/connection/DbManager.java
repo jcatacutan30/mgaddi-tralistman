@@ -31,6 +31,25 @@ public class DbManager {
 			
 		}
 	
+	public static Connection repreaderCFXb2b() 
+	{
+		conn = null;
+		ConnectionURL = "jdbc:mysql://192.168.20.168/cfxb2b_db";
+		driver = "com.mysql.jdbc.Driver";
+		
+		try {
+			Class.forName(driver).newInstance();
+			conn = DriverManager.getConnection(ConnectionURL, "repreader", "WRuxaV2Yuswe58e4");
+
+		} 
+		catch (Exception e) 
+		{
+			System.out.println(e);
+		} 
+		return conn;
+		
+	}
+	
 	public static Connection PALServerEbayRevision() 
 		{
 			conn = null;
