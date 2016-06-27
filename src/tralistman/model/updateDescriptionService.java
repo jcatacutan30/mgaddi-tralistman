@@ -1,4 +1,4 @@
-package Tralistman.model;
+package tralistman.model;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.Map;
 
-import Tralistman.config.DbConnection;
+import tralistman.config.DbConnection;
 
 public class updateDescriptionService {
 	public static PreparedStatement query = null;

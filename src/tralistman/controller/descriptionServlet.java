@@ -1,4 +1,4 @@
-package Tralistman.controller;
+package tralistman.controller;
 
 import java.io.IOException;
 import java.util.Map;
@@ -9,8 +9,8 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import Tralistman.model.descriptionModel;
-import Tralistman.model.createDescriptionService;
+import tralistman.model.descriptionModel;
+import tralistman.model.createDescriptionService;
 
 public class descriptionServlet extends HttpServlet {
 	

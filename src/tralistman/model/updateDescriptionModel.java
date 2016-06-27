@@ -1,4 +1,4 @@
-package Tralistman.model;
+package tralistman.model;
 
 public class updateDescriptionModel {
 

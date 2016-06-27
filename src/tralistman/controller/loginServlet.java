@@ -1,4 +1,4 @@
-package Tralistman.controller;
+package tralistman.controller;
 
 import java.io.IOException;
 
@@ -6,15 +6,13 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import Tralistman.model.loginModel;
-import Tralistman.model.loginService;
+import tralistman.model.loginModel;
+import tralistman.model.loginService;
 
 public class loginServlet {
 	/**
 	 * 
 	 */
-	private static final long serialVersionUID = 1L;
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException
 	{        

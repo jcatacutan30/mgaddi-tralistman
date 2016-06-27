@@ -1,4 +1,4 @@
-package Tralistman.model;
+package tralistman.model;
 
 import java.util.Map;
 

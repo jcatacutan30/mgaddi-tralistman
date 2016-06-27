@@ -1,4 +1,4 @@
-package Tralistman.model;
+package tralistman.model;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -6,7 +6,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-import Tralistman.config.DbConnection;
+import tralistman.config.DbConnection;
 
 public class loginService {
 

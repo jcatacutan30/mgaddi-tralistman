@@ -1,7 +1,7 @@
-package Tralistman.model;
+package tralistman.model;
 
 import com.ckeditor.CKEditorConfig;
-import Tralistman.config.CkEditor;
+import tralistman.config.CkEditor;
 
 public class CkEditorData {
 	public CKEditorConfig getCkDescription() {

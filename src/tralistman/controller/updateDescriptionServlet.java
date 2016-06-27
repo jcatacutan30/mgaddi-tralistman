@@ -1,4 +1,4 @@
-package Tralistman.controller;
+package tralistman.controller;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.google.gson.Gson;
 
-import Tralistman.model.updateDescriptionService;
+import tralistman.model.updateDescriptionService;
 
 public class updateDescriptionServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
