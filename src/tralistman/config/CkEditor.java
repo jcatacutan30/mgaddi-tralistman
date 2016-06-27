@@ -1,4 +1,4 @@
-package tralistman.config;
+package Tralistman.config;
 
 import java.util.ArrayList;
 import java.util.List;

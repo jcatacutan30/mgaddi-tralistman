@@ -1,7 +1,6 @@
-package tralistman.model;
+package Tralistman.model;
 
 public class loginModel {
-	
 	private String username, password,	usertype;
 	int userid = 0;
 	

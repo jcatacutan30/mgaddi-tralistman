@@ -1,11 +1,13 @@
-package tralistman.model;
+package Tralistman.model;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import tralistman.config.DbConnection;
+import java.util.Map;
 
-public class addDescriptionService {
+import Tralistman.config.DbConnection;
 
+public class createDescriptionService {
 	public static PreparedStatement query = null;
 	public static ResultSet rs = null;
 	public static Connection conn = null;
@@ -164,5 +166,22 @@ public class addDescriptionService {
 		data = data.replaceAll("  ", " ");
 		return data;
 	}
+
+	public Map<Integer, String> getBrands() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public Map<Integer, String> getProductTypes() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public Map<Integer, String> getLanguage() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
 
 }

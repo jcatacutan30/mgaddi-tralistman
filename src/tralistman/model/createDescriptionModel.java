@@ -1,18 +1,17 @@
-package tralistman.model;
+package Tralistman.model;
 
 import java.util.Map;
 
-public class addDescriptionModel {
-
+public class createDescriptionModel {
 
     private String subtitle, description, features, supplied, save;
     Map<Integer, String> brands, productType, language = null;
 
-    public addDescriptionModel() {
+    public createDescriptionModel() {
 
     }
 
-    public addDescriptionModel(Map<Integer, String> brands, Map<Integer, String> productType, Map<Integer, String> language,
+    public createDescriptionModel(Map<Integer, String> brands, Map<Integer, String> productType, Map<Integer, String> language,
             String subtitle, String description, String features, String supplied, String save) {
         this.brands = brands;
         this.productType = productType;

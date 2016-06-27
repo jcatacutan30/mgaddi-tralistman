@@ -1,15 +1,15 @@
-package tralistman.controller;
+package Tralistman.controller;
 
 import java.io.IOException;
 
 import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import tralistman.model.*;
+import Tralistman.model.loginModel;
+import Tralistman.model.loginService;
 
-public class loginServlet  extends HttpServlet{
+public class loginServlet {
 	/**
 	 * 
 	 */

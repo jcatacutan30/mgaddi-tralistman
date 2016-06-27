@@ -1,5 +1,7 @@
-package tralistman.model;
+package Tralistman.model;
+
 import java.util.Map;
+
 public class descriptionModel {
 
 

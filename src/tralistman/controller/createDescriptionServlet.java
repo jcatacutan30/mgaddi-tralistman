@@ -1,14 +1,15 @@
-package tralistman.controller;
+package Tralistman.controller;
+
 import java.io.IOException;
 import java.io.PrintWriter;
+
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import tralistman.model.addDescriptionService;
+import Tralistman.model.createDescriptionService;
 
-public class addDescriptionServlet  extends HttpServlet {
-
+public class createDescriptionServlet  extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
 	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -22,7 +23,7 @@ public class addDescriptionServlet  extends HttpServlet {
 		String Supplied = request.getParameter("txtSupplied");
 		String Save = request.getParameter("txtSave");
 		String Subtitle = request.getParameter("txtSubtitle");
-		addDescriptionService addDescService = new addDescriptionService();
+		createDescriptionServlet addDescService = new createDescriptionServlet();
 		System.out.println(BrandID);
 		System.out.println(ProductID);
 		System.out.println(LanguageID);
@@ -55,5 +56,16 @@ public class addDescriptionServlet  extends HttpServlet {
 			
 		}
 
+	}
+
+	private boolean formatDescription(String brandID, String productID, String languageID, String description,
+			String features, String supplied, String save, String subtitle) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	private boolean checkDescription(String brandID, String productID, String languageID) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 }
