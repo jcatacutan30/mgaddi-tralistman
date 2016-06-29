@@ -34,7 +34,7 @@
 	<form method="post" action="descriptionServlet">
 		<input type="submit" name="btn-addDescription" value="Add Description">
 	</form>
-	<form method="post" action="upd-description.jsp">
+	<form method="post" action="update-description.jsp">
 		<button type="submit" name="btn-updDescription">Update
 			Description</button>
 	</form>

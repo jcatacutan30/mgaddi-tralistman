@@ -27,21 +27,21 @@
 	</servlet-mapping>
 
 	<servlet>
-		<servlet-name>addDescriptionServlet</servlet-name>
-		<servlet-class>tralistman.controller.addDescriptionServlet</servlet-class>
+		<servlet-name>createDescriptionServlet</servlet-name>
+		<servlet-class>tralistman.controller.createDescriptionServlet</servlet-class>
 	</servlet>
 	<servlet-mapping>
-		<servlet-name>addDescriptionServlet</servlet-name>
-		<url-pattern>/addDescriptionServlet</url-pattern>
+		<servlet-name>createDescriptionServlet</servlet-name>
+		<url-pattern>/createDescriptionServlet</url-pattern>
 	</servlet-mapping>
 
 	<servlet>
-		<servlet-name>updDescriptionServlet</servlet-name>
-		<servlet-class>tralistman.controller.updDescriptionServlet</servlet-class>
+		<servlet-name>updateDescriptionServlet</servlet-name>
+		<servlet-class>tralistman.controller.updateDescriptionServlet</servlet-class>
 	</servlet>
 	<servlet-mapping>
-		<servlet-name>updDescriptionServlet</servlet-name>
-		<url-pattern>/updDescriptionServlet</url-pattern>
+		<servlet-name>updateDescriptionServlet</servlet-name>
+		<url-pattern>/updateDescriptionServlet</url-pattern>
 	</servlet-mapping>
 
 

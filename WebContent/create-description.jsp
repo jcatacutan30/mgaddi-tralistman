@@ -19,7 +19,7 @@
 
 THIS IS ADD DESCRIPTION
 
-    <%
+    <% 
         CkEditorData ckEditor = new CkEditorData();
     	descriptionModel data = (descriptionModel) session.getAttribute("data");
         Map<Integer, String> mapBrands = new HashMap<Integer, String>();
@@ -29,7 +29,7 @@ THIS IS ADD DESCRIPTION
         mapProductTypes = data.getProductType();
         mapLanguages = data.getLanguage();
     %>
-    <form method="post" name="frmAddDescription"  onSubmit="return DescriptionValidation()" action="addDescriptionServlet">
+    <form method="post" name="frmAddDescription"  onSubmit="return DescriptionValidation()" action="createDescriptionServlet">
 
     <label>Brands: </label>
     <select name ="cboBrands" id ="cboBrands" autofocus>

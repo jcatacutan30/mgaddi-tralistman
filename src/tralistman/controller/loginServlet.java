@@ -3,13 +3,19 @@ package tralistman.controller;
 import java.io.IOException;
 
 import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import tralistman.model.loginModel;
 import tralistman.model.loginService;
 
-public class loginServlet {
+public class loginServlet extends HttpServlet{
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * 
 	 */
@@ -40,7 +46,7 @@ public class loginServlet {
 			data.setUserid(userid);
 			data.setUsertype(usertype);	
 			request.getSession().setAttribute("data", data);
-            request.getRequestDispatcher("main-page.jsp").forward(request, response);
+            request.getRequestDispatcher("home.jsp").forward(request, response);
 		}
 		
 	}

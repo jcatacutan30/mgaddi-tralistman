@@ -4,14 +4,13 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
 <%@page import="tralistman.config.CkEditor"%>
 <%@page import="tralistman.model.CkEditorData"%>
-<%@page import="tralistman.model.descriptionModel"%>
 <%@taglib uri="http://ckeditor.com" prefix="ckeditor"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://ckeditor.com" prefix="ckeditor"%>
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<script src="includes/js/jquery-1.11.1.js" type="text/javascript"></script>
+<script src="includes/js/jquery-1.11.1.js" type="text/javascript"></script> 
 <script src="includes/js/upd-description.js"></script>
 <title>Insert title here</title>
 
@@ -23,7 +22,7 @@ THIS IS UPDATE DESCRIPTION
       %>
     <br>
     <br>    
-<form method="post" name="frmAddDescription">
+<form method="post" name="frm-updDescription" action = "updateDescriptionServlet">
     <label>Brands: </label>
     <select  id ="cboBrands" autofocus>
         <option value="0">SELECT</option>
@@ -64,6 +63,11 @@ THIS IS UPDATE DESCRIPTION
     <input style="height: 50px; width: 700px;" name="txtSave" id="txtSave">
     <br><br>
     <button type="submit" id = "btnEditDescription">UPDATE DESCRIPTION</button>
+</form>
+
+<form method="post" action="logoutServlet">
+    <button type="submit" id = "btn">LOGOUT</button>
+
 </form>
 
 

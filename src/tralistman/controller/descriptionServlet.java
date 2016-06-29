@@ -10,7 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import tralistman.model.descriptionModel;
-import tralistman.model.createDescriptionService;
+import tralistman.model.descriptionService;;
 
 public class descriptionServlet extends HttpServlet {
 	
@@ -19,7 +19,7 @@ public class descriptionServlet extends HttpServlet {
 	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 	{
 		response.setContentType("text/html");
-		createDescriptionService descService = new createDescriptionService();
+		descriptionService descService = new descriptionService();
 		Map<Integer, String> brands = new TreeMap<Integer, String>();
 		Map<Integer, String> productType = new TreeMap<Integer, String>();
 		Map<Integer, String> language = new TreeMap<Integer, String>();
@@ -27,14 +27,20 @@ public class descriptionServlet extends HttpServlet {
 		productType = descService.getProductTypes();
 		language = descService.getLanguage();
 
+		System.out.println(brands);
+
+		System.out.println(productType); 
+
+		System.out.println(productType);
+		System.out.println(language);
 		descriptionModel data = new descriptionModel();
 		request.getSession().removeAttribute("data");
 		data.setBrands(brands);
 		data.setProductType(productType);
 		data.setLanguage(language);
 		request.getSession().setAttribute("data", data);
-		request.getRequestDispatcher("add-description.jsp").forward(request, response);
+		request.getRequestDispatcher("create-description.jsp").forward(request, response);
 
 	}
-
 }
+

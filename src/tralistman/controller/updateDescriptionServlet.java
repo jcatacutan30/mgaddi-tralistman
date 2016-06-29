@@ -16,19 +16,10 @@ import tralistman.model.updateDescriptionService;
 public class updateDescriptionServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-	/*	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
+		{
 			response.setContentType("text/html");
-			PrintWriter out = response.getWriter();
 			String BrandID = request.getParameter("cboBrands");
-			Map<Integer,String> Products = new TreeMap<Integer, String>();
-			String json = null;
-			descriptionService descService = new descriptionService();
-			Products = descService.getExistingProductTypes(BrandID);
-			
-			json = new Gson().toJson(Products);
-			response.setContentType("application/json");
-	        response.getWriter().write(json);
-	        
 			String ProductID = request.getParameter("cboProductTypes");
 			String LanguageID = request.getParameter("cboLanguages");
 			String Description = request.getParameter("txtDescription");
@@ -36,7 +27,8 @@ public class updateDescriptionServlet extends HttpServlet {
 			String Supplied = request.getParameter("txtSupplied");
 			String Save = request.getParameter("txtSave");
 			String Subtitle = request.getParameter("txtSubtitle");
-			updDescriptionService updDescService = new updDescriptionService();
+			updateDescriptionService updDescService = new updateDescriptionService();
+			
 			System.out.println(BrandID);
 			System.out.println(ProductID);
 			System.out.println(LanguageID);
@@ -46,12 +38,10 @@ public class updateDescriptionServlet extends HttpServlet {
 			System.out.println(Save);
 			System.out.println(Subtitle);
 			
-			boolean updateResult = updDescService.updDescriptionTemplate(BrandID, ProductID, LanguageID, Description, Features, Supplied, Save, Subtitle);
+			updDescService.updDescriptionTemplate(BrandID, ProductID, LanguageID, Description, Features, Supplied, Save, Subtitle);
+				
 			
-			
-			
-			
-		}*/
+		}
 		
 
 		public void doGet(HttpServletRequest request,
@@ -61,12 +51,12 @@ public class updateDescriptionServlet extends HttpServlet {
 	    	String BrandID = request.getParameter("brandID");
 	    	String ProductType = request.getParameter("productType");
 	    	String language = request.getParameter("languageID");
-	    	//#
+
 	    	System.out.println("Method: " + method);
 	    	System.out.println(language);
 	    	System.out.println(BrandID);
 	    	System.out.println(ProductType);
-	    	//#
+
 	    	updateDescriptionService descService = new updateDescriptionService();
 
 	    	if(method.equals("Product type"))

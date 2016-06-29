@@ -7,6 +7,7 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import tralistman.model.createDescriptionService;
 
 public class createDescriptionServlet  extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -22,7 +23,7 @@ public class createDescriptionServlet  extends HttpServlet {
 		String Supplied = request.getParameter("txtSupplied");
 		String Save = request.getParameter("txtSave");
 		String Subtitle = request.getParameter("txtSubtitle");
-		createDescriptionServlet addDescService = new createDescriptionServlet();
+		createDescriptionService addDescService = new createDescriptionService();
 		System.out.println(BrandID);
 		System.out.println(ProductID);
 		System.out.println(LanguageID);
@@ -38,7 +39,7 @@ public class createDescriptionServlet  extends HttpServlet {
 			out.println("<script type=\"text/javascript\">");
 			out.println("alert('Description template already exists in the database!');");
 			out.println("</script>");
-			request.getRequestDispatcher("add-description.jsp").include(request, response);
+			request.getRequestDispatcher("create-description.jsp").include(request, response);
 		}
 		else
 		{			
@@ -49,22 +50,11 @@ public class createDescriptionServlet  extends HttpServlet {
 				out.println("<script type=\"text/javascript\">");
 				out.println("alert('Done adding Description template content!');");
 				out.println("</script>");
-				request.getRequestDispatcher("add-description.jsp").include(request, response);				
+				request.getRequestDispatcher("create-description.jsp").include(request, response);				
 			}
 			
 			
 		}
 
-	}
-
-	private boolean formatDescription(String brandID, String productID, String languageID, String description,
-			String features, String supplied, String save, String subtitle) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	private boolean checkDescription(String brandID, String productID, String languageID) {
-		// TODO Auto-generated method stub
-		return false;
 	}
 }
