@@ -1,0 +1,13 @@
+*.bat
+*.txt
+*.log1
+*.log
+*.csv
+test/*
+mvl/*
+build/*
+
+nbproject*
+\.idea*
+DUMP_FOLDER*
+Relist*
