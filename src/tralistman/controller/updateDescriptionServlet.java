@@ -29,17 +29,17 @@ public class updateDescriptionServlet extends HttpServlet {
 			String Subtitle = request.getParameter("txtSubtitle");
 			updateDescriptionService updDescService = new updateDescriptionService();
 			
-			System.out.println(BrandID);
-			System.out.println(ProductID);
-			System.out.println(LanguageID);
-			System.out.println(Description);
-			System.out.println(Features);
-			System.out.println(Supplied);
-			System.out.println(Save);
-			System.out.println(Subtitle);
+			System.out.println("Brand: " + BrandID);
+			System.out.println("Product type:" + ProductID);
+			System.out.println("Language: " + LanguageID);
+			System.out.println("Description: " + Description);
+			System.out.println("Features:" + Features);
+			System.out.println("Supplied: " + Supplied);
+			System.out.println("Save: " + Save);
+			System.out.println("Subtitle: " + Subtitle);
 			
-			updDescService.updDescriptionTemplate(BrandID, ProductID, LanguageID, Description, Features, Supplied, Save, Subtitle);
-				
+			updDescService.updDescriptionTemplate(BrandID, ProductID, LanguageID, Description, Features, Supplied, Save);
+			updDescService.updSubtitle(BrandID, ProductID, LanguageID, Subtitle);
 			
 		}
 		
@@ -53,9 +53,9 @@ public class updateDescriptionServlet extends HttpServlet {
 	    	String language = request.getParameter("languageID");
 
 	    	System.out.println("Method: " + method);
-	    	System.out.println(language);
-	    	System.out.println(BrandID);
-	    	System.out.println(ProductType);
+	    	System.out.println("Language: " + language);
+	    	System.out.println("Brand: " + BrandID);
+	    	System.out.println("Product Type: " + ProductType);
 
 	    	updateDescriptionService descService = new updateDescriptionService();
 

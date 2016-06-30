@@ -14,13 +14,13 @@ public class updateDescriptionService {
 	public static Connection conn = null;
 
 	public boolean updDescriptionTemplate(String BrandID, String ProductID, String LanguageID, String Description,
-			String Features, String Supplied, String Save, String Subtitle) 
+			String Features, String Supplied, String Save ) 
 	{
 		conn = DbConnection.PALServerCFXb2b();
 		try {
 			query = conn.prepareStatement("UPDATE description_template_content SET Description =" + "'" + Description
 					+ "', Features ='" + Features + "', Supplied = '" + Supplied + "',Save = '" + Save
-					+ "'+ WHERE BrandID = '" + BrandID + "' AND ProductColorID = '" + ProductID + "' AND LanguageID = '"
+					+ "' WHERE BrandID = '" + BrandID + "' AND ProductColorID = '" + ProductID + "' AND LanguageID = '"
 					+ LanguageID + "'");
 			System.out.println(query);
 			if (query.execute());
@@ -38,6 +38,31 @@ public class updateDescriptionService {
 
 		return true;
 	}
+	
+	public boolean updSubtitle(String BrandID, String ProductID, String LanguageID, String Subtitle) 
+	{
+		conn = DbConnection.PALServerCFXb2b();
+		try {
+			query = conn.prepareStatement("UPDATE subtitles SET Subtitle =" + "'" + Subtitle
+					+ "' WHERE BrandID = '" + BrandID + "' AND ProductColorID = '" + ProductID + "' AND LanguageID = '"
+					+ LanguageID + "'");
+			System.out.println(query);
+			if (query.execute());
+			{
+				System.out.println("Subtitle updated.");
+			}
+
+		} catch (Exception e) {
+			System.out.println(e);
+		}
+
+		finally {
+			DbConnection.closeDB(conn, query, rs);
+		}
+
+		return true;
+	}
+	
 	
 	public Map<Integer, String> getExistingBrands() {
 		Map<Integer, String> ExistingBrands = new HashMap<Integer, String>();

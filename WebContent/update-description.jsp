@@ -24,7 +24,7 @@ THIS IS UPDATE DESCRIPTION
     <br>    
 <form method="post" name="frm-updDescription" action = "updateDescriptionServlet">
     <label>Brands: </label>
-    <select  id ="cboBrands" autofocus>
+    <select name = "cboBrands"  id ="cboBrands" autofocus>
         <option value="0">SELECT</option>
     </select>
     <br>
