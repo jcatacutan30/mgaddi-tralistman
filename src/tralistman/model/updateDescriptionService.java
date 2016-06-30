@@ -138,6 +138,7 @@ public class updateDescriptionService {
 					"SELECT b.Description,b.Features,b.Supplied,b.Save, Subtitle FROM description_template_content b INNER JOIN Subtitles  USING (BrandID) WHERE b.BrandID = '"
 							+ brandID + "' AND b.LanguageID = '"+ languageID +"' AND b.ProductColorID = '"+ productColorID +"'");
 			rs = query.executeQuery();
+			System.out.println(query);
 			while (rs.next()) 
 			{
 				data.put(1, rs.getString("b.Description"));

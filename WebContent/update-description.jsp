@@ -1,6 +1,4 @@
-<%@page import="java.util.Map.Entry"%>
-<%@page import="java.util.Map"%>
-<%@page import="java.util.HashMap"%>
+
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
 <%@page import="tralistman.config.CkEditor"%>
 <%@page import="tralistman.model.CkEditorData"%>
