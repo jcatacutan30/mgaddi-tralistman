@@ -19,4 +19,12 @@ public class CkEditorData {
 		ckSupplied.addConfigValue("height", "150px");
 		return ckSupplied;
 	}
+	
+	public CKEditorConfig getCkSubtitle() {
+		CKEditorConfig ckSubtitle = new CKEditorConfig();
+		ckSubtitle = CkEditor.createConfig2();
+		ckSubtitle.addConfigValue("width", "700");
+		ckSubtitle.addConfigValue("height", "150px");
+		return ckSubtitle;
+	}
 }

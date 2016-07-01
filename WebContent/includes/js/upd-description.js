@@ -134,6 +134,14 @@ $(document).ready(function() {
 						{					
 							if(index == 1)
 							{
+								
+								var i = 0, strLength = value.length;
+								
+								for (i; i < strLength; i++) 
+								{
+									value = value.replace("</p>%0d%0a%0d%0a<p><span class=\"emphasize\">","<br /><br /><strong>");
+									value = value.replace("</span>","</strong>");
+								}												
 								description.setData(value);
 							}
 							else if(index == 2)
@@ -159,6 +167,7 @@ $(document).ready(function() {
 						});
 					});	
 			}
+		alert(value);
 				
 		});
 	

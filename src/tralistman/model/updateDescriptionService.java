@@ -22,10 +22,10 @@ public class updateDescriptionService {
 					+ "', Features ='" + Features + "', Supplied = '" + Supplied + "',Save = '" + Save
 					+ "' WHERE BrandID = '" + BrandID + "' AND ProductColorID = '" + ProductID + "' AND LanguageID = '"
 					+ LanguageID + "'");
-			System.out.println(query);
+			System.out.println("UPDATING DESCRIPTION: " + query);
 			if (query.execute());
 			{
-				System.out.println("Description updated.");
+				return true;
 			}
 
 		} catch (Exception e) {
@@ -36,7 +36,7 @@ public class updateDescriptionService {
 			DbConnection.closeDB(conn, query, rs);
 		}
 
-		return true;
+		return false;
 	}
 	
 	public boolean updSubtitle(String BrandID, String ProductID, String LanguageID, String Subtitle) 
@@ -49,7 +49,7 @@ public class updateDescriptionService {
 			System.out.println(query);
 			if (query.execute());
 			{
-				System.out.println("Subtitle updated.");
+				return true;
 			}
 
 		} catch (Exception e) {
@@ -60,7 +60,7 @@ public class updateDescriptionService {
 			DbConnection.closeDB(conn, query, rs);
 		}
 
-		return true;
+		return false;
 	}
 	
 	
@@ -135,17 +135,48 @@ public class updateDescriptionService {
 		conn = DbConnection.PALServerCFXb2b();
 		try {
 			query = conn.prepareStatement(
-					"SELECT b.Description,b.Features,b.Supplied,b.Save, Subtitle FROM description_template_content b INNER JOIN Subtitles  USING (BrandID) WHERE b.BrandID = '"
-							+ brandID + "' AND b.LanguageID = '"+ languageID +"' AND b.ProductColorID = '"+ productColorID +"'");
+					"SELECT Description,Features,Supplied,Save FROM description_template_content  WHERE BrandID = '"
+							+ brandID + "' AND LanguageID = '"+ languageID +"' AND ProductColorID = '"+ productColorID +"'");
+			System.out.println(query);
 			rs = query.executeQuery();
 			System.out.println(query);
 			while (rs.next()) 
 			{
-				data.put(1, rs.getString("b.Description"));
-				data.put(2, rs.getString("b.Features"));
-				data.put(3, rs.getString("b.Supplied"));
-				data.put(4, rs.getString("b.Save"));
-				data.put(5,rs.getString("Subtitle"));
+				data.put(1, rs.getString("Description"));
+				data.put(2, rs.getString("Features"));
+				data.put(3, rs.getString("Supplied"));
+				data.put(4, rs.getString("Save"));
+				
+			}
+			
+		}
+		catch (Exception e) 
+		{
+			System.out.println(e);
+		}
+
+		finally 
+		{
+			DbConnection.closeDB(conn, query, rs);
+		}
+		String subtitle = getSubtitle(brandID, productColorID, languageID);
+		data.put(5, subtitle);
+		System.out.println(data);
+		return data;
+
+	}
+	
+	public String getSubtitle(String brandID, String productColorID, String languageID) {
+		String subtitle = null;
+		conn = DbConnection.PALServerCFXb2b();
+		try {
+			query = conn.prepareStatement(
+					"SELECT Subtitle FROM subtitles  WHERE BrandID = '"+  brandID + "' AND LanguageID = '"+ languageID +"' AND ProductColorID = '"+ productColorID +"'");
+			System.out.println(query);
+			rs = query.executeQuery();
+			while (rs.next()) 
+			{
+			 subtitle = rs.getString("Subtitle");
 			}
 		}
 		catch (Exception e) 
@@ -158,13 +189,49 @@ public class updateDescriptionService {
 			DbConnection.closeDB(conn, query, rs);
 		}
 
-		System.out.println(data);
-		return data;
-
+		System.out.println(subtitle);
+		return subtitle;
 	}
 	
 	
+	public boolean decodeTemplateUpdates(String BrandID, String ProductID, String LanguageID, String Description,
+			String Features, String Supplied, String Save, String Subtitle)
+	{
+		createDescriptionService decode = new createDescriptionService();
+		updateDescriptionService upd = new updateDescriptionService();
+		
+		String sup = "</p>%0d%0a%0d%0a<p class=\"note\">";
+		String emp = "</p>%0d%0a%0d%0a<p><span class=\"emphasize\">";
+		Description = Description.replaceAll("<br /><br /><strong>", emp);
+		Description = Description.replaceAll("</strong>", "</span>");
+		Supplied = Supplied.replaceAll("<br /><br /><em>", sup);
+		Supplied = Supplied.replaceAll("<br />", "</p>%0d%0a<p>");
+		Supplied = Supplied.replaceAll("</em></p>", "</p>");
+		Description = decode.decodeTemplate(Description);		
+		Features = decode.decodeTemplate(Features);
+		Supplied = decode.decodeTemplate(Supplied);
+		Subtitle = decode.decodeTemplate(Subtitle);
+		Save = decode.decodeTemplate(Save);
+		Subtitle = Subtitle.toUpperCase();
+		
+		System.out.println("UPDATE: Brand: " + BrandID);
+		System.out.println("UPDATE: Product type:" + ProductID);
+		System.out.println("UPDATE: Language: " + LanguageID);
+		System.out.println("UPDATE: Description: " + Description);
+		System.out.println("UPDATE: Features:" + Features);
+		System.out.println("UPDATE: Supplied: " + Supplied);
+		System.out.println("UPDATE: Save: " + Save);
+		System.out.println("UPDATE: Subtitle: " + Subtitle);
+		
+		boolean updDescription = upd.updDescriptionTemplate(BrandID, ProductID, LanguageID, Description, Features, Supplied, Save);
+		boolean updateSubtitle = upd.updSubtitle(BrandID, ProductID, LanguageID, Subtitle);
+		if(updateSubtitle && updDescription)
+		{
+			System.out.println("Description updated.");
+			return true;
+		}
+				
+		return false;
+	}
 	
-	
-
 }

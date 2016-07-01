@@ -24,14 +24,16 @@ public class createDescriptionServlet  extends HttpServlet {
 		String Save = request.getParameter("txtSave");
 		String Subtitle = request.getParameter("txtSubtitle");
 		createDescriptionService addDescService = new createDescriptionService();
-		System.out.println(BrandID);
-		System.out.println(ProductID);
-		System.out.println(LanguageID);
-		System.out.println(Description);
-		System.out.println(Features);
-		System.out.println(Supplied);
-		System.out.println(Save);
-		System.out.println(Subtitle);
+		
+		System.out.println("BrandID: " + BrandID);
+		System.out.println("ProductID: " + ProductID);
+		System.out.println("LanguageID: " + LanguageID);
+		System.out.println("Description: " + Description);
+		System.out.println("Features: " + Features);
+		System.out.println("Supplied: " + Supplied);
+		System.out.println("Save: " + Save);
+		System.out.println("Subtitle: " + Subtitle);
+		
 		boolean desc = addDescService.checkDescription(BrandID, ProductID, LanguageID);
 		if (desc) {
 			response.setContentType("text/html");
@@ -50,6 +52,7 @@ public class createDescriptionServlet  extends HttpServlet {
 				out.println("<script type=\"text/javascript\">");
 				out.println("alert('Done adding Description template content!');");
 				out.println("</script>");
+				response.setCharacterEncoding("utf-8");
 				request.getRequestDispatcher("create-description.jsp").include(request, response);				
 			}
 			

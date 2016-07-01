@@ -1,6 +1,7 @@
 package tralistman.controller;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,6 +20,7 @@ public class updateDescriptionServlet extends HttpServlet {
 		public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 		{
 			response.setContentType("text/html");
+			PrintWriter out = response.getWriter();
 			String BrandID = request.getParameter("cboBrands");
 			String ProductID = request.getParameter("cboProductTypes");
 			String LanguageID = request.getParameter("cboLanguages");
@@ -38,8 +40,15 @@ public class updateDescriptionServlet extends HttpServlet {
 			System.out.println("Save: " + Save);
 			System.out.println("Subtitle: " + Subtitle);
 			
-			updDescService.updDescriptionTemplate(BrandID, ProductID, LanguageID, Description, Features, Supplied, Save);
-			updDescService.updSubtitle(BrandID, ProductID, LanguageID, Subtitle);
+			
+			boolean updateStatus = updDescService.decodeTemplateUpdates(BrandID, ProductID, LanguageID, Description, Features, Supplied, Save, Subtitle);
+			if (updateStatus) {
+				out.println("<html>");
+				out.println("<script type=\"text/javascript\">");
+				out.println("alert('Done adding Description template content!');");
+				out.println("</script>");
+				request.getRequestDispatcher("update-description.jsp").include(request, response);	
+			}
 			
 		}
 		
