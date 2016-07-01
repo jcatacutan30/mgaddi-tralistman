@@ -1,7 +1,7 @@
 <%@page import="java.util.Map.Entry"%>
 <%@page import="java.util.Map"%>
 <%@page import="java.util.HashMap"%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<%@page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
 <%@page import="tralistman.config.CkEditor"%>
 <%@page import="tralistman.model.CkEditorData"%>
 <%@page import="tralistman.model.descriptionModel"%>
@@ -10,9 +10,10 @@
 <%@taglib uri="http://ckeditor.com" prefix="ckeditor"%>
 <html>
 <head>
+<meta charset='utf-8'>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js" type="text/javascript" charset="UTF-8"></script>
-<script src="includes/js/add-description.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="includes/js/add-description.js" charset="utf-8"></script>
 <title>Insert title here</title>
 </head>
 <body>
@@ -76,7 +77,8 @@ THIS IS ADD DESCRIPTION
 
     <label>Subtitle: </label>
     <br>
-    <input style="height: 50px; width: 700px;" id="txtSubtitle" name="txtSubtitle">
+    <textarea style="height: 50px; width: 700px;" id="txtSubtitle" name="txtSubtitle" ></textarea>
+
     <br>
     <br>
 

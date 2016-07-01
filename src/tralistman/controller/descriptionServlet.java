@@ -26,13 +26,7 @@ public class descriptionServlet extends HttpServlet {
 		brands = descService.getBrands();
 		productType = descService.getProductTypes();
 		language = descService.getLanguage();
-
-		System.out.println(brands);
-
-		System.out.println(productType); 
-
-		System.out.println(productType);
-		System.out.println(language);
+		
 		descriptionModel data = new descriptionModel();
 		request.getSession().removeAttribute("data");
 		data.setBrands(brands);

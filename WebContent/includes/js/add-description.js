@@ -12,38 +12,35 @@
 		
 		$("#txtFeatures").mouseout(function() {
 			var str = document.getElementById("txtFeatures").value;
-			var str = strDescription(str);
 			var str = str.replace(/(?:\r\n|\r|\n)/g, ';');	
-
+			var str = strDescription(str);
 			document.getElementById("txtFeatures").value = str;
-		});
+
+		});	 
 		
 
 		function strDescription(str) 
-		{	
+		{		
 			var str = str.replace(/""/g, '"');
-			var str = str.replace(/ \ • |^"\• |\•/g, "");
-			var str = str.replace(/^"|^ |^[ ]*|"$/gm, "");
-			var str = str.replace(/‘|’/g, "'");
+            var str = str.replace(/ \• |^"\• |\•|\"/g,"");
+            var str = str.replace(/^"|^ |^[ ]*|"$/gm, "");
+            var str = str.replace(/‘|’/g, "'");
 			var str = str.replace("–", "-");
-
-			var i = 0, strLength = str.length;
-			
-			for (i; i < strLength; i++) 
-			{
-				var str = str.replace("  ", " ");
-			}
-
-			if (str.substr(-1) == ";") 
-			{
-				str = str.substring(0, str.length - 1);
-			}
-			return str;
+			 var str = str.replace(/“/g, '"');
+			 var str = str.replace(/”/g, '"');
+				 
+				var i = 0, strLength = str.length;
+				for(i; i < strLength; i++) 
+				{
+					str = str.replace("  ", " ");
+				}
+				console.log(str);	
+				return str;
 		}
-		
-	 
 }); 
  
+
+
 function DescriptionValidation() 
 {
 	var result;
@@ -55,7 +52,7 @@ function DescriptionValidation()
 	var features = document.getElementById("txtFeatures").value;
 	var supplied = CKEDITOR.instances.txtSupplied.getData();
 	var save = document.getElementById("txtSave").value;
-	console.log(brand, prodType, language, subtitle, description, features,	supplied, save);
+	alert(subtitle+description+features+supplied+save)
 
 	if (brand == "0") 
 	{
@@ -119,5 +116,3 @@ function DescriptionValidation()
 	}
 
 }
-
-
