@@ -3,7 +3,9 @@ package tralistman.model;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import tralistman.config.DbConnection;
@@ -66,7 +68,7 @@ public class updateDescriptionService {
 	
 	public Map<Integer, String> getExistingBrands() {
 		Map<Integer, String> ExistingBrands = new HashMap<Integer, String>();
-		conn = DbConnection.PALServerCFXb2b();
+		conn = DbConnection.PALServerEbayRevision();
 		try {
 			query = conn.prepareStatement("SELECT BrandID, NAME FROM description_template_content INNER JOIN brands  USING(BrandID)");
 			System.out.println(query);
@@ -86,7 +88,7 @@ public class updateDescriptionService {
 	
 	public Map<Integer, String> getExistingProductTypes(String BrandID) {
 		Map<Integer, String> ExistingProductTypes = new HashMap<Integer, String>();
-		conn = DbConnection.PALServerCFXb2b();
+		conn = DbConnection.PALServerEbayRevision();
 		try {
 			query = conn.prepareStatement("SELECT DISTINCT(ProductColorID), a.Description FROM description_template_content INNER JOIN uv_product_colors a  USING(ProductColorID) WHERE BrandID = '"+ BrandID +"'");
 			System.out.println(query);
@@ -110,7 +112,7 @@ public class updateDescriptionService {
 	
 	public Map<Integer, String> getExistingLanguage(String prodType, String BrandID) {
 		Map<Integer, String> ExistingLanguage = new HashMap<Integer, String>();
-		conn = DbConnection.PALServerCFXb2b();
+		conn = DbConnection.PALServerEbayRevision();
 		try {
 			query = conn.prepareStatement("SELECT DISTINCT(LanguageID),NAME FROM description_template_content INNER JOIN languages a  USING(LanguageID) WHERE ProductColorID = '"+ prodType +"' AND BrandID = '"+ BrandID +"'");
 			System.out.println(query);
@@ -130,22 +132,62 @@ public class updateDescriptionService {
 
 	}
 	
-	public Map<Integer, String> getAllData(String brandID, String productColorID, String languageID) {
-		Map<Integer, String> data = new HashMap<Integer, String>();
-		conn = DbConnection.PALServerCFXb2b();
-		try {
+	public List<updateDescriptionModel> getAllData(String brandID, String productColorID, String languageID) {
+/*		List<Map<Integer, List<String>>> list = new ArrayList<Map<Integer, List<String>>>();
+		Map<Integer, List<sampleModel>> keys = new HashMap<Integer, List<sampleModel>>();
+*/		List<updateDescriptionModel> data = new ArrayList<updateDescriptionModel>();
+
+		conn = DbConnection.PALServerEbayRevision();
+		String language = "";
+		if(!languageID.equals("0"))
+		{
+			language = "AND LanguageID = '"+ languageID +"'";	
+		}
+		try {			
+
+			System.out.println("This is language => "+languageID);			
+			
 			query = conn.prepareStatement(
-					"SELECT Description,Features,Supplied,Save FROM description_template_content  WHERE BrandID = '"
-							+ brandID + "' AND LanguageID = '"+ languageID +"' AND ProductColorID = '"+ productColorID +"'");
-			System.out.println(query);
+					"SELECT a.BrandDescriptionID, a.Description,a.Features,a.Supplied,a.Save, b.Label, CONCAT(c.ProductCode,c.ColorCode) AS 'ProductCode', d.Name AS 'LanguageName'"+
+							"FROM description_template_content a "+
+							"INNER JOIN brands b USING (BrandID)"+
+							"INNER JOIN uv_product_colors c USING (ProductColorID) "+
+							"INNER JOIN languages d USING(LanguageID)"+
+							"WHERE BrandID = '"
+							+ brandID + "' AND ProductColorID = '"+ productColorID +"'" +language);
+			System.out.println("des => "+query);
 			rs = query.executeQuery();
-			System.out.println(query);
+			int i =0;
+			
 			while (rs.next()) 
 			{
-				data.put(1, rs.getString("Description"));
-				data.put(2, rs.getString("Features"));
-				data.put(3, rs.getString("Supplied"));
-				data.put(4, rs.getString("Save"));
+				updateDescriptionModel values = new updateDescriptionModel();
+				String Description = rs.getString("a.Description");
+				String Features = rs.getString("a.Features");
+				String Supplied = rs.getString("a.Supplied");
+				String Save = rs.getString("a.Save");
+				String Brandlabel = rs.getString("b.Label");
+				String Productcode = rs.getString("ProductCode");
+				String LanguageName = rs.getString("LanguageName");
+				int DescriptionID = rs.getInt("a.BrandDescriptionID");
+				values.setDescription(Description);
+				values.setFeatures(Features);
+				values.setSupplied(Supplied);
+				values.setSave(Save);
+				values.setBrandLabel(Brandlabel);
+				values.setProductCode(Productcode);
+				values.setLanguage(LanguageName);
+				values.setDescriptionID(DescriptionID);
+				
+				/*values.Description = Description;
+				values.Features= Features;
+				values.Supplied = Supplied;
+				values.Save = Save;
+				values.BrandLabel = Brandlabel;
+				values.ProductCode = Productcode;
+				values.Language = LanguageName;*/
+				data.add(i,values);
+				i++;	
 				
 			}
 			
@@ -159,19 +201,22 @@ public class updateDescriptionService {
 		{
 			DbConnection.closeDB(conn, query, rs);
 		}
-		String subtitle = getSubtitle(brandID, productColorID, languageID);
-		data.put(5, subtitle);
-		System.out.println(data);
+
 		return data;
 
 	}
 	
 	public String getSubtitle(String brandID, String productColorID, String languageID) {
 		String subtitle = null;
-		conn = DbConnection.PALServerCFXb2b();
-		try {
+		conn = DbConnection.PALServerEbayRevision();
+		String language = "";
+		if(!languageID.equals("0"))
+			{
+				language = "AND LanguageID = '"+ languageID +"'";	
+			}
+		try {		
 			query = conn.prepareStatement(
-					"SELECT Subtitle FROM subtitles  WHERE BrandID = '"+  brandID + "' AND LanguageID = '"+ languageID +"' AND ProductColorID = '"+ productColorID +"'");
+					"SELECT Subtitle FROM subtitles  WHERE BrandID = '"+  brandID + "' AND ProductColorID = '"+ productColorID +"'" + language);
 			System.out.println(query);
 			rs = query.executeQuery();
 			while (rs.next()) 

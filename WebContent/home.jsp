@@ -2,110 +2,82 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
 <%@page import="tralistman.model.loginModel"%>
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<link type="text/css" rel="stylesheet" href="includes/css/main-menu.css">
-<link type="text/css" rel="stylesheet" href="includes/plugins/font-awesome/css/font-awesome.css">
-<script src="includes/plugins/jquery/jquery-2.1.4.min.js"></script>
-<script src="includes/js/view-desription.js"></script>
-<title>Insert title here</title>
-</head>
+<%@include file="header.jsp"%>
 <body>
-<div id="container">
-		<div id="main-menu">
-			<div id="brand-logo">
-				<div id="logo">
-					<img src="includes/images/logo-without-bg.png" width="120" height="120">
-				</div>
+
+<div class="container-fluid">
+		<div id="side-bar">
+			<div id="logo-container">
+				<div id="logo"></div>
 				<div id="logo-label">
-					Tralist <span>Man</span>
+					<span>Tralistman</span>
+					<span id="logo-description">Centralized Listing Content Management</span>
 				</div>
-				<div id="logo-desc">Centralized Listing Content <span>Management</span></div>
 			</div>
-			
-			<div id="cssmenu">
-		        <ul>
-					<li class="has-sub open">
-						
-							<span style="padding-left: 7px;">
-								Brand
-							</span>
-							<div class="input-filter-container" style="padding-left: 6px;">
-								<div><input type="text" id="txt-brand"></div>
-								<div class="input-arrow"><i class="fa fa-arrow-circle-down"></i></div>
-							</div>
-							<div  id="brand-list"class="list-filter" style="color: #FFF;height: 114px;overflow-y: scroll;padding-right: 8px;padding-left:5px;width: 93%;font-size: 14px;color:#FFF" >
-								<ul id="brand-ul" ></ul>
-								<input type="text" id="hidden-brand" value="">
-							</div>
-		            </li>
-		            
-		            <li class="has-sub open">
-						
-							<span style="padding-left: 7px;">
-								Product Type
-							</span>
-							<div class="input-filter-container" style="padding-left: 6px;">
-								<div><input type="text" id="txt-product" disabled></div>
-								<div class="input-arrow"><i class="fa fa-arrow-circle-down"></i></div>
-							</div>
-							<div  id="product-list"class="list-filter" style="color: #FFF;height: 114px;overflow-y: scroll;padding-right: 8px;padding-left:5px;width: 93%;font-size: 14px;color:#FFF" >
-								<ul id="product-ul" ></ul>
-								<input type="text" id="hidden-product" value="">
-							</div>
-		            </li>
-		            <li class="has-sub open">
-						
-							<span style="padding-left: 7px;">
-								Language
-							</span>
-							<div class="input-filter-container" style="padding-left: 6px;">
-								<div><input type="text" id="txt-language" disabled></div>
-								<div class="input-arrow"><i class="fa fa-arrow-circle-down"></i></div>
-							</div>
-							<div  id="language-list"class="list-filter" style="color: #FFF;height: 114px;overflow-y: scroll;padding-right: 8px;padding-left:5px;width: 93%;font-size: 14px;color:#FFF" >
-								<ul id="language-ul" ></ul>
-								<input type="text" id="hidden-language" value="">
-							</div>
-		            </li>
-		            
-		        </ul>
+			<div id="css-menu">
+				<ul>
+					<li class="menu-list">Brands</li>
+					<li class="menu-list">Product Types</li>
+					<li class="menu-list">Description Content</li>
+				</ul>
+			</div>
+		</div>
 		
-		    </div>
+		<div id="sub-menu">
+			<div class="col-3">
+				<input id="txt-brands" type="text" class="txt-filter" placeholder="              Select Brand">
+				<span>
+				<i id="brand-down" class="fa fa-chevron-circle-down fa-3" aria-hidden="true"></i>
+				</span>
+				
+				<div id="container-brands">
+					<ul id="filter-brand-list">
+						
+					</ul>
+					<input type="hidden" id="hidden-brand" >
+				</div>
+			</div>
+			<div class="col-3">
+				<input id="txt-products" type="text" class="txt-filter" readonly placeholder="          Select Product Type">
+				<span>
+				<i  id="product-down" class="fa fa-chevron-circle-down fa-3" aria-hidden="true" ></i>
+				</span>
+				
+				<div id="container-products">
+					<ul id="filter-product-list">
+						
+					</ul>
+					<input type="hidden" id="hidden-product" >
+				</div>
+			</div>
+			<div class="col-3">
+				<input id="txt-languages" type="text" class="txt-filter" readonly placeholder="           Select Language">
+				<span>
+				<i id="language-down" class="fa fa-chevron-circle-down fa-3" aria-hidden="true"></i>
+				</span>
+				
+				<div id="container-languages">
+					<ul id="filter-language-list">
+						
+					</ul>
+				</div>
+			</div>
+			<div class="col-3 sub-icon">
+				<span class="fa-stack fa-lg fa-p" aria-hidden="true">
+				  <i class="fa fa-circle fa-stack-2x"></i>
+				  <i class="fa fa-plus fa-stack-1x fa-inverse"></i>
+				</span>
+				<span class="fa-stack fa-lg fa-h" aria-hidden="true">
+				  <i class="fa fa-circle fa-stack-2x"></i>
+				  <i class="fa fa-home fa-stack-1x fa-inverse"></i>
+				</span>
+				<span class="fa-stack fa-lg fa-u" aria-hidden="true">
+				  <i class="fa fa-circle fa-stack-2x"></i>
+				  <i class="fa fa-user fa-stack-1x fa-inverse"></i>
+				</span>
+			</div>
 		</div>
-
-		<div id="main-page-cont" class="batches-page" style="margin-left: 15%;">
-
-		    <div>
-		    	<div id="subtitle-part">
-		    		<strong><label>Subtitle</label></strong>
-		    		<span id="subtitle"></span>
-		    	</div>
-		    	<div id="description-part">
-		    		<strong><label>Description</label></strong>
-		    		<span id="description"></span>
-		    	</div>
-		    	<div id="other-part">
-		    		<div id="feature-part">
-		    			<strong><label>Feature</label></strong>
-		    			<span id="feature"></span>
-		    		</div>
-		    		<div id="supplied-part">
-		    			<strong><label>Supplied</label></strong>
-		    		<span id="supplied"></span>
-		    		</div>
-		    		<div id="save-part">
-		    			<strong><label>Save</label></strong>
-		    			<span id="save"></span>
-		    		</div>
-		    	</div>
-		    </div>
-		    
-		</div>
-
-
+	</div>
 
 
 	<!--  <%

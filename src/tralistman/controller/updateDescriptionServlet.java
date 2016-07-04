@@ -2,7 +2,9 @@ package tralistman.controller;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import javax.servlet.ServletException;
@@ -12,6 +14,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.google.gson.Gson;
 
+import tralistman.model.updateDescriptionModel;
 import tralistman.model.updateDescriptionService;
 
 public class updateDescriptionServlet extends HttpServlet {
@@ -94,8 +97,8 @@ public class updateDescriptionServlet extends HttpServlet {
 				json = new Gson().toJson(Brands);			
 	    	}
 	    	else if(method.equals("Get All"))
-	    	{
-				Map<Integer, String> dataList = new HashMap<Integer, String>();
+	    	{	    		
+	    		List<updateDescriptionModel> dataList = new ArrayList<updateDescriptionModel>();
 	    		dataList = descService.getAllData(BrandID, ProductType, language);
 	    		System.out.println(dataList);
 				json = new Gson().toJson(dataList);   		
@@ -105,8 +108,7 @@ public class updateDescriptionServlet extends HttpServlet {
 	    	response.setContentType("application/json");
 		    response.setCharacterEncoding("UTF-8");
 	        response.getWriter().write(json);
-	      
-	        
+	      	        
 	    }
 
 	}

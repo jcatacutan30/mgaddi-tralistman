@@ -1,0 +1,35 @@
+/*Description CSS*/
+#container-brands, #container-products,#container-languages{
+	float: left;
+    background-color: #D6D9DA;
+    width: 79%;
+    margin-top: -5px;
+    padding: 0px 0px 0px 1px;
+    height: 100px;
+    overflow-y: scroll;
+	color:#272F32;
+	display: none;
+}
+#container-brands #filter-brand-list, #container-products #filter-product-list, #container-languages #filter-language-list{
+	margin: 0;
+    padding: 0;
+    border: 0;
+    list-style: none;
+    line-height: 1;
+    display: block;
+    position: relative;
+	
+}
+#filter-brand-list .filter-brand-record, #filter-product-list .filter-product-record, #filter-language-list .filter-language-record{
+	padding: 5px 0px 2px 10px;
+    border-bottom: 1px solid #223340;
+	font-weight: 500;
+}
+.filter-brand-record:hover, .filter-product-record:hover, .filter-language-record:hover{
+	border-bottom: 1px solid #FC4349;
+	background-color:#4B5D73;
+	color: #F3F3F3;
+}
+#brand-down:hover,#language-down:hover,#product-down:hover{
+	color:#4B5D73  ; 
+}

@@ -1,0 +1,131 @@
+/*This CSS is for universal style*/
+@font-face{
+	font-family: Villeray-Regular;
+	src url('../font/Villeray-Regular.tiff') format('trutype');
+}
+
+
+body{
+font-family: Villeray-Regular;
+}
+
+.container{
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}	
+#side-bar{
+	width: 230px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    padding-top: 0px;
+    background-color: #9dd2e0;
+    text-align: center;
+	border-right: 3px solid #272F32;
+}
+#logo-container{
+	line-height: 1;
+	color: #F3F3F3;
+	width: 100%;
+	height: 135px;
+	background-color: #272F32;
+	padding-top: 3px;
+	border-bottom: 3px solid #2980B9;
+}
+#logo{
+	width: 100px;
+	height:100px;
+	background-color: #FFFFFF;
+	margin-left: 63px;
+}
+#logo-label span{
+	display: block;
+}
+#logo-label #logo-description{
+	font-size: 12px;
+}
+#css-menu{
+	width: 238px;
+    color: #2C3E50;
+    margin: 0px 0px 0px 0px;
+	
+}
+#css-menu ul{
+	margin: 0;
+    padding: 0;
+    border: 0;
+    list-style: none;
+    line-height: 1;
+    display: block;
+    position: relative;
+	
+}
+.menu-list{
+    padding: 10px 0px 15px 25px;
+    margin-left: -7px;
+    margin-right: 8px;
+    border-bottom: 2px solid #4B5D73;
+    font-weight: 600;
+	background-color: #9dd2e0;
+	text-align: left;
+	
+}
+.menu-list:hover{
+	background-color: #4B5D73;
+	color: #FFFFFF;
+	border-bottom: 2px solid #FC4349 ;
+
+}
+#sub-menu{
+    width: 100%;
+    height: 50px;
+    margin-left: 225px;
+    padding-left: 10px;
+    background-color: #DAEAEF;
+    position: fixed;
+    top: 0;
+    z-index: 5;
+    border-bottom: 3px solid #223340;
+}
+#sub-menu .col-3{
+	display: inline-block;
+    width: 20%;
+    height: 25px;
+    /*background-color: #cdcdcd;*/
+    padding: 13px 0px 0px 0px;
+}
+
+.txt-filter{
+	color: #2C3E50;
+    float: left;
+    width: 75%;
+    height: 25px;
+	border: 1px solid #2980B9;
+	padding-left: 10px;
+}
+.col-3 span{
+	font-size: 30px;
+	margin-left: 10px;
+	color: #2C3E50 ;
+}
+.col-3 span.fa-stack{
+	font-size: 20px;
+	margin-top: -14px;
+	
+}
+.sub-icon{
+    text-align: right;
+}
+span.fa-p{
+	color: #2C3E50 ; 
+}
+span.fa-h{
+	color: #E74C3C ; 
+}
+span.fa-u{
+	color: #3498DB; 
+}
