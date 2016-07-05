@@ -17,8 +17,7 @@ public class updateDescriptionModel {
 		this.ProductCode = ProductCode;
 		this.Language = Language;
 		this.DescriptionID = DescriptionID;
-	}
-	
+	}	
 
 		public updateDescriptionModel() {
 		// TODO Auto-generated constructor stub
