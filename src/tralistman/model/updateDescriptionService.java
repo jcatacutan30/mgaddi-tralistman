@@ -211,9 +211,9 @@ public class updateDescriptionService {
 		conn = DbConnection.PALServerEbayRevision();
 		String language = "";
 		if(!languageID.equals("0"))
-			{
-				language = "AND LanguageID = '"+ languageID +"'";	
-			}
+		{
+			language = "AND LanguageID = '"+ languageID +"'";	
+		}
 		try {		
 			query = conn.prepareStatement(
 					"SELECT Subtitle FROM subtitles  WHERE BrandID = '"+  brandID + "' AND ProductColorID = '"+ productColorID +"'" + language);
