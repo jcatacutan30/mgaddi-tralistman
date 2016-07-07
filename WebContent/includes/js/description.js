@@ -191,6 +191,7 @@ function displayDescription(brand, product, language){
 	
 	$.get('updateDescriptionServlet', 
 	{
+		
 		data : getdata,
 		brandID : brand,
 		productType: product,
@@ -199,26 +200,19 @@ function displayDescription(brand, product, language){
 	},
 	function(response) 
 	{	
-		//console.log(response[1]);
-		$("#subtitle").append(response[5]);
-		var des =response[1];
-		
-//		des =  des.replace('</p>%0d%0a%0d%0a<p class="note">','</p><p><em>');
-//		des = des.replace('</p>%0d%0a<p>','<br />');
-//		des = des.replace('</em></p>','</p>');
-//		console.log(des);
-		$("#description").append(des);
-		$("#feature").append(response[2]);
-		$("#supplied").append(response[3]);
-		$("#save").append(response[4]);
 		$.each(response, function(index, value) 
 		{
-			
+			console.log(index);
+			var tr = "<tr>";
+			var td1 = "<td>" + value.DescriptionID + "</td>";
+			var td2 = "<td>" + value.BrandLabel + "</td>";
+			var td3 = "<td>" + value.ProductCode + "</td>";
+			var td4 = "<td>" + value.Language + "</td>";
+			var td5 = "<td>" + value.Description + "</td></tr>";
+			 $("#tbl-description").append(tr+td1+td2+td3+td4+td5); 
 			
 		});
-		//$('#language-ul li').on("click",addEvent);
-				
-			});
+	});
 }
 
 

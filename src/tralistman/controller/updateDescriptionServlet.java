@@ -101,8 +101,7 @@ public class updateDescriptionServlet extends HttpServlet {
 	    		List<updateDescriptionModel> dataList = new ArrayList<updateDescriptionModel>();
 	    		dataList = descService.getAllData(BrandID, ProductType, language);
 	    		System.out.println(dataList);
-				json = new Gson().toJson(dataList);   		
-	    		
+				json = new Gson().toJson(dataList);   	    		
 	    	}
 	      
 	    	response.setContentType("application/json");

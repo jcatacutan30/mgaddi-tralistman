@@ -68,7 +68,7 @@ public class updateDescriptionService {
 	
 	public Map<Integer, String> getExistingBrands() {
 		Map<Integer, String> ExistingBrands = new HashMap<Integer, String>();
-		conn = DbConnection.PALServerEbayRevision();
+		conn = DbConnection.repreaderCFXb2b();
 		try {
 			query = conn.prepareStatement("SELECT BrandID, NAME FROM description_template_content INNER JOIN brands  USING(BrandID)");
 			System.out.println(query);
@@ -88,7 +88,7 @@ public class updateDescriptionService {
 	
 	public Map<Integer, String> getExistingProductTypes(String BrandID) {
 		Map<Integer, String> ExistingProductTypes = new HashMap<Integer, String>();
-		conn = DbConnection.PALServerEbayRevision();
+		conn = DbConnection.repreaderCFXb2b();
 		try {
 			query = conn.prepareStatement("SELECT DISTINCT(ProductColorID), a.Description FROM description_template_content INNER JOIN uv_product_colors a  USING(ProductColorID) WHERE BrandID = '"+ BrandID +"'");
 			System.out.println(query);
@@ -112,7 +112,7 @@ public class updateDescriptionService {
 	
 	public Map<Integer, String> getExistingLanguage(String prodType, String BrandID) {
 		Map<Integer, String> ExistingLanguage = new HashMap<Integer, String>();
-		conn = DbConnection.PALServerEbayRevision();
+		conn = DbConnection.repreaderCFXb2b();
 		try {
 			query = conn.prepareStatement("SELECT DISTINCT(LanguageID),NAME FROM description_template_content INNER JOIN languages a  USING(LanguageID) WHERE ProductColorID = '"+ prodType +"' AND BrandID = '"+ BrandID +"'");
 			System.out.println(query);
@@ -133,11 +133,9 @@ public class updateDescriptionService {
 	}
 	
 	public List<updateDescriptionModel> getAllData(String brandID, String productColorID, String languageID) {
-/*		List<Map<Integer, List<String>>> list = new ArrayList<Map<Integer, List<String>>>();
-		Map<Integer, List<sampleModel>> keys = new HashMap<Integer, List<sampleModel>>();
-*/		List<updateDescriptionModel> data = new ArrayList<updateDescriptionModel>();
 
-		conn = DbConnection.PALServerEbayRevision();
+		List<updateDescriptionModel> data = new ArrayList<updateDescriptionModel>();
+		conn = DbConnection.repreaderCFXb2b();
 		String language = "";
 		if(!languageID.equals("0"))
 		{
@@ -155,37 +153,20 @@ public class updateDescriptionService {
 							"INNER JOIN languages d USING(LanguageID)"+
 							"WHERE BrandID = '"
 							+ brandID + "' AND ProductColorID = '"+ productColorID +"'" +language);
-			System.out.println("des => "+query);
 			rs = query.executeQuery();
 			int i =0;
 			
 			while (rs.next()) 
 			{
-				updateDescriptionModel values = new updateDescriptionModel();
-				String Description = rs.getString("a.Description");
-				String Features = rs.getString("a.Features");
-				String Supplied = rs.getString("a.Supplied");
-				String Save = rs.getString("a.Save");
-				String Brandlabel = rs.getString("b.Label");
-				String Productcode = rs.getString("ProductCode");
-				String LanguageName = rs.getString("LanguageName");
-				int DescriptionID = rs.getInt("a.BrandDescriptionID");
-				values.setDescription(Description);
-				values.setFeatures(Features);
-				values.setSupplied(Supplied);
-				values.setSave(Save);
-				values.setBrandLabel(Brandlabel);
-				values.setProductCode(Productcode);
-				values.setLanguage(LanguageName);
-				values.setDescriptionID(DescriptionID);
-				
-				/*values.Description = Description;
-				values.Features= Features;
-				values.Supplied = Supplied;
-				values.Save = Save;
-				values.BrandLabel = Brandlabel;
-				values.ProductCode = Productcode;
-				values.Language = LanguageName;*/
+				updateDescriptionModel values = new updateDescriptionModel();				
+				values.setDescription(rs.getString("a.Description"));
+				values.setFeatures(rs.getString("a.Features"));
+				values.setSupplied(rs.getString("a.Supplied"));
+				values.setSave(rs.getString("a.Save"));
+				values.setBrandLabel(rs.getString("b.Label"));
+				values.setProductCode(rs.getString("ProductCode"));
+				values.setLanguage(rs.getString("LanguageName"));
+				values.setDescriptionID(rs.getInt("a.BrandDescriptionID"));
 				data.add(i,values);
 				i++;	
 				
