@@ -3,11 +3,11 @@ package tralistman.model;
 
 public class updateDescriptionModel {
 
-	public String Description, Features, Supplied, Save, BrandLabel, ProductCode, Language;
+	public String Description, Features, Supplied, Save, BrandLabel, ProductCode, Language, Subtitle;
 	public int DescriptionID;
 
 	
-	public updateDescriptionModel(String Description, String Features, String Supplied, String Save, String BrandLabel, String ProductCode, String Language, int DescriptionID)
+	public updateDescriptionModel(String Description, String Features, String Supplied, String Save, String BrandLabel, String ProductCode, String Language, String Subtitle, int DescriptionID)
 	{
 		this.Description = Description;
 		this.Features = Features;
@@ -16,6 +16,7 @@ public class updateDescriptionModel {
 		this.BrandLabel = BrandLabel;
 		this.ProductCode = ProductCode;
 		this.Language = Language;
+		this.Subtitle = Subtitle;
 		this.DescriptionID = DescriptionID;
 	}	
 
@@ -75,6 +76,15 @@ public class updateDescriptionModel {
 		public void setLanguage(String language) 
 		{
 			Language = language;
+		}
+		
+		public String getSubtitle() {
+			return Subtitle;
+		}
+	
+		public void setSubtitle(String subtitle) 
+		{
+			Subtitle = subtitle;
 		}
 		
 		public int getDescriptionID() {
