@@ -1,0 +1,57 @@
+package tralistman.controller;
+
+import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import com.google.gson.Gson;
+import tralistman.model.addBrandService;
+
+public class addBrandServlet extends HttpServlet{
+
+	private static final long serialVersionUID = 1L;
+
+	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
+	{
+		boolean addBrand;
+		DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+		Date date = new Date();
+		addBrandService method = new addBrandService();
+		String brand_name = request.getParameter("txt-brand_name");
+		String brand_label = (request.getParameter("txt-brand_label")).toUpperCase();
+		String brand_directory = request.getParameter("txt-brand_directory");
+		String brand_FPID = request.getParameter("txt-brand_FPID");
+		String brand_packaging = request.getParameter("cbo-brand_packaging");		
+		String date_added = dateFormat.format(date);
+		
+		addBrand = method.addBrand(brand_name, brand_label, brand_directory, brand_FPID, brand_packaging, date_added);
+		if(addBrand)
+		{
+			System.out.println("Brands successfully added to the database.");
+		}
+		else
+		{
+			System.out.println("Failed to add new brand.");
+		}
+	}
+	
+	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
+	{
+		addBrandService methods = new addBrandService();
+		String json = null;
+		boolean brandLabel_status = true;
+		String brand_label = request.getParameter("brandLabel");
+    	brandLabel_status = methods.checkBrandLabel(brand_label);
+    	json = new Gson().toJson(brandLabel_status);
+    	response.setContentType("application/json");
+	    response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(json);
+      	        
+    }
+	
+
+}
