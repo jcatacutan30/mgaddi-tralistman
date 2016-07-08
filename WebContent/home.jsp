@@ -80,6 +80,21 @@
 	</div>
 
 
+
+<table id = "tbl-description">
+<tr>
+<th>ID</th>
+<th>Brand</th>
+<th>Product</th>
+<th>Language</th>
+<th>Description</th>
+</tr>
+</table>
+
+
+
+<label id ="description"></label>
+
 	<!--  <%
 		loginModel model = (loginModel) session.getAttribute("data");
 		String username = model.getUsername();
