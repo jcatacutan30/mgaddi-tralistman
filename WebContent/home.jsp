@@ -77,11 +77,40 @@
 				</span>
 			</div>
 		</div>
+		
+		<div id="display-record">
+			<!--<div id="desciption-id">
+				<div class="descripiton-info">
+					
+					<div class="description-product">
+						<span class="product-type-label"></span>
+					</div>
+					<div class="description-brands-language">
+						<div class="description-brands"></div>
+						<div class="description-languages"></div>
+					</div>
+					<div class="display-subtitle"></div>
+				</div>
+				<div class="descripiton-details">
+					<div class="description-content"></div>
+					<div class="description-other">
+						<div class="description-features"></div>
+						<div class="description-supplied"></div>
+						<div class="description-save"></div>
+						<div class="description-edit"></div>
+					</div>
+				</div>
+			</div> -->
+		</div>
+	
 	</div>
 
+<!--  MODAL FOR UPDATE -->
+<div id="update-description" style="display: none; background-color:#cdcdcd;">
+	test
+</div>
 
-
-<table id = "tbl-description">
+<!-- <table id = "tbl-description">
 <tr>
 <th>ID</th>
 <th>Brand</th>
@@ -90,7 +119,7 @@
 <th>Description</th>
 </tr>
 </table>
-
+ -->
 
 
 <label id ="description"></label>

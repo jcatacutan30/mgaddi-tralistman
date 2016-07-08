@@ -54,6 +54,8 @@ $(document).ready(function(){
 				
 	});
 	
+	$(".description-edit").click(function(){
+		$("#update-description").dialog('open');
 			
 
 });
@@ -110,6 +112,7 @@ function clear(type){
 		document.getElementById("filter-brand-list").innerHTML="";
 		document.getElementById("filter-product-list").innerHTML="";
 		document.getElementById("filter-language-list").innerHTML="";
+		document.getElementById("display-record").innerHTML="";
 		$("#txt-products").val("");
 		$("#txt-languages").val("");
 		
@@ -118,10 +121,11 @@ function clear(type){
 	if(type=='products'){
 		
 		document.getElementById("filter-language-list").innerHTML="";
+		document.getElementById("display-record").innerHTML="";
 		$("#txt-languages").val("");
 	}
 	if(type=='languages'){
-		
+		document.getElementById("display-record").innerHTML="";
 		
 	}
 	
@@ -202,14 +206,72 @@ function displayDescription(brand, product, language){
 	{	
 		$.each(response, function(index, value) 
 		{
-			console.log(index);
-			var tr = "<tr>";
-			var td1 = "<td>" + value.DescriptionID + "</td>";
-			var td2 = "<td>" + value.BrandLabel + "</td>";
-			var td3 = "<td>" + value.ProductCode + "</td>";
-			var td4 = "<td>" + value.Language + "</td>";
-			var td5 = "<td>" + value.Description + "</td></tr>";
-			 $("#tbl-description").append(tr+td1+td2+td3+td4+td5); 
+			
+			var producttype_Code = "H"+value.ProductCode;
+			if(producttype_Code == "HHCCR") producttype_Code= "HC";
+			var description_content = value.Description;
+			var feat = value.Features;
+			var supplied = value.Supplied;
+			feat = feat.replace(/;/g,'</li><li>');
+			supplied = supplied.replace(/%0d%0a/g,'');
+			console.log(supplied);
+			description_content = description_content.replace("</p>%0d%0a %0d%0a<p>", "</p><p>");
+			description_content = description_content.replace("%0d%0a", "");
+			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
+			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
+			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
+			description_content = description_content.replace("</p>%0d%0a", "</p><p>");
+			description_content = description_content.replace("</p>%0d%0a%0d%0a<p>", "</p><p>");
+			description_content = description_content.replace("</p>%0d%0a%0d%0a<p>", "</p><p>");
+			$('#display-record').append('<div id="desciption-id'+value.DescriptionID+'" class="description-container">'+
+											'<div class="descripiton-info">'+
+												'<div class="description-product">'+
+													'<span class="product-type-label">'+producttype_Code+'</span>'+
+												'</div>'+
+												'<div class="description-brands-language">'+
+													'<div class="description-brands">'+
+														'<span class="brands-label">'+value.BrandLabel+'</span>'+
+													'</div>'+
+													'<div class="description-languages">'+
+														'<span class="language-label">'+value.Language+'</span>'+
+													'</div>'+
+												'</div>'+
+												'<div class="display-subtitle">'+
+													'<span class="">'+value.Subtitle+'</span>'+
+												'</div>'+
+												'<div class="description-edit">'+
+													'<button type="button" class="btn-edit">'+
+													'<span>Update Description</span>'+
+												'</div>'+
+											'</div>'+
+											
+										//'</div>'+
+										'<div class="descripiton-details">'+
+											'<div class="description-content">'+
+												description_content+
+											'</div>'+
+											'<div class="description-other">'+
+												'<div class="description-features">'+
+													'<ul><li>'+feat+'</li></ul>'+
+												'</div>'+
+												'<div class="description-supplied">'+
+													value.Supplied+
+												'</div>'+
+												'<div class="description-save">'+
+													value.Save+
+												'</div>'+
+												
+											'</div>'+
+										'</div>'+
+										'</div'
+										);
+//			var tr = "<tr>";
+//			var td1 = "<td>" + value.DescriptionID + "</td>";
+//			var td2 = "<td>" + value.BrandLabel + "</td>";
+//			var td3 = "<td>" + value.ProductCode + "</td>";
+//			var td4 = "<td>" + value.Language + "</td>";
+//			var td5 = "<td>" + value.Description + "</td></tr>";
+//			 $("#tbl-description").append(tr+td1+td2+td3+td4+td5); 
 			
 		});
 	});
