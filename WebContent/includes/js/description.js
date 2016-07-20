@@ -54,9 +54,13 @@ $(document).ready(function(){
 				
 	});
 	
-	$(".description-edit").click(function(){
-		$("#update-description").dialog('open');
+	$("#clau").click(function(){
+		$("#update-description").dialog({
+			modal: true
 			
+		});
+		console.log("test");
+	});
 
 });
 function addEvent(e){
@@ -105,6 +109,9 @@ function addEvent(e){
 		$("#container-languages").slideToggle( "medium" );
 		
 		
+	}
+	if(eventClass == 'description-edit'){
+		console.log(e);
 	}
 }
 function clear(type){
@@ -214,7 +221,7 @@ function displayDescription(brand, product, language){
 			var supplied = value.Supplied;
 			feat = feat.replace(/;/g,'</li><li>');
 			supplied = supplied.replace(/%0d%0a/g,'');
-			console.log(supplied);
+			//console.log(supplied);
 			description_content = description_content.replace("</p>%0d%0a %0d%0a<p>", "</p><p>");
 			description_content = description_content.replace("%0d%0a", "");
 			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
@@ -239,8 +246,9 @@ function displayDescription(brand, product, language){
 												'<div class="display-subtitle">'+
 													'<span class="">'+value.Subtitle+'</span>'+
 												'</div>'+
-												'<div class="description-edit">'+
+												'<div class="description-edit" id="desID'+value.DescriptionID+'">'+
 													'<button type="button" class="btn-edit">'+
+													'<label class="description-id" >'+ +'</label>'+
 													'<span>Update Description</span>'+
 												'</div>'+
 											'</div>'+
@@ -274,6 +282,7 @@ function displayDescription(brand, product, language){
 //			 $("#tbl-description").append(tr+td1+td2+td3+td4+td5); 
 			
 		});
+		$(".description-edit").on("click", addEvent);
 	});
 }
 

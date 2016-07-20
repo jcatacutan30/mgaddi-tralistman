@@ -63,7 +63,7 @@
 				</div>
 			</div>
 			<div class="col-3 sub-icon">
-				<span class="fa-stack fa-lg fa-p" aria-hidden="true">
+				<span id="clau" class="fa-stack fa-lg fa-p" aria-hidden="true">
 				  <i class="fa fa-circle fa-stack-2x"></i>
 				  <i class="fa fa-plus fa-stack-1x fa-inverse"></i>
 				</span>

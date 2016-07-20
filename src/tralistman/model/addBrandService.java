@@ -69,6 +69,7 @@ public class addBrandService {
 		try {
 			query = conn.prepareStatement("SELECT DISTINCT(label) AS Label FROM brands WHERE label = '"+ brand_label +"' AND label != ''");
 			rs = query.executeQuery();
+			System.out.println(query);
 			while(rs.next())
 			{
 				return true;

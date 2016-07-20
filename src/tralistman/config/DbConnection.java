@@ -72,13 +72,13 @@ public class DbConnection {
 	public static Connection PALServerCFXb2b() 
 	{
 		conn = null;
-		ConnectionURL = "jdbc:mysql://192.168.20.168/cfxb2b_db";
+		ConnectionURL = "jdbc:mysql://localhost/cfxb2b_db";
 		driver = "com.mysql.jdbc.Driver";
 		
 		try 
 		{
 			Class.forName(driver).newInstance();
-			conn = DriverManager.getConnection(ConnectionURL, "elcell", "elcel123$%^");
+			conn = DriverManager.getConnection(ConnectionURL, "elcell", "elcell123$%^");
 
 		} 
 		catch (Exception e) 

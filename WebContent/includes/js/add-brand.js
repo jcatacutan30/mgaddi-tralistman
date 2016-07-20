@@ -4,8 +4,9 @@ $(document).ready(function() {
 		
 		var brand_label = document.getElementById("txt-brand_label").value;
 		var brand_label = brand_label.toUpperCase();
-		document.getElementById("txt-brand_label").value = brand_label;		
 		checkBrandLabel(brand_label);	
+
+		document.getElementById("txt-brand_label").value = brand_label;		
 		
 	})
 	;

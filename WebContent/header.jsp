@@ -9,5 +9,6 @@
 	<link type="text/css" rel="stylesheet" href="includes/css/global.css">
 	<link type="text/css" rel="stylesheet" href="includes/css/description.css">
 	<script src="includes/plugins/jquery/jquery-2.1.4.min.js"></script>
+	<script src="includes/plugins/jquery-ui/jquery-ui.min.js"></script>
 	<script src="includes/js/description.js"></script>
 </head>

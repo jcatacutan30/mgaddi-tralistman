@@ -43,6 +43,16 @@
 		<servlet-name>updateDescriptionServlet</servlet-name>
 		<url-pattern>/updateDescriptionServlet</url-pattern>
 	</servlet-mapping>
+	
+	
+	<servlet>
+		<servlet-name>addBrandServlet</servlet-name>
+		<servlet-class>tralistman.controller.addBrandServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>addBrandServlet</servlet-name>
+		<url-pattern>/addBrandServlet</url-pattern>
+	</servlet-mapping>
 
 
 </web-app>	
