@@ -73,21 +73,21 @@ table tr th { color: #688a7e;}
     background-color: #f1f2f7;
 }
 .login-img-body{
-  background: url('../images/login-background.jpg') no-repeat center center fixed;
+  background: url('../images/diamond-white_and_blue.jpg') no-repeat center center fixed;
   -webkit-background-size: cover;
   -moz-background-size: cover;
   -o-background-size: cover;
   background-size: cover;
 }
 .login-img2-body{
-  background: url('../images/login-background.jpg') no-repeat center center fixed;
+  background: url('../images/diamond-white_and_blue.jpg') no-repeat center center fixed;
   -webkit-background-size: cover;
   -moz-background-size: cover;
   -o-background-size: cover;
   background-size: cover;
 }
 .login-img3-body{
-  background: url('../images/login-background.jpg') no-repeat center center fixed;
+  background: url('../images/diamond-white_and_blue.jpg') no-repeat center center fixed;
   -webkit-background-size: cover;
   -moz-background-size: cover;
   -o-background-size: cover;
@@ -142,7 +142,7 @@ table tr th { color: #688a7e;}
     position: relative;
     font-size: 16px;
     height: auto;
-    padding: 10px;
+    padding: 10px 0px;;
     -webkit-box-sizing: border-box;
     -moz-box-sizing: border-box;
     box-sizing: border-box;
@@ -210,6 +210,7 @@ table tr th { color: #688a7e;}
 
 .login-logo-text{
     text-align: center;
+    font-size:30px;
 }
 .login-wrap {
     padding: 20px;
@@ -528,6 +529,7 @@ ul.sidebar-menu li.active a i {
     margin-top: 0px;
     padding: 15px;
     width: 100%;
+     color: #fff;
 }
 
 a.logo {
@@ -880,7 +882,7 @@ div[data-role="editor-toolbar"] {
   text-transform: uppercase;
 }
 .page-header i {
-  color: #acb1b8;
+  color: #fff;
   margin-right: 10px;
   float: left;
   font-size: 30px;
@@ -2867,6 +2869,7 @@ ul.ft-link li a i {
     display: table;
     table-layout: fixed;
     width: 100%;
+   
 }
 
 .inbox-wrapper aside {
@@ -3937,7 +3940,7 @@ ul.amounts li {
 }
 
 .carousel-indicators .active {
-    background:#00a0df;
+    background:#67a4c1;
     height: 10px;
     margin: 1px;
     width: 10px;
@@ -4943,10 +4946,7 @@ span.customSelect.changed {
 
 
 /*My style*/
-.btn-primary-style{
-    background-color: #67a4c1;
-    border: 1px solid #123C66;
-}
+
 .login-form .login-wrap p{
     color: #797979;
 }
@@ -4969,4 +4969,103 @@ header.carousel .fill {
     height: 100%;
     background-position: center;
     background-size: cover;
+}
+
+.btn-primary{
+	border: none;
+	background-color:#67a4c1;
+}
+
+.btn-primary:hover{
+	border: none;
+	background-color:#394a59;
+	color: #fff;
+}
+
+.description-list{
+	height: 250px;
+	background-color: #5daac7;
+	overflow-y: auto;
+	-webkit-transition: height 1s; /* Safari */
+    transition: height 1s;
+
+}
+#brand-list{
+	width: 29%;
+    margin-left: 1%;
+}
+ #product-list{
+    margin-left: 34.3%;
+    width: 29.6%;
+ }
+#language-list{
+	 margin-left: 68%;
+    width: 29%;
+}
+   
+}
+.list-group{
+
+    padding: 0px 15px;
+   /* background-color:#394a59;*/
+}
+.brand-group{
+	
+	-webkit-transition: height 1s; /* Safari */
+    transition: height 1s;
+    height: 0px;
+}
+#filter-brand-list{
+	    padding: 5px 0px;
+    margin-top: -5px;
+    margin-bottom: 0px;
+}
+.filter-brand-record, .filter-product-record, .filter-language-record{
+    margin-bottom: 2px;
+    background-color: #ffffff;
+    margin-left: -54px;
+    margin-right: -15px;
+    color: #282828;
+    padding: 10px 0px 10px 55px;
+   	transition: background-color 0.5s ease;
+   	-webkit-transition: background-color 0.3s ease; /* Safari */
+}
+.filter-brand-record:hover, .filter-product-record:hover, .filter-language-record:hover{
+	background-color: #5daac7;
+	color:#fff
+	
+}
+
+.description-textbox{
+	cursor: pointer !important;
+}
+
+#display-record{
+	    padding: 0px 20px;
+}
+
+.home-img3-body{
+  background: url('../images/diamond_white_home.jpg') no-repeat center center fixed;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+}
+.home-img3-body{
+  background: url('../images/diamond_white_home.jpg') no-repeat center center fixed;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+}
+.home-img3-body{
+  background: url('../images/diamond_white_home.jpg') no-repeat center center fixed !;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+}
+
+.description-container{
+	color:#282828;
 }

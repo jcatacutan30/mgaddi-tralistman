@@ -33,7 +33,7 @@
 				<form method="post" action="loginServlet"  class="login-form">
 				
 					<div class="login-wrap">
-		                <h1 class="login-logo-text">Tralistman</h1>
+		                <h1 class="login-logo-text">TRALISTMAN</h1>
 		                <p>Centralized Content Listing Management</p>
 		                <div class="input-group">
 		                    <span class="input-group-addon"><i class="icon_profile"></i></span>

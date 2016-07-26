@@ -55,7 +55,7 @@
     <script src="includes/js/jquery.slimscroll.min.js"></script>
     <title>Tralistman</title>
 </head>
-<body>
+<body class="home-img3-body">
     <section id="container" class="">
         <aside>
             <div id="sidebar"  class="nav-collapse ">
@@ -80,7 +80,7 @@
                         </ul>
                     </li>
                     <li class="sub-menu">
-                        <a class="" href="#">
+                        <a class="" href="description-page.jsp">
                             <i class="icon_document_alt"></i>
                             <span>Description</span>
                         </a>
@@ -95,8 +95,8 @@
         <!--sidebar end-->
 
         <!--main content start-->
-        <section id="main-content" style="border-left: 5px solid #1f282f;">
-            <section class="wrapper" style="padding: 0px 15px; border-bottom: 4px solid #3f83bf;">
+        <section id="main-content" style="">
+            <section class="wrapper" style="padding: 0px 15px; border-bottom: 5px solid #1f282f;background-color: #67A4C1;">
                 <!--overview start-->
                 <div class="row" style="height: 45px; ">
                     <div class="col-lg-12">
@@ -107,7 +107,7 @@
             </section>
             <header id="myCarousel" class="carousel slide">
                 <!-- Indicators -->
-                <ol class="carousel-indicators">
+                <ol class="carousel-indicators" >
                     <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
                     <li data-target="#myCarousel" data-slide-to="1"></li>
                     <li data-target="#myCarousel" data-slide-to="2"></li>
@@ -144,9 +144,7 @@
                 </a>
             </header>
 
-            <div class="container">
-
-                <!-- Marketing Icons Section -->
+			<div class="container">
                 <div class="row">
                     <div class="col-lg-12">
                         <h1 class="page-header">
@@ -283,36 +281,51 @@
                 </div>-->
                 <!-- /.row -->
 
-              <!--  <hr> -->
+	              <!--  <hr> -->
+	
+	                <!-- Call to Action Section -->
+	                <!-- <div class="well">
+	                    <div class="row">
+	                        <div class="col-md-8">
+	                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Molestias, expedita, saepe, vero rerum deleniti beatae veniam harum neque nemo praesentium cum alias asperiores commodi.</p>
+	                        </div>
+	                        <div class="col-md-4">
+	                            <a class="btn btn-lg btn-default btn-block" href="#">Call to Action</a>
+	                        </div>
+	                    </div>
+	                </div> -->
+	
+	                <hr>
+	
+	                <!-- Footer -->
+	                <footer>
+	                    <div class="row">
+	                        <div class="col-lg-12" style="text-align:center">
+	                            <p>Copyright © Your Website 2014</p>
+	                        </div>
+	                    </div>
+	                </footer>
 
-                <!-- Call to Action Section -->
-                <!-- <div class="well">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Molestias, expedita, saepe, vero rerum deleniti beatae veniam harum neque nemo praesentium cum alias asperiores commodi.</p>
-                        </div>
-                        <div class="col-md-4">
-                            <a class="btn btn-lg btn-default btn-block" href="#">Call to Action</a>
-                        </div>
-                    </div>
-                </div> -->
-
-                <hr>
-
-                <!-- Footer -->
-                <footer>
-                    <div class="row">
-                        <div class="col-lg-12" style="text-align:center">
-                            <p>Copyright © Your Website 2014</p>
-                        </div>
-                    </div>
-                </footer>
-
-            </div>
+           	 	</div>
+			</div>
+               
 
         </section>
     </section>
+	<script>
 
+  // Hide Overflow of Body on DOM Ready //
+$(document).ready(function(){
+    $("body").css("overflow", "hidden");
+});
+
+// Show Overflow of Body when Everything has Loaded //
+$(window).load(function(){
+    $("body").css("overflow", "visible");        
+    var nice=$('html').niceScroll({cursorborder:"",cursorcolor:"#333333",cursorwidth:"8px", boxzoom:true, autohidemode:false});
+
+});
+</script>
     <script>
         $('.carousel').carousel({
             interval: 5000 //changes the speed
@@ -321,6 +334,7 @@
         $(document).ready(function(){
             var height = $(window).height();
             console.log(height);
+            $("#viewportdiv").niceScroll("#wrapperdiv",{cursorcolor:"#00F"});
         });
     </script>
 </body>
