@@ -251,8 +251,7 @@ table tr th { color: #688a7e;}
 }
 /*Modal Content*/
 .modal-content{
-    border-radius:0px;
-    background:rgba(255,255,255,0.9);
+    
 }
 .modal-header .close{
     font-weight: 300;
@@ -5066,6 +5065,160 @@ header.carousel .fill {
   background-size: cover;
 }
 
-.description-container{
-	color:#282828;
+
+
+/*Description-content css*/
+/* Inserted css for description*/
+span.emphasize {
+    font-style: italic;
+    font-weight: bold;
+    color: #31568b;
+}
+p.note {
+    font-style: italic;
+    color: #31568b;
+}
+.description-ID{
+	padding: 2px 17px;
+}
+.description-information{
+	/*background-color: #6CA6D3;*/
+	padding: 0;
+	color: #fff;
+}
+.description-information .descript-product{
+	text-align: center;
+	padding: 2% 2%;font-size: 3rem;
+	border-bottom: 5px solid #fff;
+	border-right: 2px solid #fff;
+}
+.description-information .descript-brand{
+	padding: 2% 0%;
+	font-size: 3rem;
+	text-align: center;
+	border-bottom: 5px solid #fff;
+	border-right: 2px solid #fff;
+}
+.description-information .descript-language{
+	padding: 2% 0%;
+	font-size: 3rem;
+	text-align: center;
+	border-bottom: 5px solid #fff;
+}
+.description-information .subtitle-text{
+	padding: 9% 3%;
+	text-align: center;
+}
+.description-information .subtitle-text h3{
+	line-height: 1;
+	padding-top: 12%;
+}
+
+.description-content{
+	border-top: 2px solid #6CA6D3;
+	border-bottom: 2px solid #6CA6D3;
+	border-right: 2px solid #6CA6D3;
+	background-color: #fff;
+	padding: 0;
+	color:#2E3B46;
+}
+.description-content .description-data{
+	border-right: 2px solid #6CA6D3;
+	padding-left: 2%;
+	height: 300px;
+	overflow-y: auto;
+}
+.description-content .description-data h5, .feature-supplied-group .feature-group h5,
+.feature-supplied-group .supplied-group h5, .description-save-update-group .save-group h5{
+	font-weight:800;
+}
+.description-feature-supplied-part{
+	padding: 0px;
+}
+.feature-supplied-group{
+	margin-bottom: 0px !important;
+	 margin-left: 0px;
+	 margin-top:0px !important;
+}
+.feature-supplied-group .feature-group{
+	padding: 0% 0% 0% 2%;
+	border-right:2px solid #6ca6d3;
+	height: 230px;
+	overflow-y: auto;
+	border-bottom: 2px solid #6ca6d3;
+}
+.feature-supplied-group .supplied-group{
+	padding: 0% 0% 0% 2%;
+	height: 230px;
+	overflow-y: auto;
+	border-bottom: 2px solid #6ca6d3;
+	width: 47%;
+}
+
+.description-save-update-group{
+	margin-top:0px !important;
+	margin-bottom: 0px !important;
+	margin-left:0px;	
+}
+.description-save-update-group .save-group{
+	padding: 0% 0% 0% 2%;
+	border-right: 2px solid #6ca6d3;
+	height: 70px;
+}
+.description-save-update-group .update-group{
+	padding: 2% 0%;
+	margin-right: 0px;
+	text-align:center;
+	margin-bottom: 0;
+}
+.description-save-update-group .update-group .fa-pencil{
+	color: #6CA6D3;
+	webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -o-transition: all 0.3s ease;
+    -ms-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+    display: flex;
+}
+
+.description-save-update-group .update-group .fa-pencil:hover{
+	color: #2e3b46;
+}
+.bgColor-UK{
+	background-color:#446CB3;
+}
+.bgColor-US{
+	background-color:#D64541;
+}
+.bgColor-DE{
+	
+	background-color:#F9BF3B;
+}
+.bgColor-IT{
+	background-color:#26A65B;
+}
+.bgColor-FR{
+	background-color:#1F3A93;
+}
+.bgColor-ES{
+	background-color:#F5AB35;
+}
+.bgColor-JP{
+	background-color:#D24D57;
+}
+.header-descript-UK{
+	padding-left: 2%;
+    background-color: #446CB3;
+    margin: 0;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    color: #fff;
+}
+.header-descript-US{
+	padding-left: 2%;
+    background-color: #D64541;
+    margin: 0;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    color: #fff;
 }

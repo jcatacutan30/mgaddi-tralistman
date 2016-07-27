@@ -23,8 +23,9 @@
 
     <link href="includes/css/widgets.css" rel="stylesheet">
     <link href="includes/css/equal-height-columns.css" rel="stylesheet">
-    <link href="includes/css/style.css" rel="stylesheet">
+  
     <link href="includes/css/style-responsive.css" rel="stylesheet" />
+      <link href="includes/css/style.css" rel="stylesheet">
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 -->
     <!--[if lt IE 9]>
     <script src="includes/js/html5shiv.js"></script>
@@ -151,30 +152,26 @@
 					<div id="display-record">
 						
 					</div>
-					<div class="row" style="padding: 2px 17px;">
-						<div id="" class="description-container">
+				<!-- 	<div class="row description-ID">
+						<div id="sample" class="description-container">
 							<div class="row-eq-height">
-								<div class="col-lg-3" style="background-color: #6CA6D3;padding: 0;color: #fff;">
-									<div class="col-lg-6" style="padding: 2% 2%;font-size: 3rem;border-bottom: 5px solid #fff;border-right: 2px solid #fff;text-align: center;"> 
+								<div class="col-lg-3 description-information">
+									<div class="col-lg-6 descript-product"> 
 											<span>HC</span>
 									</div>
-									<div class="col-lg-4" style="padding: 2% 0%;font-size: 3rem;text-align: center;border-bottom: 5px solid #fff;border-right: 2px solid #fff;">
+									<div class="col-lg-4 descript-brand">
 										<span> AG</span>
 									</div>
-									<div class="col-lg-2" style="padding: 2% 0%;font-size: 3rem;text-align: center;border-bottom: 5px solid #fff;">
+									<div class="col-lg-2 descript-language">
 										<span>UK</span>
 									</div>
-									<div class="col-lg-12" style="padding: 9% 3%;text-align: center;">
-										<h3 style="line-height: 1;padding-top: 12%;">OFFICIAL ONE DIRECTION 1D LEATHER WALLET CASE FOR</h3>
+									<div class="col-lg-12 subtitle-text">
+										<h3>OFFICIAL ONE DIRECTION 1D LEATHER WALLET CASE FOR</h3>
 									</div>
-									<footer>
-										
-												  Update
-										
-									</footer>
+								
 								</div>
-								<div class="col-lg-9" style="border-top: 2px solid #6CA6D3;border-bottom: 2px solid #6CA6D3;border-right: 2px solid #6CA6D3;background-color: #fff;">
-									<div class="description-content col-lg-7" style="border-right: 2px solid #6CA6D3;">
+								<div class="col-lg-9 description-content">
+									<div class="description-data col-lg-7">
 										<h5>Description: </h5>
 										<p>Are you a true 'Directioner' or know someone that is? Why not treat yourself or someone special to an official One Direction licensed case.</p>
 										<p><span class="emphasize">Designed for modern lifestyle.</span> One Direction's soft leather wallet style mobile case has been handmade to 
@@ -194,12 +191,11 @@
 										 	selection of One Direction designs to fit your personality and unique sense of style.
 									 	</p>
 								 	</div>
-								 	<div class="col-lg-5">
-								 		
-								 		<div class="row">
-								 			<div class="col-lg-7">
+								 	<div class="col-lg-5 description-feature-supplied-part">
+								 		<div class="row feature-supplied-group">
+								 			<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 feature-group">
 									 			<h5>Features</h5>
-									 				<ul>
+									 				<ul style="padding-left: 6%;">
 									 					<li>Official licensed One Direction product</li>
 									 					<li>Handcrafted leather construction</li>
 									 					<li>Multiple card slots for ID or credit cards</li>
@@ -208,25 +204,28 @@
 									 					<li>Full access to all ports and speakers</li>
 							 						</ul>
 									 		</div>
-									 		<div class="col-lg-5">
+									 		<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 supplied-group" >
 									 			<h5>Supplied</h5>
 									 			<p>1 x Official licensed One Direction Leather Wallet Case</p>
 									 			<p>Mobile device not supplied</p>
 									 			<p class="note">Check out our eBay Shop to browse our huge selection of originally designed protective cases for your mobile device.</p>
 									 		</div>
 								 		</div>
-								 		<div class="row" style="margin-top:0px;">
-								 			<div class="col-lg-12">
+								 		<div class="row description-save-update-group">
+								 			<div class="col-lg-9 col-md-8 save-group">
 								 				<h5>Save:</h5>
 								 				<p>Free Worldwide Shipping</p>
 								 			</div>
-								 			
+								 			<div class="col-lg-3 update-group">
+								 				<i class="fa fa-pencil fa-3x"></i>
+								 			</div>
 								 		</div>
 								 	</div>
+								 	
 								</div>
 							</div>
 						</div>
-					</div>
+					</div> -->
 				
             </section>
 			
@@ -247,7 +246,25 @@
            		</div>
 		</section>
     </section>
-    
+<div class="modal fade in" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
+                                  <div class="modal-dialog">
+                                      <div class="modal-content">
+                                          <div class="modal-header">
+                                              <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                              <h4 class="modal-title" id="groupID"><span></span></h4>
+                                          </div>
+                                          <div class="modal-body">
+
+                                              Body goes here...
+
+                                          </div>
+                                          <div class="modal-footer">
+                                              <button data-dismiss="modal" class="btn btn-default" type="button">Close</button>
+                                              <button class="btn btn-success" type="button">Save changes</button>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
 <script>
 
   // Hide Overflow of Body on DOM Ready //
@@ -258,79 +275,22 @@ $(document).ready(function(){
 // Show Overflow of Body when Everything has Loaded //
 
 </script>
-    <script>
-        $('.carousel').carousel({
-            interval: 5000 //changes the speed
-        })
+ <script>
+  $('.carousel').carousel({
+      interval: 5000 //changes the speed
+  });
 
-        $(document).ready(function(){
-            var height = $(window).height();
-            console.log(height);
-            $("#viewportdiv").niceScroll("#wrapperdiv",{cursorcolor:"#00F"});
-            
-            $('#icon-brands').click(function(){
-        		if($(this).hasClass("fa-chevron-circle-down")){
-        			$(this).removeClass("fa-chevron-circle-down");
-        			$(this).addClass("fa-chevron-circle-up");
-        			$('#product-list').hide();
-        			$('#language-list').hide();
-        			$('#brand-list').show();
-        			$('#group-container').slideToggle('slow');
-        			displayBrands();
-        			
-        		}
-        		else{
-        			$(this).removeClass("fa-chevron-circle-up");
-        			$(this).addClass("fa-chevron-circle-down");
-        			$('#group-container').slideToggle('medium');
-        			
-        		}
-        		
+  $(document).ready(function(){
+      var height = $(window).height();
+      console.log(height);
+      $("#viewportdiv").niceScroll("#wrapperdiv",{cursorcolor:"#00F"});
       
-            });
-            
-            $('#icon-products').click(function(){
-        		if($(this).hasClass("fa-chevron-circle-down")){
-        			$(this).removeClass("fa-chevron-circle-down");
-        			$(this).addClass("fa-chevron-circle-up");
-        			
-        			$('#language-list').hide();
-        			$('#brand-list').hide();
-        			$('#product-list').show();
-        			$('#group-container').slideToggle('medium');
-        			var brand = $('#hidden-brand').val();
-        			displayproductType(brand);
-        		}
-        		else{
-        			$(this).removeClass("fa-chevron-circle-up");
-        			$(this).addClass("fa-chevron-circle-down");
-        			$('#group-container').slideToggle('medium');
-        		}
-        		
-      
-            });
-            
-            $('#icon-languages').click(function(){
-        		if($(this).hasClass("fa-chevron-circle-down")){
-        			$(this).removeClass("fa-chevron-circle-down");
-        			$(this).addClass("fa-chevron-circle-up");
-        			$('#product-list').hide();
-        			$('#brand-list').hide();
-        			$('#language-list').show();
-        			$('#group-container').slideToggle('medium');
-        			var brand = $('#hidden-brand').val();
-        			var product = $('#hidden-product').val();
-        			displayLanguages(brand,product);
-        		}
-        		else{
-        			$(this).removeClass("fa-chevron-circle-up");
-        			$(this).addClass("fa-chevron-circle-down");
-        			$('#group-container').slideToggle('medium');
-        		}
-        		
-      
-            });
-        });
+     
+      getCountDescriptionChar();
+  });
+  function getCountDescriptionChar(){
+	  
+  }
     </script>
 </body>
 </html>
