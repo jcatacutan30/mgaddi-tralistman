@@ -1,59 +1,5 @@
 $(document).ready(function(){
-	
-//	$('#brand-down').click(function(){
-//		if($(this).hasClass("fa-chevron-circle-down")){
-//			$(this).removeClass("fa-chevron-circle-down");
-//			$(this).addClass("fa-chevron-circle-up");
-//			$("#container-brands").slideToggle( "fast" );
-//			displayBrands();
-//		}
-//		else{
-//			$(this).removeClass("fa-chevron-circle-up");
-//			$(this).addClass("fa-chevron-circle-down");
-//			$("#container-brands").slideToggle( "medium" );
-//		}
-//				
-//	});
-//	
-//	$('#product-down').click(function(){
-//		if($(this).hasClass("fa-chevron-circle-down")){
-//			$(this).removeClass("fa-chevron-circle-down");
-//			$(this).addClass("fa-chevron-circle-up");
-//			$("#container-products").slideToggle( "fast" );
-//			var brand = $('#hidden-brand').val();
-//			
-//			displayproductType(brand);
-//			var product = $('#hidden-product').val();
-//			
-//			//displayDescription(brand,product,0);
-//			
-//		}
-//		else{
-//			$(this).removeClass("fa-chevron-circle-up");
-//			$(this).addClass("fa-chevron-circle-down");
-//			$("#container-products").slideToggle( "medium" );
-//		}
-//				
-//	});
-//	
-//	$('#language-down').click(function(){
-//		if($(this).hasClass("fa-chevron-circle-down")){
-//			$(this).removeClass("fa-chevron-circle-down");
-//			$(this).addClass("fa-chevron-circle-up");
-//			$("#container-languages").slideToggle( "fast" );
-//			var brand = $('#hidden-brand').val();
-//			var product = $('#hidden-product').val();
-//			
-//			displayLanguages(brand,product);
-//		}
-//		else{
-//			$(this).removeClass("fa-chevron-circle-up");
-//			$(this).addClass("fa-chevron-circle-down");
-//			$("#container-languages").slideToggle( "medium" );
-//		}
-//				
-//	});
-	
+		
 	 $('#icon-brands').click(function(){
 	  		if($(this).hasClass("fa-chevron-circle-down")){
 	  			$(this).removeClass("fa-chevron-circle-down");
@@ -187,9 +133,51 @@ function addEvent(e){
 function description_upadate_modal(e){
 	var groupID = e.currentTarget.dataset.grp;
 	$("#groupID span").text(groupID);
-	
+	updDescription(groupID);
 	
 }
+function updDescription(descriptionID)
+{
+var getdata = "Update Description";
+	
+	$.get('updateDescriptionServlet', 
+	{
+		
+		data : getdata,
+		descriptionID : descriptionID,
+
+		
+	},
+	function(response) 
+	{	
+		$.each(response, function(index, value) 
+		{
+			console.log(index + " " + value);
+			var body = ('    <label>Brands: </label> '
+					+'    <select name = "cboBrands"  id ="cboBrands" autofocus> '
+					+'        <option value="0">SELECT</option> '
+					+'    </select> '
+					+'    <br> '
+					+'    <br> '
+					+'    <label>Product Type: </label> '
+					+'    <select  name = "cboProductTypes" id="cboProductTypes" disabled> '
+					+'        <option value="0">SELECT</option> '
+					+'    </select> '
+					+'    <br> '
+					+'    <br> '
+					+'    <label>Language: </label> '
+					+'    <select name ="cboLanguages" id ="cboLanguages" disabled> '
+					+'        <option value="0">SELECT</option> '
+					+'    </select> ');
+			$('#modal-body').append(body);
+			
+		});
+			
+		
+	});
+}
+
+
 function clear(type){
 	if(type=='brands'){
 		
@@ -274,6 +262,7 @@ function displayLanguages(brand,product){
 	});
 
 }
+
 function displayDescription(brand, product, language){
 	var getdata = "Get All";
 	

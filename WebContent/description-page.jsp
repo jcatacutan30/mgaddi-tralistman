@@ -1,6 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+     <%@page import="tralistman.config.CkEditor"%>
+	<%@page import="tralistman.model.CkEditorData"%>
+	<%@taglib uri="http://ckeditor.com" prefix="ckeditor"%>
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
@@ -56,6 +58,8 @@
     <script src="includes/js/sparklines.js"></script>
     <script src="includes/js/jquery.slimscroll.min.js"></script>
     <script src="includes/js/description.js"></script>
+    
+   
     <title>Tralistman</title>
 </head>
 <body>
@@ -118,12 +122,13 @@
 				
 					<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
 						<input id="txt-products" type="text" class="form-control" placeholder="Language">
-						<i id="icon-products" class="fa fa-chevron-circle-down fa-4" aria-hidden="true" style="margin-left: 15px;margin-left: 15px;font-size: 37px;""></i>		
-					</div><!--/.col-->	
+						<i id="icon-products" class="fa fa-chevron-circle-down fa-4" aria-hidden="true" style="margin-left: 15px;margin-left: 15px;font-size: 37px;"></i>		
+					</div>
+					<!--/.col-->	
 					
 					<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
 						<input id="txt-languages" type="text" class="form-control" placeholder="Brands">
-						<i id="icon-languages" class="fa fa-chevron-circle-down fa-4" aria-hidden="true" style="margin-left: 15px; margin-left: 15px;font-size: 37px;""></i>		
+						<i id="icon-languages" class="fa fa-chevron-circle-down fa-4" aria-hidden="true" style="margin-left: 15px; margin-left: 15px;font-size: 37px;"></i>		
 					</div><!--/.col-->
 					
 				</div>
@@ -246,25 +251,81 @@
            		</div>
 		</section>
     </section>
+    
 <div class="modal fade in" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
-                                  <div class="modal-dialog">
-                                      <div class="modal-content">
-                                          <div class="modal-header">
-                                              <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                                              <h4 class="modal-title" id="groupID"><span></span></h4>
-                                          </div>
-                                          <div class="modal-body">
+	<div class="modal-dialog modal-lg" >
+    	<div class="modal-content">
+        	<div class="modal-header">
+            	<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                	<h4 class="modal-title" id="groupID">
+                		<span></span>
+                	</h4>
+            </div>
+		        <div class="modal-body">
 
-                                              Body goes here...
+<!-- UPDATE DESCRIPTION MODAL	 -->
+					<%
+				        CkEditorData ckEditor = new CkEditorData();
+				     %><br>    
+					<form method="post" name="frm-updDescription" action = "updateDescriptionServlet">					
+					    <label>Brands: </label>
+						    <select name = "cboBrands"  id ="cboBrands" autofocus>
+						        <option value="0">SELECT</option>
+						    </select>
+						    
+					    	<br><br>
+					    <label>Product Type: </label>
+						    <select  name = "cboProductTypes" id="cboProductTypes">
+						        <option value="0">SELECT</option>
+						    </select>
+						    
+					    		<br><br>
+					    <label>Language: </label>
+						    <select name ="cboLanguages" id ="cboLanguages">
+						        <option value="0">SELECT</option>
+						    </select>
+						    
+					    		<br><br>
+					    <label>Subtitle: </label>
+					    <br>
+					    	<input style="height: 50px; width: 700px;" id="txtSubtitle" name="txtSubtitle">
+					    	
+					    		<br><br>
+					    <label>Description: </label>
+					    <br>
+					    	<textarea name="txtDescription" id="txtDescription"></textarea>
+					    	<ckeditor:replace replace="txtDescription" basePath="CKEditor/" config="<%=ckEditor.getCkDescription()%>"></ckeditor:replace>
+					    	<br><br>
+					    	
+					    <label>Features: </label>
+					    <br>
+					    	<textarea style="height: 70px; width: 700px;" name ="txtFeatures" id ="txtFeatures"></textarea>
+					    
+					    <br><br>					    
+					    <label>Supplied: </label>					    
+					    <br>
+					    	<textarea name="txtSupplied" id="txtSupplied"></textarea>
+					    	<ckeditor:replace replace="txtSupplied" basePath="CKEditor/" config="<%=ckEditor.getCkSupplied()%>" ></ckeditor:replace>
+					    
+					    <br><br>
+					    <label>Save: </label>
+					    <br>
+					    	<input style="height: 50px; width: 700px;" name="txtSave" id="txtSave">
+					   
+					    <br><br>
+					    	<button type="submit" id = "btnEditDescription">UPDATE DESCRIPTION</button>
+					</form>
+<!-- /UPDATE DESCRIPTION MODAL	 -->
 
-                                          </div>
-                                          <div class="modal-footer">
-                                              <button data-dismiss="modal" class="btn btn-default" type="button">Close</button>
-                                              <button class="btn btn-success" type="button">Save changes</button>
-                                          </div>
-                                      </div>
-                                  </div>
-                              </div>
+				</div>
+					<div class="modal-footer">
+				    	<button data-dismiss="modal" class="btn btn-default" type="button">Close</button>
+				        	<button class="btn btn-success" type="button">Save changes</button>
+				    </div>
+    	</div>
+	</div>
+</div>
+
 <script>
 
   // Hide Overflow of Body on DOM Ready //

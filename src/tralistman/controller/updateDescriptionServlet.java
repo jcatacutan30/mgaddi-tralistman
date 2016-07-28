@@ -63,6 +63,7 @@ public class updateDescriptionServlet extends HttpServlet {
 	    	String BrandID = request.getParameter("brandID");
 	    	String ProductType = request.getParameter("productType");
 	    	String language = request.getParameter("languageID");
+	    	String descriptionID = request.getParameter("descriptionID");
 
 	    	System.out.println("Method: " + method);
 	    	System.out.println("Language: " + language);
@@ -102,6 +103,14 @@ public class updateDescriptionServlet extends HttpServlet {
 	    		dataList = descService.getAllData(BrandID, ProductType, language);
 	    		System.out.println(dataList);
 				json = new Gson().toJson(dataList);   	    		
+	    	}
+	    	
+	    	else if(method.equals("Update Description"))
+	    	{	    		
+	    		Map<String, String> description = new HashMap<String, String>();
+	    		description = descService.getDescription(descriptionID);
+	    		System.out.println(description);
+				json = new Gson().toJson(description);   	    		
 	    	}
 	      
 	    	response.setContentType("application/json");
