@@ -1,15 +1,26 @@
-$(document).ready(function() {
+/**
+ * 
+ */
+$(document).ready(function() 
+{	
+	getBrandID();
 	
-	$('#txt-brand_label').on("blur",function() {
+	document.getElementById("txt-brand_directory").value = "templates_ebay/";
+	$('#txt-brand_label').on('input',function() {
 		
 		var brand_label = document.getElementById("txt-brand_label").value;
 		var brand_label = brand_label.toUpperCase();
-		checkBrandLabel(brand_label);	
-
-		document.getElementById("txt-brand_label").value = brand_label;		
+		checkBrandLabel(brand_label);
+		document.getElementById("txt-brand_label").value = brand_label;				
+	});
+	
+$('#cbo-packaging').change('click',function() {
 		
-	})
-	;
+	var a = document.getElementById("cbo-packaging").checked;
+	alert(a);
+		
+	});
+
 });
 
 function checkValue(evt)
@@ -23,19 +34,44 @@ function checkValue(evt)
 
 function checkBrandLabel(label)
 {
+	var getdata = "check-BrandLabel";	
 	$.get('addBrandServlet', 
 	{
-		brandLabel : label
+		brandLabel : label,
+		data : getdata
 	},	
 		function(response) 
 		{		
 			if(response)
 				{
-					document.getElementById("lbl-brand_label").innerHTML = " Brand label already exist.";
+					document.getElementById("status-brand_label").innerHTML = " Brand label already exist.";
+					document.getElementById("txt-brand_directory").value = "templates_ebay/" + label.toLowerCase();
 				}
 			else
 				{
-					document.getElementById("lbl-brand_label").innerHTML = "";
+				
+					document.getElementById("status-brand_label").innerHTML = "";
+					document.getElementById("txt-brand_directory").value = "templates_ebay/" + label.toLowerCase();
+				}	
+		});
+}
+
+function getBrandID()
+{
+	var getdata = "get-BrandID";	
+	$.get('addBrandServlet', 
+	{
+		data : getdata
+	},	
+		function(response) 
+		{		
+			if(response)
+				{
+					document.getElementById("txt-brand_FPID").value = response;
+				}
+			else
+				{
+				document.getElementById("txt-brand_FPID").value = "";
 				}	
 		});
 }
@@ -47,9 +83,7 @@ function BrandValidation()
 	var brand_label = document.getElementById("txt-brand_label").value;
 	var brand_directory = document.getElementById("txt-brand_directory").value;
 	var brand_FPID = document.getElementById("txt-brand_FPID").value;
-	var brand_packaging = document.getElementById("cbo-brand_packaging").value;
-	var brand_label_status = document.getElementById('lbl-brand_label').innerHTML;
-	
+	var brand_label_status = document.getElementById('status-brand_label').innerHTML;
 	if(brand_name.length < 1)
 		{
 			window.alert("Brand name section should not be empty.");
@@ -64,7 +98,7 @@ function BrandValidation()
 			return false;
 		}
 	
-	else if(brand_directory.length < 1)
+	else if((brand_directory.length < 1) ||(brand_directory == "templates_ebay/"))
 		{
 			window.alert("Brand directory section should not be empty.");
 			document.getElementById("txt-brand_directory").focus();
@@ -73,17 +107,11 @@ function BrandValidation()
 	
 	else if(brand_FPID.length < 1)
 		{
-			window.alert("Brand directory section should not be empty.");
+			window.alert("Brand FPID section should not be empty.");
 			document.getElementById("txt-brand_FPID").focus();
 			return false;
 		}
 	
-	else if(brand_packaging == "0")
-		{
-			window.alert("Please select brand packaging.");
-			document.getElementById("cbo-brand_packaging").focus();
-			return false;
-		}	
 	else if (brand_label_status != "")
 		{
 			window.alert("Please change brand label.");
