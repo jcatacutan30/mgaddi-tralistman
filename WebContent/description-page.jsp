@@ -166,6 +166,61 @@
                                           <div class="modal-body">
 
                                               Body goes here...
+ <!-- UPDATE DESCRIPTION MODAL     -->
+                    <%
+                        CkEditorData ckEditor = new CkEditorData();
+                     %><br>    
+                    <form method="post" name="frm-updDescription" action = "updateDescriptionServlet">                    
+                        <label>Brands: </label>
+                            <select name = "cboBrands"  id ="cboBrands" autofocus>
+                                <option value="0">SELECT</option>
+                            </select>
+                            
+                            <br><br>
+                        <label>Product Type: </label>
+                            <select  name = "cboProductTypes" id="cboProductTypes">
+                                <option value="0">SELECT</option>
+                            </select>
+                            
+                                <br><br>
+                        <label>Language: </label>
+                            <select name ="cboLanguages" id ="cboLanguages">
+                                <option value="0">SELECT</option>
+                            </select>
+                            
+                                <br><br>
+                        <label>Subtitle: </label>
+                        <br>
+                            <input style="height: 50px; width: 700px;" id="txtSubtitle" name="txtSubtitle">
+                            
+                                <br><br>
+                        <label>Description: </label>
+                        <br>
+                            <textarea name="txtDescription" id="txtDescription"></textarea>
+                            <ckeditor:replace replace="txtDescription" basePath="CKEditor/" config="<%=ckEditor.getCkDescription()%>"></ckeditor:replace>
+                            <br><br>
+                            
+                        <label>Features: </label>
+                        <br>
+                            <textarea style="height: 70px; width: 700px;" name ="txtFeatures" id ="txtFeatures"></textarea>
+                        
+                        <br><br>                        
+                        <label>Supplied: </label>                        
+                        <br>
+                            <textarea name="txtSupplied" id="txtSupplied"></textarea>
+                            <ckeditor:replace replace="txtSupplied" basePath="CKEditor/" config="<%=ckEditor.getCkSupplied()%>" ></ckeditor:replace>
+                        
+                        <br><br>
+                        <label>Save: </label>
+                        <br>
+                            <input style="height: 50px; width: 700px;" name="txtSave" id="txtSave">
+                       
+                        <br><br>
+                            <button type="submit" id = "btnEditDescription">UPDATE DESCRIPTION</button>
+                    </form>
+<!-- /UPDATE DESCRIPTION MODAL     -->
+                                              
+                                              
 
                                           </div>
                                           <div class="modal-footer">

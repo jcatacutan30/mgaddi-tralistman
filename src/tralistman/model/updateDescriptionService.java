@@ -191,6 +191,56 @@ public class updateDescriptionService {
 
 	}
 	
+    public Map<String, String> getDescription(String descriptionID) {
+
+        Map<String, String> description = new HashMap<String, String>();
+        conn = DbConnection.PALServerCFXb2b();
+        try {            
+
+            System.out.println("This is language => "+descriptionID);            
+            
+            query = conn.prepareStatement("SELECT a.BrandDescriptionID, a.Description, a.Features, a.Supplied, a.Save, b.Name, b.BrandID, c.Description, c.ProductColorID, d.Name AS 'LanguageName', d.LanguageID, e.subtitle  "+
+                            "FROM description_template_content a "+
+                            "INNER JOIN brands b USING (BrandID)"+
+                            "INNER JOIN uv_product_colors c USING (ProductColorID) "+
+                            "INNER JOIN languages d USING(LanguageID)"+
+                            "INNER JOIN subtitles e "+
+                            "ON (a.`BrandID` = e.`BrandID` AND a.`LanguageID` = e.`LanguageID` AND a.`ProductColorID` = e.`ProductColorID`)"+
+                            "WHERE a.BrandDescriptionID = '"+ descriptionID +"'");
+            System.out.println("check this" + query);
+            rs = query.executeQuery();
+            
+            while (rs.next()) 
+            {
+                description.put("ID",rs.getString("a.BrandDescriptionID"));
+                description.put("Description",rs.getString("a.Description"));
+                description.put("Features",rs.getString("a.Features"));
+                description.put("Supplied",rs.getString("a.Supplied"));
+                description.put("Save",rs.getString("a.Save"));
+                description.put(rs.getString("b.BrandID"),rs.getString("b.Name"));
+                description.put(rs.getString("c.ProductColorID"),rs.getString("c.Description"));
+                description.put(rs.getString("d.LanguageID"),rs.getString("LanguageName"));
+                description.put("Subtitle",rs.getString("e.subtitle"));
+                
+            }
+            
+        }
+        catch (Exception e) 
+        {
+            System.out.println(e);
+        }
+
+        finally 
+        {
+            DbConnection.closeDB(conn, query, rs);
+        }
+
+        return description;
+
+    }
+    
+
+	
 	public String getSubtitle(String brandID, String productColorID, String languageID) {
 		String subtitle = null;
 		conn = DbConnection.PALServerCFXb2b();

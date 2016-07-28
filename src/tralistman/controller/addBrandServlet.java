@@ -25,10 +25,12 @@ public class addBrandServlet extends HttpServlet{
 		String brand_label = (request.getParameter("txt-brand_label")).toUpperCase();
 		String brand_directory = request.getParameter("txt-brand_directory");
 		String brand_FPID = request.getParameter("txt-brand_FPID");
-		String brand_packaging = request.getParameter("cbo-brand_packaging");		
+        String brand_packaging = request.getParameter("cbo-packaging");
+        String brand_max_packaging = request.getParameter("cbo-max_packaging");        
+
 		String date_added = dateFormat.format(date);
 		
-		addBrand = method.addBrand(brand_name, brand_label, brand_directory, brand_FPID, brand_packaging, date_added);
+        addBrand = method.addBrand(brand_name, brand_label, brand_directory, brand_FPID,brand_packaging, brand_max_packaging, date_added);
 		if(addBrand)
 		{
 			System.out.println("Brands successfully added to the database.");

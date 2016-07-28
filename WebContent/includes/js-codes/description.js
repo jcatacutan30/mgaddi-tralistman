@@ -187,9 +187,50 @@ function addEvent(e){
 function description_upadate_modal(e){
 	var groupID = e.currentTarget.dataset.grp;
 	$("#groupID span").text(groupID);
-	
-	
+    updDescription(groupID);
+    
 }
+
+function updDescription(descriptionID)
+{
+var getdata = "Update Description";
+    
+    $.get('updateDescriptionServlet', 
+    {
+        
+        data : getdata,
+        descriptionID : descriptionID,
+
+        
+    },
+    function(response) 
+    {    
+        $.each(response, function(index, value) 
+        {
+            console.log(index + " " + value);
+            var body = ('    <label>Brands: </label> '
+                    +'    <select name = "cboBrands"  id ="cboBrands" autofocus> '
+                    +'        <option value="0">SELECT</option> '
+                    +'    </select> '
+                    +'    <br> '
+                    +'    <br> '
+                    +'    <label>Product Type: </label> '
+                    +'    <select  name = "cboProductTypes" id="cboProductTypes" disabled> '
+                    +'        <option value="0">SELECT</option> '
+                    +'    </select> '
+                    +'    <br> '
+                    +'    <br> '
+                    +'    <label>Language: </label> '
+                    +'    <select name ="cboLanguages" id ="cboLanguages" disabled> '
+                    +'        <option value="0">SELECT</option> '
+                    +'    </select> ');
+            $('#modal-body').append(body);
+            
+        });
+        
+    });
+}
+
 function clear(type){
 	if(type=='brands'){
 		
