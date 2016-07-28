@@ -1,9 +1,12 @@
-/**
- * 
- */
- $(document).ready(function() 
-{	 
-		$("#txtSubtitle").mouseout(function() {
+
+$(document).ready(function() 
+{	
+
+	getBrands();
+	getProductType();
+	getLanguage();
+	
+		$("#txtSubtitle").on('input',function() {
 			var str = document.getElementById("txtSubtitle").value;
 			var str = strDescription(str);
 			var str = str.toUpperCase();
@@ -19,28 +22,82 @@
 		});	 
 		
 
-		function strDescription(str) 
-		{		
-			var str = str.replace(/""/g, '"');
-            var str = str.replace(/ \• |^"\• |\•|\"/g,"");
-            var str = str.replace(/^"|^ |^[ ]*|"$/gm, "");
-            var str = str.replace(/‘|’/g, "'");
-			var str = str.replace("–", "-");
-			 var str = str.replace(/“/g, '"');
-			 var str = str.replace(/”/g, '"');
-				 
-				var i = 0, strLength = str.length;
-				for(i; i < strLength; i++) 
-				{
-					str = str.replace("  ", " ");
-				}
-				console.log(str);	
-				return str;
-		}
+	
 }); 
+
+function getBrands()
+{
+	var getdata = "Brand";
+	$.get('addDescriptionServlet', 
+			{
+				data : getdata				
+			},
+			function(response) 
+			{	
+
+				var cboBrands = $("#cboBrands");
+				$.each(response, function(index, value) 
+				{
+					$('<option>').val(index).text(value).appendTo(cboBrands);
+				});
+	
+			});	
+	
+	
+}
+
+function getProductType()
+{
+	var getdata = "Product type";
+	$.get('addDescriptionServlet', 
+			{
+				data : getdata				
+			},
+			function(response) 
+			{	
+				var productType = $("#cboProductTypes");
+				$.each(response, function(index, value) 
+				{
+					$('<option>').val(index).text(value).appendTo(productType);
+				});
+	
+			});	
+}
+
+function getLanguage()
+{
+	var getdata = "Language";
+	$.get('addDescriptionServlet', 
+			{
+				data : getdata				
+			},
+			function(response) 
+			{	
+				var language = $("#cboLanguages");
+				$.each(response, function(index, value) 
+				{
+					$('<option>').val(index).text(value).appendTo(language);
+				});
+	
+			});	
+}
  
-
-
+function strDescription(str) 
+{		
+	var str = str.replace(/""/g, '"');
+    var str = str.replace(/ \• |^"\• |\•|\"/g,"");
+    var str = str.replace(/^"|^ |^[ ]*|"$/gm, "");
+    var str = str.replace(/‘|’/g, "'");
+	var str = str.replace("–", "-");
+	var str = str.replace(/“/g, '"');
+	var str = str.replace(/”/g, '"');
+	var i = 0, strLength = str.length;
+		for(i; i < strLength; i++) 
+		{
+			str = str.replace("  ", " ");
+		}
+	return str;
+}
 function DescriptionValidation() 
 {
 	var result;
@@ -52,7 +109,6 @@ function DescriptionValidation()
 	var features = document.getElementById("txtFeatures").value;
 	var supplied = CKEDITOR.instances.txtSupplied.getData();
 	var save = document.getElementById("txtSave").value;
-	alert(subtitle+description+features+supplied+save)
 
 	if (brand == "0") 
 	{

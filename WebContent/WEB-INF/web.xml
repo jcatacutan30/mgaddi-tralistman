@@ -53,6 +53,25 @@
 		<servlet-name>addBrandServlet</servlet-name>
 		<url-pattern>/addBrandServlet</url-pattern>
 	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>addDescriptionServlet</servlet-name>
+		<servlet-class>tralistman.controller.addDescriptionServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>addDescriptionServlet</servlet-name>
+		<url-pattern>/addDescriptionServlet</url-pattern>
+	</servlet-mapping>
+	
+		<servlet>
+		<servlet-name>viewBrandServlet</servlet-name>
+		<servlet-class>tralistman.controller.viewBrandServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>viewBrandServlet</servlet-name>
+		<url-pattern>/viewBrandServlet</url-pattern>
+	</servlet-mapping>
+	
 
 
 </web-app>	

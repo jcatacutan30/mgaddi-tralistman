@@ -46,7 +46,9 @@ public class loginServlet extends HttpServlet{
 			data.setUserid(userid);
 			data.setUsertype(usertype);	
 			request.getSession().setAttribute("data", data);
-            request.getRequestDispatcher("home-page.jsp").forward(request, response);
+            //request.getRequestDispatcher("home-page.jsp").forward(request, response);
+            response.sendRedirect("home-page.jsp");
+          
 		}
 		
 	}

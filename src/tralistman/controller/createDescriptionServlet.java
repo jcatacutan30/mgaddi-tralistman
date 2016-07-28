@@ -41,7 +41,8 @@ public class createDescriptionServlet  extends HttpServlet {
 			out.println("<script type=\"text/javascript\">");
 			out.println("alert('Description template already exists in the database!');");
 			out.println("</script>");
-			request.getRequestDispatcher("create-description.jsp").include(request, response);
+			response.sendRedirect("add-description.jsp");
+			//request.getRequestDispatcher("create-description.jsp").include(request, response);
 		}
 		else
 		{			

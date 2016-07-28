@@ -197,6 +197,7 @@ function addEvent(e){
 		var product_id_id = $('#hidden-product').val();
 		$('#hidden-language').val(res);
 		$('#txt-language').val(e.currentTarget.innerText);
+		alert(product_id_id);
 		
 		displayDescription(brand_id,product_id_id,res);
 	}
@@ -284,6 +285,7 @@ function displayDescription(brand, product,language){
 	},
 	function(response) 
 	{	
+		alert(response);
 		//console.log(response[1]);
 		$("#subtitle").append(response[5]);
 		var des =response[1];

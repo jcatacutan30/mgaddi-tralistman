@@ -9,7 +9,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <script src="includes/js/jquery-1.11.1.js" type="text/javascript"></script> 
-<script src="includes/js/upd-description.js" charset="utf-8"></script>
+<script src="includes/js-codes/upd-description.js" charset="utf-8"></script>
 <title>Insert title here</title>
 
 </head>
