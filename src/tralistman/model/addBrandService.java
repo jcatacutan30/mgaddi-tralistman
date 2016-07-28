@@ -15,26 +15,28 @@ public class addBrandService {
     public boolean addBrand(String brand_name, String brand_label, String brand_directory, String brand_FPID, String brand_packaging, String brand_max_packaging, String date_added)
 	{
 		int brandID = 0;
-        if(brand_max_packaging == "on")
+		int max_packaging=1;
+		int packaging = 1;
+		System.out.println(brand_max_packaging);
+		System.out.println(brand_packaging);
+
+        if(brand_max_packaging == null)
         {
-            brand_max_packaging = "1";
-        }
-        else if (brand_packaging == "on")
+        	max_packaging =0;
+        }        
+        if(brand_packaging == null)
         {
-            brand_packaging = "1";
+        	packaging = 0;
         }
-        else
-        {
-            brand_packaging = "0";
-            brand_max_packaging = "0";
-        }
+
+    
 
 		brandID = getBrandID();
 		conn = DbConnection.PALServerCFXb2b();
 		try {
 			query = conn.prepareStatement("INSERT INTO brands "
                     + "(BrandID,Name,Label,TemplateDirectory,BrandFPID,HasPackaging,HasMaxSizePackaging, DateAdded)" + "VALUES('" + brandID + "','" + brand_name
-                    + "','" + brand_label + "','" + brand_directory + "','" + brand_FPID + "'," + brand_packaging + "," + brand_max_packaging + ",'" + date_added + "')");
+                    + "','" + brand_label + "','" + brand_directory + "','" + brand_FPID + "'," + packaging + "," + max_packaging + ",'" + date_added + "')");
 			System.out.println(query);
 			if (query.execute());
 			{

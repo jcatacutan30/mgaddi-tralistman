@@ -29,7 +29,6 @@ public class addBrandServlet extends HttpServlet{
         String brand_max_packaging = request.getParameter("cbo-max_packaging");        
 
 		String date_added = dateFormat.format(date);
-		
         addBrand = method.addBrand(brand_name, brand_label, brand_directory, brand_FPID,brand_packaging, brand_max_packaging, date_added);
 		if(addBrand)
 		{
@@ -45,10 +44,22 @@ public class addBrandServlet extends HttpServlet{
 	{
 		addBrandService methods = new addBrandService();
 		String json = null;
-		boolean brandLabel_status = true;
+		boolean brandLabel_status;
+		String method = request.getParameter("data");		
 		String brand_label = request.getParameter("brandLabel");
-    	brandLabel_status = methods.checkBrandLabel(brand_label);
-    	json = new Gson().toJson(brandLabel_status);
+		int brandID;
+		
+		if(method.equals("check-BrandLabel"))
+    	{
+			brandLabel_status = methods.checkBrandLabel(brand_label);
+	    	json = new Gson().toJson(brandLabel_status);
+    	}
+		else if(method.equals("get-BrandID"))
+    	{
+			brandID = methods.getBrandID();
+	    	json = new Gson().toJson(brandID);
+    	}
+    	
     	response.setContentType("application/json");
 	    response.setCharacterEncoding("UTF-8");
         response.getWriter().write(json);

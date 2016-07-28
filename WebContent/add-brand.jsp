@@ -3,11 +3,9 @@
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-
 <script src="includes/js/jquery-1.11.1.js" type="text/javascript"></script> 
 <script src="includes/js-codes/add-brand.js" charset="utf-8"></script>
 <link href="includes/css/add-brand.css" rel="stylesheet" type="text/css">
-
 
 </head>
 <body>

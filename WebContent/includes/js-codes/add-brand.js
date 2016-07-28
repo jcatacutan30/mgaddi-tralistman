@@ -13,14 +13,6 @@ $(document).ready(function()
 		checkBrandLabel(brand_label);
 		document.getElementById("txt-brand_label").value = brand_label;				
 	});
-	
-$('#cbo-packaging').change('click',function() {
-		
-	var a = document.getElementById("cbo-packaging").checked;
-	alert(a);
-		
-	});
-
 });
 
 function checkValue(evt)
@@ -65,6 +57,7 @@ function getBrandID()
 	},	
 		function(response) 
 		{		
+		console.log(response);
 			if(response)
 				{
 					document.getElementById("txt-brand_FPID").value = response;
