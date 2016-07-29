@@ -44,7 +44,9 @@ public class createDescriptionService {
 		Description = Description.replaceAll("</p><p><strong>", emp);
 		Description = Description.replaceAll("</strong>", "</span>");
 		Supplied = Supplied.replaceAll("<br /><br /><em>", sup);
+		Supplied = Supplied.replaceAll("</p><p><br /><em>", sup);
 		Supplied = Supplied.replaceAll("</p><p><em>", sup);
+		Supplied = Supplied.replaceAll("</p><p></p><p><em>", sup);
 		Supplied = Supplied.replaceAll("<br />", "</p>%0d%0a<p>");
 		Supplied = Supplied.replaceAll("</em></p>", "</p>");
 		Description = decodeTemplate(Description);	

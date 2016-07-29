@@ -4867,14 +4867,15 @@ body.modal-open,
   transform: translate(0, 0);
 }
 .modal-dialog {
-  margin-left: auto;
-  margin-right: auto;
-  width: auto;
-  padding: 10px;
-  z-index: 1050;
+ /*  margin-left: auto;
+  margin-right: auto; */
+  width: 740px;
+ /*  padding: 10px;
+  z-index: 1050; */
 }
 .modal-content {
   position: relative;
+  left: 100%;
   background-color: #ffffff;
   border: 1px solid #999999;
   border: 1px solid rgba(0, 0, 0, 0.2);
@@ -4960,8 +4961,8 @@ body.modal-open,
 @media screen and (min-width: 768px) {
   .modal-dialog {
     left: 50%;
-    right: auto;
-    width: 600px;
+    right: 100px;
+    width: 740px;
     padding-top: 30px;
     padding-bottom: 30px;
   }

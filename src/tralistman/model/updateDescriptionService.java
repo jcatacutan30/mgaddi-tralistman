@@ -217,9 +217,9 @@ public class updateDescriptionService {
                 description.put("Features",rs.getString("a.Features"));
                 description.put("Supplied",rs.getString("a.Supplied"));
                 description.put("Save",rs.getString("a.Save"));
-                description.put(rs.getString("b.BrandID"),rs.getString("b.Name"));
-                description.put(rs.getString("c.ProductColorID"),rs.getString("c.Description"));
-                description.put(rs.getString("d.LanguageID"),rs.getString("LanguageName"));
+                description.put("BrandID",rs.getString("b.BrandID"));
+                description.put("ProductID",rs.getString("c.ProductColorID"));
+                description.put("LanguageID",rs.getString("d.LanguageID"));
                 description.put("Subtitle",rs.getString("e.subtitle"));
                 
             }

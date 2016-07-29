@@ -19,21 +19,17 @@ public class descriptionServlet extends HttpServlet {
 	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 	{
 		response.setContentType("text/html");
-		descriptionService descService = new descriptionService();
-		Map<Integer, String> brands = new TreeMap<Integer, String>();
-		Map<Integer, String> productType = new TreeMap<Integer, String>();
-		Map<Integer, String> language = new TreeMap<Integer, String>();
-		brands = descService.getBrands();
-		productType = descService.getProductTypes();
-		language = descService.getLanguage();
+		String method = request.getParameter("method");
+		String brandID = request.getParameter("brandID");
+		String productID = request.getParameter("productID");
+		String languageID = request.getParameter("languageID");
+		String subtitle = request.getParameter("subtitle");
+		String description = request.getParameter("description");
+		String features = request.getParameter("features");
+		String supplied = request.getParameter("supplied");
+		String save = request.getParameter("save");
 		
-		descriptionModel data = new descriptionModel();
-		request.getSession().removeAttribute("data");
-		data.setBrands(brands);
-		data.setProductType(productType);
-		data.setLanguage(language);
-		request.getSession().setAttribute("data", data);
-		request.getRequestDispatcher("create-description.jsp").forward(request, response);
+		
 
 	}
 }

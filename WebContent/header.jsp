@@ -58,6 +58,10 @@
     <script src="includes/js/sparklines.js"></script>
     <script src="includes/js/jquery.slimscroll.min.js"></script>
     <script src="includes/js-codes/description.js"></script>
+    <script src="includes/js-codes/global.js"></script>
+    <script src="includes/js-codes/description-functions.js"></script>
+    
+    
     
     <title>Tralistman</title>
 </head>

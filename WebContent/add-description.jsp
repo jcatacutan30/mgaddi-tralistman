@@ -14,8 +14,9 @@
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js" type="text/javascript" charset="utf-8"></script>
 <script src="includes/js-codes/add-description.js" charset="utf-8"></script>
+    <script src="includes/js-codes/global.js"></script>
 <title>Insert title here</title>
-</head>
+</head>	
 <body>
 
 THIS IS ADD DESCRIPTION

@@ -53,86 +53,10 @@
 						</ul>
 						
 					</div>
-				</div>
+				</div>	
 				
-				
-					<div id="display-record">
-						
+					<div id="display-record">						
 					</div>
-				<!-- 	<div class="row description-ID">
-						<div id="sample" class="description-container">
-							<div class="row-eq-height">
-								<div class="col-lg-3 description-information">
-									<div class="col-lg-6 descript-product"> 
-											<span>HC</span>
-									</div>
-									<div class="col-lg-4 descript-brand">
-										<span> AG</span>
-									</div>
-									<div class="col-lg-2 descript-language">
-										<span>UK</span>
-									</div>
-									<div class="col-lg-12 subtitle-text">
-										<h3>OFFICIAL ONE DIRECTION 1D LEATHER WALLET CASE FOR</h3>
-									</div>
-								
-								</div>
-								<div class="col-lg-9 description-content">
-									<div class="description-data col-lg-7">
-										<h5>Description: </h5>
-										<p>Are you a true 'Directioner' or know someone that is? Why not treat yourself or someone special to an official One Direction licensed case.</p>
-										<p><span class="emphasize">Designed for modern lifestyle.</span> One Direction's soft leather wallet style mobile case has been handmade to 
-										be stylish and functional.</p>
-										<p>
-											<span class="emphasize">Refined style and protection.</span> This stylish case suits any occasion whist keeping your mobile device 
-											protected and functional. It is designed to be sleek enough for your pocket, yet secure with its magnetic closure system to hold your mobile 
-											device whilst allowing easy access to ports and sockets.
-										</p>
-										<p>
-											<span class="emphasize">Form meets function.</span> This wallet conveniently features three slots to hold your credit cards and cash. And
-											 when it is time to relax you can set your mobile device to your preferred viewing angle with its adaptable angular mechanism to watch 
-											 videos, check newsfeed or go social - the perfect partner for your mobile device.
-										 </p>
-										 <p>
-										 	<span class="emphasize">Impressive prints and designs.</span> For those with a taste for the latest fashion trends, we offer the widest 
-										 	selection of One Direction designs to fit your personality and unique sense of style.
-									 	</p>
-								 	</div>
-								 	<div class="col-lg-5 description-feature-supplied-part">
-								 		<div class="row feature-supplied-group">
-								 			<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 feature-group">
-									 			<h5>Features</h5>
-									 				<ul style="padding-left: 6%;">
-									 					<li>Official licensed One Direction product</li>
-									 					<li>Handcrafted leather construction</li>
-									 					<li>Multiple card slots for ID or credit cards</li>
-									 					<li>Multi-view stand. Ideal for watching movies</li>
-									 					<li>Magnetic closure system</li>
-									 					<li>Full access to all ports and speakers</li>
-							 						</ul>
-									 		</div>
-									 		<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 supplied-group" >
-									 			<h5>Supplied</h5>
-									 			<p>1 x Official licensed One Direction Leather Wallet Case</p>
-									 			<p>Mobile device not supplied</p>
-									 			<p class="note">Check out our eBay Shop to browse our huge selection of originally designed protective cases for your mobile device.</p>
-									 		</div>
-								 		</div>
-								 		<div class="row description-save-update-group">
-								 			<div class="col-lg-9 col-md-8 save-group">
-								 				<h5>Save:</h5>
-								 				<p>Free Worldwide Shipping</p>
-								 			</div>
-								 			<div class="col-lg-3 update-group">
-								 				<i class="fa fa-pencil fa-3x"></i>
-								 			</div>
-								 		</div>
-								 	</div>
-								 	
-								</div>
-							</div>
-						</div>
-					</div> -->
 				
             </section>
 			
@@ -153,83 +77,77 @@
            		</div>
 		</section>
     </section>
+    
 <div class="modal fade in" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
-                                  <div class="modal-dialog">
-                                      <div class="modal-content">
-                                          <div class="modal-header">
-                                              <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                                              <h4 class="modal-title">
-                                              	<i class="fa fa-list-alt" aria-hidden="true"></i>
-                                              	<span>Description Update</span>
-                                              </h4>
-                                          </div>
-                                          <div class="modal-body">
-
-                                              Body goes here...
- <!-- UPDATE DESCRIPTION MODAL     -->
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+					<h4 class="modal-title">
+						<i class="fa fa-list-alt" aria-hidden="true"></i>
+							<span>Description Update</span>
+					</h4>
+			</div>
+ 			<div class="modal-body">
+ 			<!-- UPDATE DESCRIPTION MODAL     -->
                     <%
                         CkEditorData ckEditor = new CkEditorData();
-                     %><br>    
-                    <form method="post" name="frm-updDescription" action = "updateDescriptionServlet">                    
+                     %>  
                         <label>Brands: </label>
-                            <select name = "cboBrands"  id ="cboBrands" autofocus>
+                            <select class="form-control"  name = "cboBrands"  id ="cboBrands" autofocus>
                                 <option value="0">SELECT</option>
                             </select>
                             
-                            <br><br>
+                            <br>
                         <label>Product Type: </label>
-                            <select  name = "cboProductTypes" id="cboProductTypes">
+                            <select class="form-control" name = "cboProductTypes" id="cboProductTypes">
                                 <option value="0">SELECT</option>
                             </select>
                             
-                                <br><br>
+                         <br> 
                         <label>Language: </label>
-                            <select name ="cboLanguages" id ="cboLanguages">
+                            <select class="form-control" name ="cboLanguages" id ="cboLanguages">
                                 <option value="0">SELECT</option>
                             </select>
                             
-                                <br><br>
+                        <br>
                         <label>Subtitle: </label>
                         <br>
-                            <input style="height: 50px; width: 700px;" id="txtSubtitle" name="txtSubtitle">
+                            <input class="form-control" style="height: 30px; width: 700px;" id="txtSubtitle" name="txtSubtitle">
                             
-                                <br><br>
+                        <br>
                         <label>Description: </label>
                         <br>
                             <textarea name="txtDescription" id="txtDescription"></textarea>
                             <ckeditor:replace replace="txtDescription" basePath="CKEditor/" config="<%=ckEditor.getCkDescription()%>"></ckeditor:replace>
-                            <br><br>
                             
+                        <br>                           
                         <label>Features: </label>
                         <br>
-                            <textarea style="height: 70px; width: 700px;" name ="txtFeatures" id ="txtFeatures"></textarea>
+                            <textarea class="form-control" style="height: 70px; width: 700px;" name ="txtFeatures" id ="txtFeatures"></textarea>
                         
-                        <br><br>                        
+                        <br>                    
                         <label>Supplied: </label>                        
                         <br>
                             <textarea name="txtSupplied" id="txtSupplied"></textarea>
                             <ckeditor:replace replace="txtSupplied" basePath="CKEditor/" config="<%=ckEditor.getCkSupplied()%>" ></ckeditor:replace>
                         
-                        <br><br>
+                        <br>
                         <label>Save: </label>
                         <br>
-                            <input style="height: 50px; width: 700px;" name="txtSave" id="txtSave">
-                       
-                        <br><br>
-                            <button type="submit" id = "btnEditDescription">UPDATE DESCRIPTION</button>
-                    </form>
-<!-- /UPDATE DESCRIPTION MODAL     -->
-                                              
+                            <input class="form-control" style="height: 30px; width: 700px;" name="txtSave" id="txtSave">				
+			</div>
+				<div class="modal-footer">
+					<button data-dismiss="modal" class="btn btn-default" type="button">Close</button>
+					<button class="btn btn-success" type="button" id = "btn-update-description">Save changes</button>                                    
+				</div>
+		</div>
+	</div>
+</div>
+<!-- /UPDATE DESCRIPTION MODAL     -->                                            
                                               
 
-                                          </div>
-                                          <div class="modal-footer">
-                                              <button data-dismiss="modal" class="btn btn-default" type="button">Close</button>
-                                              <button class="btn btn-success" type="button">Save changes</button>
-                                          </div>
-                                      </div>
-                                  </div>
-                              </div>
+                             
 <script>
 
   // Hide Overflow of Body on DOM Ready //

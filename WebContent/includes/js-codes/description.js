@@ -1,58 +1,5 @@
 $(document).ready(function(){
-	
-//	$('#brand-down').click(function(){
-//		if($(this).hasClass("fa-chevron-circle-down")){
-//			$(this).removeClass("fa-chevron-circle-down");
-//			$(this).addClass("fa-chevron-circle-up");
-//			$("#container-brands").slideToggle( "fast" );
-//			displayBrands();
-//		}
-//		else{
-//			$(this).removeClass("fa-chevron-circle-up");
-//			$(this).addClass("fa-chevron-circle-down");
-//			$("#container-brands").slideToggle( "medium" );
-//		}
-//				
-//	});
-//	
-//	$('#product-down').click(function(){
-//		if($(this).hasClass("fa-chevron-circle-down")){
-//			$(this).removeClass("fa-chevron-circle-down");
-//			$(this).addClass("fa-chevron-circle-up");
-//			$("#container-products").slideToggle( "fast" );
-//			var brand = $('#hidden-brand').val();
-//			
-//			displayproductType(brand);
-//			var product = $('#hidden-product').val();
-//			
-//			//displayDescription(brand,product,0);
-//			
-//		}
-//		else{
-//			$(this).removeClass("fa-chevron-circle-up");
-//			$(this).addClass("fa-chevron-circle-down");
-//			$("#container-products").slideToggle( "medium" );
-//		}
-//				
-//	});
-//	
-//	$('#language-down').click(function(){
-//		if($(this).hasClass("fa-chevron-circle-down")){
-//			$(this).removeClass("fa-chevron-circle-down");
-//			$(this).addClass("fa-chevron-circle-up");
-//			$("#container-languages").slideToggle( "fast" );
-//			var brand = $('#hidden-brand').val();
-//			var product = $('#hidden-product').val();
-//			
-//			displayLanguages(brand,product);
-//		}
-//		else{
-//			$(this).removeClass("fa-chevron-circle-up");
-//			$(this).addClass("fa-chevron-circle-down");
-//			$("#container-languages").slideToggle( "medium" );
-//		}
-//				
-//	});
+
 	
 	 $('#icon-brands').click(function(){
 	  		if($(this).hasClass("fa-chevron-circle-down")){
@@ -72,8 +19,7 @@ $(document).ready(function(){
 	  			$(this).addClass("fa-chevron-circle-down");
 	  			$('#group-container').slideToggle('medium');
 	  			
-	  		}
-	  		
+	  		}  		
 
 	      });
 	      
@@ -191,6 +137,8 @@ function description_upadate_modal(e){
     
 }
 
+
+/*UPDATE DESCRIPTION MODAL*/
 function updDescription(descriptionID)
 {
 var getdata = "Update Description";
@@ -206,30 +154,80 @@ var getdata = "Update Description";
     function(response) 
     {    
         $.each(response, function(index, value) 
-        {
-            console.log(index + " " + value);
-            var body = ('    <label>Brands: </label> '
-                    +'    <select name = "cboBrands"  id ="cboBrands" autofocus> '
-                    +'        <option value="0">SELECT</option> '
-                    +'    </select> '
-                    +'    <br> '
-                    +'    <br> '
-                    +'    <label>Product Type: </label> '
-                    +'    <select  name = "cboProductTypes" id="cboProductTypes" disabled> '
-                    +'        <option value="0">SELECT</option> '
-                    +'    </select> '
-                    +'    <br> '
-                    +'    <br> '
-                    +'    <label>Language: </label> '
-                    +'    <select name ="cboLanguages" id ="cboLanguages" disabled> '
-                    +'        <option value="0">SELECT</option> '
-                    +'    </select> ');
-            $('#modal-body').append(body);
+        {    
+        	value = value.replace(/%0d%0a/g,'');
+        	console.log(index + " " + value);
+        	var subtitle = document.getElementById("txtSubtitle");
+			var description = CKEDITOR.instances.txtDescription;
+			var features = document.getElementById("txtFeatures");
+			var supplied = CKEDITOR.instances.txtSupplied;
+			var save = document.getElementById("txtSave");
+			
+        	if(index == "Subtitle")
+        	{
+            	subtitle.value = value;
+
+        	}
+        	else if(index == "Description")
+        	{
+        		value = value.replace(/<\/p> <p><span class=\"emphasize\">/g,"</p><p><strong>");  
+        		value = value.replace(/<\/p><p><span class=\"emphasize\">/g,"</p><p><strong>");        		
+        		value = value.replace(/<\/span>/g,"</strong>");
+        		description.setData(value);
+        		console.log("DESCRITION " + value )
+
+        	}
+        	else if(index == "Supplied")
+        	{
+        		value = value.replace("</p><p>","<br>");
+        		value = value.replace(/<\/p><p class=\"note\">/g,"</p><p><em>")
+        		value = value.replace(/<\/p><p class=note>/g,"</p><p><em>")
+        		value = value.replace(/<\/p><p class=note>/g,"</p><p><em>")
+
+        		var lastString = value.substr(0,value.length -4);
+        		var newValue =  lastString + "</em></p>";
+        		supplied.setData(newValue);
+        		console.log("DESCRITION " + newValue )
+
+
+        	}
+        	else if(index == "Features")
+        	{
+        		features.value = value;
+        		console.log("DESCRITION " + value )
+
+
+        	}
+        	else if(index == "Save")
+        	{
+        		save.value = value;
+
+        	}
+        	
+        	else if (index == "BrandID")
+        	{
+        		
+        		document.getElementById("cboBrands").selectedIndex = value;
+        		
+        	}
+        	else if (index == "ProductID")
+        	{
+        		document.getElementById("cboProductTypes").selectedIndex = value;
+
+        	}
+    		document.getElementById("cboLanguages").selectedIndex = value;
+        	{
+        		
+        	}
+            
             
         });
         
     });
 }
+
+/*END - - UPDATE DESCRIPTION MODAL*/
+
 
 function clear(type){
 	if(type=='brands'){
@@ -380,7 +378,7 @@ function displayDescription(brand, product, language){
 			supplied = supplied.replace(/%0d%0a/g,'');
 			//console.log(supplied);
 			description_content = description_content.replace("</p>%0d%0a %0d%0a<p>", "</p><p>");
-			description_content = description_content.replace("%0d%0a", "");
+			description_content = description_content.replace(/%0d%0a/g,'');
 			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
 			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
 			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
@@ -419,7 +417,7 @@ function displayDescription(brand, product, language){
 																'</div>'+
 																'<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 supplied-group" >'+
 																	'<h5>Supplied</h5>'+
-																	value.Supplied+
+																	supplied+
 																'</div>'+
 															'</div>'+
 															'<div class="row description-save-update-group">'+
@@ -446,20 +444,3 @@ function displayDescription(brand, product, language){
 		$(".update-group").on("click", addEvent);
 	});
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
