@@ -93,6 +93,7 @@
                     <%
                         CkEditorData ckEditor = new CkEditorData();
                      %>  
+                     <div id = "descriptionID" ></div>
                         <label>Brands: </label>
                             <select class="form-control"  name = "cboBrands"  id ="cboBrands" autofocus>
                                 <option value="0">SELECT</option>

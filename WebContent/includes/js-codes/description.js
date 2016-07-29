@@ -215,8 +215,14 @@ var getdata = "Update Description";
         		document.getElementById("cboProductTypes").selectedIndex = value;
 
         	}
-    		document.getElementById("cboLanguages").selectedIndex = value;
+        	else if (index == "LanguageID")
         	{
+        		document.getElementById("cboLanguages").selectedIndex = value;      	
+        		
+        	}
+        	else if (index == "ID")
+        	{
+        		document.getElementById("descriptionID").innerHTML = value;      	
         		
         	}
             

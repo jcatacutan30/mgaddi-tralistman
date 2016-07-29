@@ -5,11 +5,8 @@ $(document).ready(function()
 	getLanguage();	
 	
 	$('#btn-update-description').click(function(){
-		var status = descriptionValidation();
-		if(status)
-		{
-			updateDescriptionTable();
-		}		 
+		var status = descriptionValidation();		
+		validateDescriptionUpdate(status); 
 	});	
 	
 	$("#txtFeatures").mouseout(function() {
@@ -100,9 +97,8 @@ function strDescription(str){
 	return str;
 }
 
-function updateDescriptionTable(){
-	
-	var data = "Update Description";
+function validateDescriptionUpdate(status)
+{
 	var brand = document.getElementById("cboBrands").value;
 	var prodType = document.getElementById("cboProductTypes").value;
 	var language = document.getElementById("cboLanguages").value;
@@ -111,10 +107,49 @@ function updateDescriptionTable(){
 	var features = document.getElementById("txtFeatures").value;
 	var supplied = CKEDITOR.instances.txtSupplied.getData();
 	var save = document.getElementById("txtSave").value;
+	var descriptionID = document.getElementById("descriptionID").innerHTML;
 	
+	if (status)
+	{
+		var response = checkDescription(brand,prodType,language,descriptionID);
+		if(response)
+		{
+			alert("description already exist.");
+		}
+		else
+		{
+			updateDescriptionTable(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save);
+		}
+		
+		
+		
+	}
+	
+}
+function checkDescription(brand,prodType,language,descriptionID)
+{
+	var data = "Check Description";
+	$.get('descriptionServlet',
+			{
+				method : data,
+				brandID : brand,
+				productID : prodType,
+				languageID : language,
+				descriptionID : descriptionID
+			},	
+				function(response) 
+				{
+					return response;					
+				});	
+	
+}
+
+function updateDescriptionTable(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save){	
+	var data = "Update Description";	
 	$.post('descriptionServlet',
 	{
 		method : data,
+		descriptionID : descriptionID,
 		brandID : brand,
 		productID : prodType,
 		languageID : language,
@@ -127,8 +162,7 @@ function updateDescriptionTable(){
 	},	
 		function(response) 
 		{	
-		alert(response);
-			
+			alert(response + "tadaaa");			
 			
 		});
 }
