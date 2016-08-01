@@ -3,7 +3,7 @@ function getBrands()
 	var getdata = "Brand";
 	$.get('addDescriptionServlet', 
 	{
-		data : getdata				
+		method : getdata				
 	},
 		function(response) 
 		{		
@@ -20,7 +20,7 @@ function getProductType()
 	var getdata = "Product type";
 	$.get('addDescriptionServlet', 
 	{
-		data : getdata				
+		method : getdata				
 	},
 		function(response) 
 		{	
@@ -37,7 +37,7 @@ function getLanguage()
 	var getdata = "Language";
 	$.get('addDescriptionServlet', 
 	{
-		data : getdata				
+		method : getdata				
 	},
 		function(response) 
 		{	
@@ -48,4 +48,60 @@ function getLanguage()
 			});
 	
 		});	
+}
+
+//Get Brands from description_template table
+function getBrandsDescriptionView()
+{
+	var getdata = "View Brands";
+	$.get('descriptionServlet', 
+	{
+		method : getdata				
+	},
+		function(response){		
+			var cboBrands = $("#view-cboBrands");
+			$.each(response, function(index, value) 
+			{
+				$('<option>').val(index).text(value).appendTo(cboBrands);
+			});	
+		});		
+}
+
+//Get Product types from description_template table
+function getProductTypesDescriptionView(brandID){
+	var getdata = "View Product type";
+	$.get('descriptionServlet', 
+	{
+		method : getdata,
+		brandID : brandID
+	},
+		function(response){	
+			var product_type = $("#view-cboProductTypes");
+			product_type.find('option').remove();
+			var select = document.getElementById('view-cboProductTypes');
+			select.options[select.options.length] = new Option('Product Type', '0');
+				$.each(response, function(index, value){
+					$('<option>').val(index).text(value).appendTo(product_type);
+				});								
+		});
+}
+
+function getLanguageDescriptionView(brandID,productID){
+	var getdata = "View Language";
+	$.get('descriptionServlet', 
+	{
+		method : getdata,
+		brandID : brandID,
+		productID : productID
+	},
+		function(response){
+			var language = $("#view-cboLanguages");
+			language.find('option').remove();
+			var select = document.getElementById('view-cboLanguages');
+			select.options[select.options.length] = new Option('Language', '0');
+				$.each(response, function(index, value) 
+				{
+					$('<option>').val(index).text(value).appendTo(language);
+				});	
+		});
 }

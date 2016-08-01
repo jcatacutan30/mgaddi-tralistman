@@ -385,8 +385,15 @@ function displayDescription(brand, product, language){
 			description_content = description_content.replace("</p>%0d%0a", "</p><p>");
 			description_content = description_content.replace("</p>%0d%0a%0d%0a<p>", "</p><p>");
 			description_content = description_content.replace("</p>%0d%0a%0d%0a<p>", "</p><p>");
+			var count_string =  description_content.length;
+			var string_height = '';
+			if(count_string <= 1350){
+				string_height = 'content-height-sm';
+				
+			}
+			console.log(count_string);
 			$('#display-record').append('<div class="row description-ID">'+
-											'<div id="'+value.DescriptionID+'" class="description-container">'+
+											'<div id="'+value.DescriptionID+'" class="description-container ">'+
 												'<div class="row-eq-height">'+
 													'<div class="col-lg-3 description-information '+bgColor+'">'+
 														'<div class="col-lg-6 descript-product">'+
@@ -403,7 +410,7 @@ function displayDescription(brand, product, language){
 														'</div>'+
 													'</div>'+
 													'<div class="col-lg-9 description-content">'+
-														'<div class="description-data col-lg-6">'+
+														'<div id="desc" class="description-data col-lg-6 '+string_height+'">'+
 															'<h5>Description: </h5>'+
 															description_content+
 														'</div>'+

@@ -40,9 +40,9 @@
     <script type="text/javascript" src="includes/js/jquery-ui-1.9.2.custom.min.js"></script>
     <!-- bootstrap -->
     <script src="includes/js/bootstrap.min.js"></script>
-    <!-- nice scroll -->
+    <!-- nice scroll
     <script src="includes/js/jquery.scrollTo.min.js"></script>
-    <script src="includes/js/jquery.nicescroll.js" type="text/javascript"></script>
+    <script src="includes/js/jquery.nicescroll.js" type="text/javascript"></script>-->
     <!-- charts scripts -->
     <script src="includes/plugins/jquery-knob/js/jquery.knob.js"></script>
     <script src="includes/js/jquery.sparkline.js" type="text/javascript"></script>
@@ -50,8 +50,8 @@
     <script src="includes/js/jquery.rateit.min.js"></script>
     <!-- custom select -->
     <script src="includes/js/jquery.customSelect.min.js" ></script>
-    <!--custome script for all page-->
-    <script src="includes/js/scripts.js"></script>
+    <!--custome script for all page
+    <script src="includes/js/scripts.js"></script>-->
     <!-- custom script for this page-->
     <script src="includes/js/jquery.autosize.min.js"></script>
     <script src="includes/js/jquery.placeholder.min.js"></script>

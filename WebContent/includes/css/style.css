@@ -5043,9 +5043,18 @@ header.carousel .fill {
 }
 
 #display-record{
-	    padding: 0px 20px;
+    padding: 0px 20px;
+    height: 835px;
+    overflow-y: auto;
 }
 
+.content-height-sm{
+	height: 410px;
+}
+
+.content-height-md{
+	height: 400px;
+}
 .home-img3-body{
   background: url('../images/diamond_white_home.jpg') no-repeat center center fixed;
   -webkit-background-size: cover;

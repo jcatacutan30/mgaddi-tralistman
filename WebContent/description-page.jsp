@@ -153,6 +153,9 @@
   // Hide Overflow of Body on DOM Ready //
 $(document).ready(function(){
     $("body").css("overflow", "hidden");
+    var brand = 2;
+   	var res = 9;
+    displayDescription(brand,res,0);
 });
 
 // Show Overflow of Body when Everything has Loaded //
@@ -166,7 +169,7 @@ $(document).ready(function(){
   $(document).ready(function(){
       var height = $(window).height();
       console.log(height);
-      $("#viewportdiv").niceScroll("#wrapperdiv",{cursorcolor:"#00F"});
+    //  $(".desc").niceScroll({cursorwidth: '10px', autohidemode: false, zindex: 999 });
       
      
       getCountDescriptionChar();

@@ -8,11 +8,12 @@ function initializeJS() {
 
     //custom scrollbar
         //for html
-    jQuery("html").niceScroll({styler:"fb",cursorcolor:"#007AFF", cursorwidth: '6', cursorborderradius: '10px', background: '#F7F7F7', cursorborder: '', zindex: '1000'});
+    jQuery("html").niceScroll({styler:"fb",cursorcolor:"#394a59", cursorwidth: '6', cursorborderradius: '10px', background: '#F7F7F7', cursorborder: '', zindex: '1000'});
         //for sidebar
-    jQuery("#sidebar").niceScroll({styler:"fb",cursorcolor:"#007AFF", cursorwidth: '3', cursorborderradius: '10px', background: '#F7F7F7', cursorborder: ''});
+    jQuery("#sidebar").niceScroll({styler:"fb",cursorcolor:"#394a59", cursorwidth: '3', cursorborderradius: '10px', background: '#F7F7F7', cursorborder: ''});
         // for scroll panel
-    jQuery(".scroll-panel").niceScroll({styler:"fb",cursorcolor:"#007AFF", cursorwidth: '3', cursorborderradius: '10px', background: '#F7F7F7', cursorborder: ''});
+    jQuery("#desc").niceScroll({styler:"fb",cursorcolor:"#394a59", cursorwidth: '6', cursorborderradius: '10px', background: '#F7F7F7', cursorborder: '', zindex: '1000'});
+    jQuery(".scroll-panel").niceScroll({styler:"fb",cursorcolor:"#394a59", cursorwidth: '3', cursorborderradius: '10px', background: '#F7F7F7', cursorborder: ''});
     
     //sidebar dropdown menu
     jQuery('#sidebar .sub-menu > a').click(function () {
@@ -34,6 +35,8 @@ function initializeJS() {
         else
             jQuery("#sidebar").scrollTo("+="+Math.abs(diff),500);
     });
+    
+    
 
     // sidebar menu toggle
     jQuery(function() {
