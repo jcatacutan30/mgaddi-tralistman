@@ -1,13 +1,14 @@
-function getBrands()
+function getBrands(id)
 {
-	var getdata = "Brand";
-	$.get('addDescriptionServlet', 
+	var getdata = "Get Brands";
+	$.get('descriptionServlet', 
 	{
 		method : getdata				
 	},
 		function(response) 
 		{		
-			var cboBrands = $("#cboBrands");
+			var cboBrands = $("#"+id+"");
+			cboBrands.find('option').remove();
 			$.each(response, function(index, value) 
 			{
 				$('<option>').val(index).text(value).appendTo(cboBrands);
@@ -15,16 +16,17 @@ function getBrands()
 		});		
 }
 
-function getProductType()
+function getProductType(id)
 {
-	var getdata = "Product type";
-	$.get('addDescriptionServlet', 
+	var getdata = "Get Product type";
+	$.get('descriptionServlet', 
 	{
 		method : getdata				
 	},
 		function(response) 
 		{	
-			var productType = $("#cboProductTypes");
+			var productType =  $("#"+id+"");
+			productType.find('option').remove();
 			$.each(response, function(index, value) 
 			{
 				$('<option>').val(index).text(value).appendTo(productType);
@@ -32,16 +34,17 @@ function getProductType()
 		});	
 }
 
-function getLanguage()
+function getLanguage(id)
 {
-	var getdata = "Language";
-	$.get('addDescriptionServlet', 
+	var getdata = "Get Language";
+	$.get('descriptionServlet', 
 	{
 		method : getdata				
 	},
 		function(response) 
 		{	
-			var language = $("#cboLanguages");
+			var language =  $("#"+id+"");
+			language.find('option').remove();
 			$.each(response, function(index, value) 
 			{
 				$('<option>').val(index).text(value).appendTo(language);

@@ -1,84 +1,105 @@
 <%@include file="header.jsp"%>
-<body>
-    <section id="container" class="">
-        <%@include file="sidebar.jsp"%>
-        <!--sidebar end-->
+<%@include file="main-page.jsp"%>
+<script src="includes/js-codes/description.js"></script>
+<script src="includes/js-codes/global.js"></script>
+<!-- <script src="includes/js-codes/description-functions.js"></script>
+<script src="includes/js-codes/add-description.js"></script> -->
 
-        <!--main content start-->
-        <section id="main-content" style="">
-            <section class="wrapper">
-                <!--overview start-->
-                <div class="row" style="height: 45px; padding: 0px 15px; border-bottom: 5px solid #1f282f;margin-bottom: 5px;">
-                    <div class="col-lg-12">
-                        <h3 class="page-header"><i class="fa fa-laptop"></i> Dashboard</h3>
-                    </div>
-
+                <div class = "row">
+               		<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
+	                	<select class="form-control"  name = "view-cboBrands"  id ="view-cboBrands" autofocus>
+	                                <option value="0">Brands</option>
+	                	</select>
+	                </div>
+	                <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
+	                	<select class="form-control"  name = "view-cboProductTypes"  id ="view-cboProductTypes" disabled>
+	                                <option value="0">Product Type</option>
+	                	</select>
+                	</div>
+                	<div class="col-lg-3 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
+	                	<select class="form-control"  name = "view-cboLanguages"  id ="view-cboLanguages" disabled>
+	                                <option value="0">Language</option>
+	                	</select>
+                	</div>
+                	<div class="col-lg-1 col-md-2 col-sm-12 col-xs-12"  style="display: flex;">
+                		<div class="btn-add-description" id = "btn-add-description">
+                		<button  class="fa fa-plus-square fa-2x" type="button"></button>
+						</div>
+                	</div>
                 </div>
-                
-                <div class="row">
-					<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
-						<input id="txt-brands" type="text" class="form-control description-textbox" placeholder="Brands" readonly>
-						<i id="icon-brands" class="fa fa-chevron-circle-down fa-4" aria-hidden="true" style="margin-left: 15px;font-size: 37px;"></i>
-						
-						
-					</div><!--/.col-->
-				
-					<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
-						<input id="txt-products" type="text" class="form-control" placeholder="Language">
-						<i id="icon-products" class="fa fa-chevron-circle-down fa-4" aria-hidden="true" style="margin-left: 15px;margin-left: 15px;font-size: 37px;""></i>		
-					</div><!--/.col-->	
-					
-					<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
-						<input id="txt-languages" type="text" class="form-control" placeholder="Brands">
-						<i id="icon-languages" class="fa fa-chevron-circle-down fa-4" aria-hidden="true" style="margin-left: 15px; margin-left: 15px;font-size: 37px;""></i>		
-					</div><!--/.col-->
-					
-				</div>
-				<div id="group-container" class="row list-group" style="display:none;">
-					<div id="brand-list" class="col-lg-4 col-md-4 col-sm-12 col-xs-12 description-list" style="display:none;">
-						<ul id="filter-brand-list">
-							
-						</ul>
-						<input type="text" id="hidden-brand" style="display:none;">
-					</div>
-					<div  id="product-list" class="col-lg-4 col-lg-offset-4 col-md-4 col-md-offset-4 col-sm-12 col-xs-12 description-list" style="display:none;">
-						<ul id="filter-product-list">
-							
-						</ul>
-						<input type="text" id="hidden-product" style="display:none;">
-					</div>
-					<div  id="language-list" class="col-lg-4 col-lg-offset-8 col-md-4 col-md-offset-8 col-sm-12 col-xs-12 description-list" style="display:none;">
-						<ul id="filter-language-list">
-							
-						</ul>
-						
-					</div>
-				</div>	
-				
+				<br>
 					<div id="display-record">						
 					</div>
+					
+<div class="modal fade in" id="add-description-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+					<h4 class="modal-title">
+						<i class="fa fa-list-alt" aria-hidden="true"></i>
+							<span>Add Description</span>
+					</h4>
+			</div>
+			<div class="modal-body">
+			       <%
+					    CkEditorData ckEditor = new CkEditorData();
+					%>
+                     <div id = "descriptionID" ></div>
+                        <label>Brands: </label>
+                            <select class="form-control"  name = "add-cboBrands"  id ="add-cboBrands" autofocus>
+                                <option value="0">SELECT</option>
+                            </select>
+                            
+                            <br>
+                        <label>Product Type: </label>
+                            <select class="form-control" name = "add-cboProductTypes" id="add-cboProductTypes">
+                                <option value="0">SELECT</option>
+                            </select>
+                            
+                         <br> 
+                        <label>Language: </label>
+                            <select class="form-control" name ="add-cboLanguages" id ="add-cboLanguages">
+                                <option value="0">SELECT</option>
+                            </select>
+                            
+                        <br>
+                        <label>Subtitle: </label>
+                        <br>
+                            <input class="form-control" style="height: 30px; width: 700px;" id="add-txtSubtitle" name="add-txtSubtitle">
+                            
+                        <br>
+                        <label>Description: </label>
+                        <br>
+                            <textarea name="addtxtDescription" id="addtxtDescription"></textarea>
+                            <ckeditor:replace replace="addtxtDescription" basePath="CKEditor/" config="<%=ckEditor.getCkDescription()%>"></ckeditor:replace>
+                            
+                        <br>                           
+                        <label>Features: </label>
+                        <br>
+                            <textarea class="form-control" style="height: 70px; width: 700px;" name ="add-txtFeatures" id ="add-txtFeatures"></textarea>
+                        
+                        <br>                    
+                        <label>Supplied: </label>                        
+                        <br>
+                            <textarea name="addtxtSupplied" id="addtxtSupplied"></textarea>
+                            <ckeditor:replace replace="addtxtSupplied" basePath="CKEditor/" config="<%=ckEditor.getCkSupplied()%>" ></ckeditor:replace>
+                        
+                        <br>
+                        <label>Save: </label>
+                        <br>
+                            <input class="form-control" style="height: 30px; width: 700px;" name="add-txtSave" id="add-txtSave">				
+				</div>
+				<div class="modal-footer">
+					<button data-dismiss="modal" class="btn btn-default" type="button">Close</button>
+					<button class="btn btn-success" type="button" id = "btn-save-description">Save</button>                                    
+				</div>
+		</div>
+	</div>
+</div>
 				
-            </section>
-			
-      	
-				
-                <!-- footer Section -->
-                <div class="row">
-					<hr>
-					<!-- Footer -->
-                	<footer>
-                    	<div class="row">
-                        	<div class="col-lg-12" style="text-align:center">
-                            	<p>Copyright © Your Website 2014</p>
-                        	</div>
-                   		</div>
-               		</footer>
-
-           		</div>
-		</section>
-    </section>
-    
-<div class="modal fade in" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
+<!-- UPDATE DESCRIPTION MODAL     -->
+<div class="modal fade in" id="update-description-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -88,11 +109,8 @@
 							<span>Description Update</span>
 					</h4>
 			</div>
- 			<div class="modal-body">
- 			<!-- UPDATE DESCRIPTION MODAL     -->
-                    <%
-                        CkEditorData ckEditor = new CkEditorData();
-                     %>  
+ 			<div class="modal-body">                  
+                     <div id = "descriptionID" ></div>
                         <label>Brands: </label>
                             <select class="form-control"  name = "cboBrands"  id ="cboBrands" autofocus>
                                 <option value="0">SELECT</option>
@@ -135,48 +153,18 @@
                         <br>
                         <label>Save: </label>
                         <br>
-                            <input class="form-control" style="height: 30px; width: 700px;" name="txtSave" id="txtSave">				
+                            <input class="form-control" style="height: 30px; width: 700px;" name="txtSave" id="txtSave">
+                            <input name="updateDescriptionID" id="updateDescriptionID" style="display:none;">	
 			</div>
 				<div class="modal-footer">
 					<button data-dismiss="modal" class="btn btn-default" type="button">Close</button>
-					<button class="btn btn-success" type="button" id = "btn-update-description">Save changes</button>                                    
+					<button class="btn btn-success" type="button" id = "btn-update-description">Save changes</button>  
+					<div id='chkcomments'>
+               	</div>                                  
 				</div>
 		</div>
 	</div>
 </div>
 <!-- /UPDATE DESCRIPTION MODAL     -->                                            
-                                              
 
-                             
-<script>
-
-  // Hide Overflow of Body on DOM Ready //
-$(document).ready(function(){
-    $("body").css("overflow", "hidden");
-    var brand = 2;
-   	var res = 9;
-    displayDescription(brand,res,0);
-});
-
-// Show Overflow of Body when Everything has Loaded //
-
-</script>
- <script>
-  $('.carousel').carousel({
-      interval: 5000 //changes the speed
-  });
-
-  $(document).ready(function(){
-      var height = $(window).height();
-      console.log(height);
-    //  $(".desc").niceScroll({cursorwidth: '10px', autohidemode: false, zindex: 999 });
-      
-     
-      getCountDescriptionChar();
-  });
-  function getCountDescriptionChar(){
-	  
-  }
-    </script>
-</body>
-</html>
+<%@include file="footer.jsp"%>

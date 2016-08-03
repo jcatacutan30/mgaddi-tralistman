@@ -222,30 +222,6 @@
 
         </section>
     </section>
-	<script>
 
-  // Hide Overflow of Body on DOM Ready //
-$(document).ready(function(){
-    $("body").css("overflow", "hidden");
-});
-
-// Show Overflow of Body when Everything has Loaded //
-$(window).load(function(){
-    $("body").css("overflow", "visible");        
-    var nice=$('html').niceScroll({cursorborder:"",cursorcolor:"#333333",cursorwidth:"8px", boxzoom:true, autohidemode:false});
-
-});
-</script>
-    <script>
-        $('.carousel').carousel({
-            interval: 5000 //changes the speed
-        })
-
-        $(document).ready(function(){
-            var height = $(window).height();
-            console.log(height);
-            $("#viewportdiv").niceScroll("#wrapperdiv",{cursorcolor:"#00F"});
-        });
-    </script>
 </body>
 </html>

@@ -3,10 +3,10 @@ package tralistman.model;
 
 public class descriptionModel {
 
-	public String description, features, supplied, save, brand, productType, language, subtitle;
-	public int descriptionID, brandID, productID, languageID, subtitleID;
+	public String description, features, supplied, save, brand, productType, language, subtitle,subtitleID;
+	public int descriptionID, brandID, productID, languageID;
 	
-	public descriptionModel(String description, String features, String supplied, String save, String brand, String productType, String languge, String subtitle, int descriptionID, int brandID, int productID, int languageID, int subtitleID)
+	public descriptionModel(String description, String features, String supplied, String save, String brand, String productType, String languge, String subtitle, int descriptionID, int brandID, int productID, int languageID, String subtitleID)
 	{
 		this.description = description;
 		this.features = features;
@@ -98,10 +98,10 @@ public class descriptionModel {
 	public void setLanguageID(int languageID) {
 		this.languageID = languageID;
 	}
-	public int getSubtitleID() {
+	public String getSubtitleID() {
 		return subtitleID;
 	}
-	public void setSubtitleID(int subtitleID) {
+	public void setSubtitleID(String subtitleID) {
 		this.subtitleID = subtitleID;
 	}
 
