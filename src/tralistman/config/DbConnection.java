@@ -53,7 +53,7 @@ public class DbConnection {
 	public static Connection PALServerEbayRevision() 
 		{
 			conn = null;
-			ConnectionURL = "jdbc:mysql://localhost/cfxb2b_db";
+			ConnectionURL = "jdbc:mysql://192.168.24.82/cfxb2b_db";
 			driver = "com.mysql.jdbc.Driver";
 			
 			try 
@@ -72,7 +72,7 @@ public class DbConnection {
 	public static Connection PALServerCFXb2b() 
 	{
 		conn = null;
-		ConnectionURL = "jdbc:mysql://localhost/cfxb2b_db";
+		ConnectionURL = "jdbc:mysql://192.168.24.82/cfxb2b_db";
 		driver = "com.mysql.jdbc.Driver";
 		
 		try 

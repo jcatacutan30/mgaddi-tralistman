@@ -10,13 +10,17 @@ import tralistman.config.DbConnection;
 
 public class descriptionService { 
 
-	public static PreparedStatement query = null;
+	/*public static PreparedStatement query = null;
 	public static ResultSet rs = null;
-	public static Connection conn = null;
+	public static Connection conn = null;*/
 	
 	public boolean updateDescription(String descriptionID, String brandID, String productID, String languageID, String subtitle, String description, String features, String supplied, String save ) 
 	{
+		PreparedStatement query = null;
+		int rs;
+		Connection conn = null;		
 		conn = DbConnection.PALServerCFXb2b();
+		
 		try {
 			query = conn.prepareStatement("UPDATE description_template_content SET "
 											+"BrandID = '"+ brandID +"',"
@@ -28,26 +32,28 @@ public class descriptionService {
 											+"Save = '" + save+ "'"
 											+"WHERE BrandDescriptionID = '"+ descriptionID +"'");			
 			System.out.println("UPDATING DESCRIPTION: " + query);
-			if (query.execute());
-			{
+			rs = query.executeUpdate();
+			if(rs > 0){
 				return true;
 			}
+			query.close();
+			conn.close();	
 
 		} catch (Exception e) {
 			System.out.println(e);
 		}
-
-		finally {
-			DbConnection.closeDB(conn, query, rs);
-		}
+	
 
 		return false;
 	}
 	
 	public boolean updSubtitle(String BrandID, String ProductID, String LanguageID, String Subtitle) 
 	{
-		
+		PreparedStatement query = null;
+		int rs;
+		Connection conn = null;		
 		conn = DbConnection.PALServerCFXb2b();
+		
 		try {
 			query = conn.prepareStatement("UPDATE subtitles SET "
 											+"Subtitle =" + "'" + Subtitle+ "'"
@@ -55,33 +61,36 @@ public class descriptionService {
 											+"AND ProductColorID = '" + ProductID + "' "
 											+"AND LanguageID = '"+ LanguageID + "'");
 			System.out.println(query);
-			if (query.execute());
-			{
+			rs = query.executeUpdate();
+			if(rs > 0){
 				return true;
 			}
-
+			query.close();
+			conn.close();		
+			
 		} catch (Exception e) {
 			System.out.println(e);
 		}
 
-		finally {
-			DbConnection.closeDB(conn, query, rs);
-		}
-
 		return false;
 	}
+	
 	public boolean addSubtitle(String BrandID, String LanguageID, String ProductID, String Subtitle) {
+		PreparedStatement query = null;
+		int rs;
+		Connection conn = null;		
 		conn = DbConnection.PALServerCFXb2b();
+		
 		try {
 			query = conn.prepareStatement("INSERT INTO Subtitles " + "(BrandID,LanguageID,ProductColorID, Subtitle)"
 					+ "VALUES('" + BrandID + "','" + LanguageID + "','" + ProductID + "','" + Subtitle + "')");
 			System.out.println(query);
-			if (query.execute()){
+			rs = query.executeUpdate();
+			if(rs > 0){
 				return true;
 			}
-			rs.close();
 			query.close();
-			conn.close();
+			conn.close();	
 		}
 
 		catch (Exception e) {
@@ -90,29 +99,30 @@ public class descriptionService {
 		return false;
 
 	}
-	
 	public boolean checkSubtitle(String BrandID, String ProductID, String LanguageID, String Subtitle) 
 	{
-		
+		PreparedStatement query = null;
+		int rs;
+		Connection conn = null;		
 		conn = DbConnection.PALServerCFXb2b();
+		
 		try {
 			query = conn.prepareStatement("SELECT * FROM subtitles"
 											+" WHERE BrandID = '"+ BrandID +"' "
 											+"AND ProductColorID = '"+ ProductID +"' "
 											+"AND LanguageID = '"+ LanguageID +"'");
 			System.out.println(query);
-			query.execute();
-			if(rs.next()){				
-					return true;
+			rs = query.executeUpdate();
+			if(rs > 0){
+				return true;
 			}
+			query.close();
+			conn.close();		
 		}
 		catch (Exception e) {
 			System.out.println(e);
 		}
 
-		finally {
-			DbConnection.closeDB(conn, query, rs);
-		}
 		return false;
 
 	}
@@ -120,6 +130,9 @@ public class descriptionService {
 	
 	
 	public boolean checkDescription(String brandID, String productID, String languageID, String descriptionID,String method) {
+		PreparedStatement query = null;
+		int rs;
+		Connection conn = null;
 		String value = null;
 		if(method.equals("Check Description")){
 			value = ("SELECT BrandDescriptionID "
@@ -140,20 +153,17 @@ public class descriptionService {
 				try {
 					query = conn.prepareStatement(value);
 					System.out.println(query);
-					rs = query.executeQuery();
-		
-					if (rs.next()) {
-						System.out.println(method+ " " + true);
+					rs = query.executeUpdate();
+					if(rs > 0){
 						return true;
 					}
+					query.close();
+					conn.close();					
 		
 				} catch (Exception e) {
 					System.out.println(e);
 				}
 		
-				finally {
-					DbConnection.closeDB(conn, query, rs);
-				}
 				System.out.println(false);
 				return false;
 
@@ -161,6 +171,9 @@ public class descriptionService {
 	
 	//Get Brands from description_template table
 	public Map<Integer, String> getBrandsDescriptionView(String method) {
+		PreparedStatement query = null;
+		ResultSet rs = null;
+		Connection conn = null;
 		Map<Integer, String> descriptionBrands = new HashMap<Integer, String>();
 		conn = DbConnection.PALServerCFXb2b();
 		String value = null;
@@ -184,20 +197,22 @@ public class descriptionService {
 					{
 						descriptionBrands.put(rs.getInt("BrandID"), rs.getString("BrandName"));
 					}
+					rs.close();
+					query.close();
+					conn.close();	
 			}
 			catch (Exception e) 
 			{
 				System.out.println(e);
 			}
 
-		finally 
-		{
-			DbConnection.closeDB(conn, query, rs);
-		}
 		return descriptionBrands;
 	}
 	
 	public Map<Integer, String> getProductTypesDescriptionView(String brandID, String method) {
+		PreparedStatement query = null;
+		ResultSet rs = null;
+		Connection conn = null;
 		Map<Integer, String> descriptionProductType = new HashMap<Integer, String>();
 		conn = DbConnection.PALServerCFXb2b();
 		String value = null;
@@ -224,18 +239,20 @@ public class descriptionService {
 				descriptionProductType.put(rs.getInt("ProductColorID"), rs.getString("Description"));
 
 			}
+			rs.close();
+			query.close();
+			conn.close();	
 		} catch (Exception e) {
 			System.out.println(e);
-		}
-
-		finally {
-			DbConnection.closeDB(conn, query, rs);
 		}
 		return descriptionProductType;
 
 	}
 	
 	public Map<Integer, String> getLanguageDescriptionView(String brandID, String productID, String method) {
+		PreparedStatement query = null;
+		ResultSet rs = null;
+		Connection conn = null;
 		Map<Integer, String> descriptionLanguage = new HashMap<Integer, String>();
 		conn = DbConnection.PALServerCFXb2b();
 		String value = null;
@@ -262,15 +279,13 @@ public class descriptionService {
 			{
 				descriptionLanguage.put(rs.getInt("LanguageID"), rs.getString("NAME"));
 			}
+			rs.close();
+			query.close();
+			conn.close();	
 		}
 		catch (Exception e) 
 		{
 			System.out.println(e);
-		}
-
-		finally 
-		{
-			DbConnection.closeDB(conn, query, rs);
 		}
 
 		return descriptionLanguage;
@@ -338,23 +353,25 @@ public class descriptionService {
              	description_values.add(i,data);
                 i++;
             }
+            rs_viewDescription.close();
+            query_description.close();
+            conn_description.close();
             
         }
+       
         catch (Exception e) 
         {
             System.out.println(e);
-        }
-
-        finally 
-        {
-            DbConnection.closeDB(conn_description, query_description, rs_viewDescription);
-        }
+        } 
 
         return description_values;
 
 	}
 	
 	public String viewAllSubtitle(String brandID, String productID, String languageID) {
+		PreparedStatement query = null;
+		ResultSet rs = null;
+		Connection conn = null;
 		String data = null;
 		String subtitle = null;
 		String subtitleID = null;
@@ -379,6 +396,9 @@ public class descriptionService {
 			else{
 	            data = "NULL-Subtitle not available";      
 			}
+			rs.close();
+			query.close();
+			conn.close();	
 			
 			
 		}
@@ -386,11 +406,7 @@ public class descriptionService {
         {
             System.out.println(e);
         }
-		finally 
-        {
-            DbConnection.closeDB(conn, query, rs);
-        }
-
+		
 		System.out.println(data);
 		return data;
 
@@ -447,6 +463,9 @@ public class descriptionService {
 	}
 	
 	public boolean addDescription(String brandID,String productID,String languageID,String subtitle,String description,String features,String supplied,String save) {
+		PreparedStatement query = null;
+		int rs;
+		Connection conn = null;
 		conn = DbConnection.PALServerCFXb2b();
 		try {
 			query = conn.prepareStatement("INSERT INTO description_template_content "
@@ -454,15 +473,15 @@ public class descriptionService {
 					+ "','" + productID + "','" + languageID + "','" + description + "','" + features + "','" + supplied
 					+ "','" + save + "')");
 			System.out.println(query);
-			if (query.execute()){
+			rs = query.executeUpdate();
+			if(rs > 0){
 				return true;
 			}
+			query.close();
+			conn.close();	
 		}
 		catch (Exception e) {
 			System.out.println(e);
-		}
-		finally {
-			DbConnection.closeDB(conn, query, rs);
 		}
 		return false;
 	}

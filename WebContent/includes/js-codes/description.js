@@ -281,7 +281,7 @@ function viewDescriptionModal(descriptionID,subtitleID,languageID)
     		suppliedVal = suppliedVal.replace(/<\/p><p class=note>/g,"</p><p><em>");
     		
 			console.log("asdasd " + value.brandID);
-			brand.selectedIndex = value.brandID;
+			brand.selectedIndex = document.getElementById("view-cboBrands").value;
 			productType.selectedIndex = value.productID;
 			language.selectedIndex = value.languageID;
 			subtitle.value = value.subtitle;
@@ -464,11 +464,12 @@ function addDescriptionTable(brandID,productID,languageID,subtitle,description,f
 		{	
 		console.log("If descriptio added" + response);
 		if(response){
-			alert("OMG! may error :(!");
+			alert("Done adding Description template!");
+			$('#add-description-modal').modal('hide');
 		}
 		else{
+			alert("OMG! may error :(!");
 			
-			alert("Done adding Description template!");
 		}
 		
 		

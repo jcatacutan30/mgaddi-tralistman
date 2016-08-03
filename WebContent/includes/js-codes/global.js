@@ -9,6 +9,8 @@ function getBrands(id)
 		{		
 			var cboBrands = $("#"+id+"");
 			cboBrands.find('option').remove();
+			var select = document.getElementById(''+id+'');
+			select.options[select.options.length] = new Option('SELECT', '0');
 			$.each(response, function(index, value) 
 			{
 				$('<option>').val(index).text(value).appendTo(cboBrands);
@@ -27,6 +29,8 @@ function getProductType(id)
 		{	
 			var productType =  $("#"+id+"");
 			productType.find('option').remove();
+			var select = document.getElementById(''+id+'');
+			select.options[select.options.length] = new Option('SELECT', '0');
 			$.each(response, function(index, value) 
 			{
 				$('<option>').val(index).text(value).appendTo(productType);
@@ -45,6 +49,8 @@ function getLanguage(id)
 		{	
 			var language =  $("#"+id+"");
 			language.find('option').remove();
+			var select = document.getElementById(''+id+'');
+			select.options[select.options.length] = new Option('SELECT', '0');
 			$.each(response, function(index, value) 
 			{
 				$('<option>').val(index).text(value).appendTo(language);
