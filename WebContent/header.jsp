@@ -18,7 +18,7 @@
     <!--external css-->
     <!-- font icon -->
     <link href="includes/css/elegant-icons-style.css" rel="stylesheet" />
-    <link href="includes/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="includes/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
     <!-- owl carousel -->
     <link rel="stylesheet" href="includes/css/owl.carousel.css" type="text/css">
     <!-- full calendar css-->
@@ -56,7 +56,7 @@
     <script src="includes/js/sparklines.js"></script>
     <script src="includes/js/jquery.slimscroll.min.js"></script>
 	<script src="includes/js-codes/global.js"></script>
-    <script src="includes/js-codes/brand.js"></script>
+ 
     
     
     

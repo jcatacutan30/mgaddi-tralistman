@@ -16,6 +16,7 @@ body {
     padding: 0px !important;
     margin: 0px !important;
     font-size:14px !important;    
+    overflow-x: hidden;
 }
 h1,h2,h3,h4,h5{
     font-weight: 300;
@@ -5292,7 +5293,6 @@ p.note {
 #view-brand .theme-HeadCaseDesign .brand-information{
 	margin: 0px;
     border: 2px solid #4183D7;
-    padding-bottom: 4%;
     background-color:#89C4F4;
 }
 #view-brand .theme-HeadCaseDesign .brand-information .brand-template{
@@ -5300,6 +5300,22 @@ p.note {
     border-bottom: 2px solid #4183D7;
     margin-bottom: 3%;
     padding-bottom: 2%;
+}
+#view-brand .theme-HeadcaseDesign .brand-information .brand-package{
+	border-bottom: 2px solid #4183D7;
+    padding-bottom: 3%;
+}
+#view-brand .theme-HeadcaseDesign .brand-information .update{
+	padding:0;
+}
+#view-brand .theme-HeadcaseDesign .brand-information .update button{
+    background-color: #4183D7;
+    border: none;
+    width: inherit;
+    color: #fff;
+}
+#view-brand .theme-HeadcaseDesign .brand-information .update button:hover{
+	background-color: #3972bb;
 }
 
 /*Soldier template*/
@@ -5323,7 +5339,6 @@ p.note {
 #view-brand .theme-soldier .brand-information{
 	margin: 0px;
     border: 2px solid #D64541;
-    padding-bottom: 4%;
     background-color:#F1A9A0;
 }
 #view-brand .theme-soldier .brand-information .brand-template{
@@ -5331,4 +5346,21 @@ p.note {
     border-bottom: 2px solid #D64541;
     margin-bottom: 3%;
     padding-bottom: 2%;
+}
+#view-brand .theme-soldier .brand-information .brand-package{
+	border-bottom: 2px solid #D64541;
+    padding-bottom: 3%;
+}
+#view-brand .theme-soldier .brand-information .update{
+	padding:0;
+}
+#view-brand .theme-soldier .brand-information .update button{
+    background-color: #D64541;
+    border: none;
+    width: inherit;
+    color: #fff;
+    font-size: 3rem;
+}
+#view-brand .theme-soldier .brand-information .update button:hover{
+	background-color: #b13632;
 }

@@ -114,3 +114,32 @@ function getLanguageDescriptionView(brandID,productID){
 				});	
 		});
 }
+
+function clear(type){
+	if(type=='brands'){
+		
+		document.getElementById("filter-product-list").innerHTML="";
+		document.getElementById("filter-language-list").innerHTML="";
+		document.getElementById("display-record").innerHTML="";
+		document.getElementById("filter-brand-list").innerHTML="";
+		$("#txt-products").val("");
+		$("#txt-languages").val("");
+		
+	}
+	
+	if(type=='products'){
+		
+		document.getElementById("filter-language-list").innerHTML="";
+		document.getElementById("display-record").innerHTML="";
+		$("#txt-languages").val("");
+	}
+	if(type=='languages'){
+		document.getElementById("display-record").innerHTML="";
+		
+	}
+	if(type == 'brand-view'){
+		document.getElementById("view-brand").innerHTML="";
+	}
+	
+}
+

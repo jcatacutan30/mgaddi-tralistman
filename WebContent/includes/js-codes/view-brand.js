@@ -8,7 +8,7 @@ $(document).ready(function()
 	
 }); 
 
-function getAllBrands()
+function getAllBrands(brandID)
 {
 	var getdata = "Get All"
 	$.get('viewBrandServlet',

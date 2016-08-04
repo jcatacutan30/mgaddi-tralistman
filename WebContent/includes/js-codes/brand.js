@@ -30,7 +30,7 @@ function getAllBrands(){
 				
 				
 				var theme = styleType(brandLabel);
-				console.log('this is '+theme);
+
 				$("#view-brand").append('<div class="col-md-3 '+theme+'">'+
 												 '<div class="col-md-12 brand-header '+theme+'-header ">'+
 												 		'<h1>'+ brandLabel +'</h1>'+
@@ -49,22 +49,50 @@ function getAllBrands(){
 										 				'<small> Template URL </small>'+
 										 				'<a href="#"><h4>'+ templateURL +'</h4></a>'+
 									 				'</div>'+
-									 				'<div class="col-md-6">'+
+									 				'<div class="col-md-6 brand-package">'+
 									 					'<small> Package Status   </small>'+
 									 					maxPackageStatus +
 									 				'</div>'+
-									 				'<div class="col-md-6">'+
-								 					'<small> Package Maximum   </small>'+
-								 					 maxPackageStatus +
-								 				'</div>'+
+									 				'<div class="col-md-6 brand-package">'+
+								 						'<small> Package Maximum   </small>'+
+								 						maxPackageStatus +
+								 					 '</div>'+
+								 					'<div class="col-md-12 update">'+
+								 						'<button type="button" class="update-brand">UPDATE</button>'+
+								 					'</div>'+
 											 	'</div>'+
 											 '</div>'
 											);
 			});
+			$(".update-brand").on("click", addEvent);
 		}
 	);
 }
 
+function addEvent(e){
+	var eventClass = e.currentTarget.className;
+		if(eventClass == 'update-group'){			
+			description_update_modal(e);
+		}
+		
+		else if(eventClass == 'btn-add-description'){
+			description_add_modal();
+		}
+		
+		else if(eventClass == 'btn-description-save'){
+			var status = descriptionValidation();
+		}
+		
+		else if(e.delegateTarget.id == 'btn-update-description'){
+			updateDescription();
+		}
+		else if(e.delegateTarget.id == 'btn-save-description'){
+			addDescription();
+		}
+			
+}
+
+/*Selecting what theme for the brands*/
 function styleType(brandLabel){
 	
 	var selected_theme = 'theme-HeadCaseDesign';
