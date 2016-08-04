@@ -30,11 +30,12 @@ public class viewBrandServlet extends HttpServlet {
 	{
 		String json = null;
 		String method = request.getParameter("data");
+		String brandID = request.getParameter("brandID");
 		viewBrandService methods = new viewBrandService();
 		if(method.equals("Get All"))
     	{		
 			List<viewBrandModel> data = new ArrayList<viewBrandModel>();
-			data = methods.getAllBrands();
+			data = methods.getAllBrands(brandID);
 			json = new Gson().toJson(data);
 			System.out.println(json = new Gson().toJson(data));
 

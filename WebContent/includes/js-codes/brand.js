@@ -2,7 +2,7 @@
  * 
  */
 $(document).ready(function(){
-	getAllBrands();
+	displayBrands();
 	
 	$("#btn-add-brand").on("click", addEvent);
 	$("#btn-update-description").on("click", addEvent);
@@ -18,68 +18,81 @@ $(document).ready(function(){
 	});
 	
 });
-function getAllBrands(){
+function getAllBrands(id){
 	var getdata = "Get All";
-	$.get('viewBrandServlet',
+	$.get('brandServlet',
 		{
-			data : getdata
+			data : getdata,
+			brandID : id
 		},
 		function(response) 
 		{	
-			$.each(response, function(index, value){
-				var BrandFPID = null;
-				var brandLabel = value.Brand_Label;
-				var brandName = value.Brand_name;
-				var templateURL = value.Template_directory;
-				var packageStatus = value.Brand_packaging;
-				var maxPackage = value.Brand_max_packaging;
-				var packStatus = "Off";
-				var maxPackageStatus = "Off";
-				if(packageStatus == 0)
-					packStatus = '<i class="fa fa-toggle-off fa-3 brand-package-status" ></i>';
-				else if(packageStatus == 1)
-					packStatus = '<i class="fa fa-toggle-on fa-3 brand-package-status" ></i>';
-				
-				if(maxPackage == 0)
-					maxPackageStatus = '<i class="fa fa-toggle-off fa-3 brand-package-status"></i>';
-				else if(maxPackage == 1)
-					maxPackageStatus = '<i class="fa fa-toggle-on fa-3 brand-package-status"></i>';
-				
-				
-				var theme = styleType(brandLabel);
-				console.log('this is '+theme);
-				$("#view-brand").append('<div class="col-md-3 '+theme+'">'+
-												 '<div class="col-md-12 brand-header '+theme+'-header ">'+
-												 		'<h1>'+ brandLabel +'</h1>'+
-												 		'<small>Brand Label</small>'+
-												 '</div>'+
-												 '<div class="col-md-12 brand-body">'+
-												 	'<small> Brand Name</small>'+
-												 	'<h3>'+ brandName +'</h3>'+
-												 '</div>'+
-												 '<div class="row brand-information">'+
-											 		'<div class="col-md-12 brand-feat">'+
-											 			'<small> Feature Photo </small>'+
-											 			'<h5>'+ brandName +'</h5>'+
-											 		'</div>'+
-											 		'<div class="col-md-12 brand-template">'+
-										 				'<small> Template URL </small>'+
-										 				'<a href="#"><h4>'+ templateURL +'</h4></a>'+
-									 				'</div>'+
-									 				'<div class="col-md-6">'+
-									 					'<small> Package Status   </small>'+
-									 					maxPackageStatus +
-									 				'</div>'+
-									 				'<div class="col-md-6">'+
-								 					'<small> Package Maximum   </small>'+
-								 					 maxPackageStatus +
-								 				'</div>'+
-											 	'</div>'+
-											 '</div>'
-											);
-			});
+			return response;
 		}
 	);
+}
+
+function displayBrands(id){
+	var response = getAllBrands(id);
+	$.each(response, function(index, value){
+		
+		var brandID = value.Brand_id;
+		var BrandFPID = null;
+		var brandLabel = value.Brand_Label;
+		var brandName = value.Brand_name;
+		var templateURL = value.Template_directory;
+		var packageStatus = value.Brand_packaging;
+		var maxPackage = value.Brand_max_packaging;
+		var packStatus = "Off";
+		var maxPackageStatus = "Off";
+		if(packageStatus == 0)
+			packStatus = '<i class="fa fa-toggle-off fa-3 brand-package-status" ></i>';
+		else if(packageStatus == 1)
+			packStatus = '<i class="fa fa-toggle-on fa-3 brand-package-status" ></i>';
+		
+		if(maxPackage == 0)
+			maxPackageStatus = '<i class="fa fa-toggle-off fa-3 brand-package-status"></i>';
+		else if(maxPackage == 1)
+			maxPackageStatus = '<i class="fa fa-toggle-on fa-3 brand-package-status"></i>';
+		
+		
+		var theme = styleType(brandLabel);
+		
+		$("#view-brand").append('<div class="col-md-3 '+theme+'">'+
+									 '<div class="col-md-12 brand-header '+theme+'-header ">'+
+									 		'<h1>'+ brandLabel +'</h1>'+
+									 		'<small>Brand Label</small>'+
+									 '</div>'+
+									 '<div class="col-md-12 brand-body">'+
+									 	'<small> Brand Name</small>'+
+									 	'<h3>'+ brandName +'</h3>'+
+									 '</div>'+
+									 '<div class="row brand-information">'+
+								 		'<div class="col-md-12 brand-feat">'+
+								 			'<small> Feature Photo </small>'+
+								 			'<h5>'+ brandName +'</h5>'+
+								 		'</div>'+
+								 		'<div class="col-md-12 brand-template">'+
+							 				'<small> Template URL </small>'+
+							 				'<a href="#"><h4>'+ templateURL +'</h4></a>'+
+						 				'</div>'+
+						 				'<div class="col-md-6 brand-package">'+
+						 					'<small> Package Status   </small>'+
+						 					maxPackageStatus +
+						 				'</div>'+
+						 				'<div class="col-md-6 brand-package">'+
+					 						'<small> Package Maximum   </small>'+
+					 						maxPackageStatus +
+					 					 '</div>'+
+					 					'<div class="col-md-12 update">'+
+					 						'<button type="button" class="update-brand" id="'+brandID+'">UPDATE</button>'+
+					 						
+					 					'</div>'+
+								 	'</div>'+
+								 '</div>'
+							);
+		});
+		$(".update-brand").on("click", addEvent);
 }
 
 function styleType(brandLabel){
@@ -106,9 +119,7 @@ function styleType(brandLabel){
 			selected_theme = 'theme-'+result;
 			return selected_theme;
 		}
-		
-		
-		console.log('#######');
+
 	}
 	
 	
@@ -227,7 +238,7 @@ function getBrandID()
 	},	
 		function(response) 
 		{		
-		console.log(response);
+		
 			if(response)
 				{
 					document.getElementById("add-txt-brand_FPID").value = response;
@@ -293,16 +304,21 @@ function addBrandTable(brand_name,brand_label,brand_directory,brand_FPID,brand_p
 }
 
 
-function brand_add_modal(){
-	$('#add-brand-modal').modal({show:true})
+function displayBrandInfo(brandID){
+	clear("update-brand-modal");
+	
 }
 function addEvent(e){
 	var eventClass = e.currentTarget.className;
+	
 	if(eventClass == 'btn-add-brand'){			
-		brand_add_modal(e);
+		$('#add-brand-modal').modal({show:true})
 	}
 	
-	else if(e.delegateTarget.id == 'btn-update-description'){
+	else if(eventClass == 'update-brand'){
+		$('#update-brand-modal').modal();
+		var brandID = e.currentTarget.id
+		displayBrandInfo(brandID);
 		addBrandValidation();
 	}
 }

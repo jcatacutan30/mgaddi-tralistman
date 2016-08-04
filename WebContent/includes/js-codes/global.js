@@ -127,18 +127,27 @@ function clear(type){
 		
 	}
 	
-	if(type=='products'){
+	else if(type=='products'){
 		
 		document.getElementById("filter-language-list").innerHTML="";
 		document.getElementById("display-record").innerHTML="";
 		$("#txt-languages").val("");
 	}
-	if(type=='languages'){
+	else if(type=='languages'){
 		document.getElementById("display-record").innerHTML="";
 		
 	}
-	if(type == 'brand-view'){
+	else if(type == 'brand-view'){
 		document.getElementById("view-brand").innerHTML="";
+	}
+	
+	else if(type == 'update-brand-modal'){
+		$("#update-txt-brand_name").val("");
+		$("#update-txt-brand_label").val("");
+		$("#update-txt-brand_directory").val("");
+		$("#update-txt-brand_FPID").val("");
+		$("#update-cbo-packaging").val("");
+		$("#update-cbo-max_packaging").val("");
 	}
 	
 }

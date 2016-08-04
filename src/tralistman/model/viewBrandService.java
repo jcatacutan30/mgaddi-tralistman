@@ -14,12 +14,17 @@ public class viewBrandService {
 	public static ResultSet rs = null;
 	public static Connection conn = null;
 
-	public List<viewBrandModel> getAllBrands() 
+	public List<viewBrandModel> getAllBrands(String brandID) 
 	{
 		List<viewBrandModel> data = new ArrayList<viewBrandModel>();
 		conn = DbConnection.PALServerCFXb2b();
 		try 
 		{
+			String limit = "";
+			if(brandID == 0){
+				
+			}
+			String filter = "WHERE BrandID ="+brandID;
 			query = conn.prepareStatement("SELECT BrandID, NAME, label, TemplateDirectory, BrandFPID, HasPackaging, HasMaxSizePackaging FROM brands LIMIT 5");
 			System.out.println("check this" + query);
 			rs = query.executeQuery();
