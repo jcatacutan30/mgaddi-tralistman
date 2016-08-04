@@ -4,7 +4,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import tralistman.config.DbConnection;
 
@@ -17,28 +19,17 @@ public class brandService {
     public boolean addBrand(String brand_name, String brand_label, String brand_directory, String brand_FPID, String brand_packaging, String brand_max_packaging, String date_added)
 	{
 		int brandID = 0;
-		int max_packaging=1;
-		int packaging = 1;
 		System.out.println(brand_max_packaging);
 		System.out.println(brand_packaging);
 
-        if(brand_max_packaging == null)
-        {
-        	max_packaging =0;
-        }        
-        if(brand_packaging == null)
-        {
-        	packaging = 0;
-        }
-
-    
+           
 
 		brandID = getBrandID();
 		conn = DbConnection.PALServerCFXb2b();
 		try {
 			query = conn.prepareStatement("INSERT INTO brands "
                     + "(BrandID,Name,Label,TemplateDirectory,BrandFPID,HasPackaging,HasMaxSizePackaging, DateAdded)" + "VALUES('" + brandID + "','" + brand_name
-                    + "','" + brand_label + "','" + brand_directory + "','" + brand_FPID + "'," + packaging + "," + max_packaging + ",'" + date_added + "')");
+                    + "','" + brand_label + "','" + brand_directory + "','" + brand_FPID + "'," + brand_packaging + "," + brand_max_packaging + ",'" + date_added + "')");
 			System.out.println(query);
 			if (query.execute());
 			{
@@ -159,6 +150,34 @@ public class brandService {
 
 		return data;
 
+	}
+	public Map<Integer, String> getBrands() {
+		PreparedStatement query = null;
+		ResultSet rs = null;
+		Connection conn = null;
+		Map<Integer, String> descriptionBrands = new HashMap<Integer, String>();
+		conn = DbConnection.PALServerCFXb2b();
+	
+			try 
+			{
+					query = conn.prepareStatement("SELECT BrandID, CONCAT(`BrandID`,' - ', NAME) AS BrandName "
+						+"FROM description_template_content "
+						+"INNER JOIN brands  USING(BrandID)");
+					rs = query.executeQuery();
+					while (rs.next()) 
+					{
+						descriptionBrands.put(rs.getInt("BrandID"), rs.getString("BrandName"));
+					}
+					rs.close();
+					query.close();
+					conn.close();	
+			}
+			catch (Exception e) 
+			{
+				System.out.println(e);
+			}
+
+		return descriptionBrands;
 	}
 	
 }

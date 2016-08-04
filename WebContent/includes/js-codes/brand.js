@@ -8,14 +8,30 @@
  * ###############         ***  END  ***             ###################
  */
 $(document).ready(function(){
+	
 	/*THIS WILL LOAD ONCE THE BRANDING PAGE IS CLICK*/
-	getBrands();								/*THIS WILL DISPLAY THE LIST OF BRANDS FOR THE COMBO-BOX*/
-	getAllBrands(0);							/*THIS WILL SHOW THE BRAND INFORMATION, BY DEFUALT IT WILL DISPLAY 12 BRANDS*/
+	var brand = 'view-cboBrands';
+	console.log(brand);
+	getBrandList(brand);								/*THIS WILL DISPLAY THE LIST OF BRANDS FOR THE COMBO-BOX*/
+	//getAllBrands(0);							/*THIS WILL SHOW THE BRAND INFORMATION, BY DEFUALT IT WILL DISPLAY 12 BRANDS*/
 	
 	$('#btn-add-brand').click(function(){  		/*THIS WILL SHOW THE MODAL FOR THE ADD*/
 		$('#add-brand-modal').modal({show:true});
-	
+		
+		$('#btn-save-brand').click(function(){  		/*ADDING NEW BRAND*/
+			addBrandValidation();
+			
+		});
+		$("#add-txt-brand_directory").val("templates_ebay/");
+		$('#add-txt-brand_label').on('input',function() {		
+			var brand_label = document.getElementById("add-txt-brand_label").value;
+			brand_label = brand_label.toUpperCase();
+			checkBrandLabel(brand_label);
+			document.getElementById("add-txt-brand_label").value = brand_label;				
+		});
 	});
+	
+	
 	
 	
 
@@ -46,6 +62,24 @@ $(document).ready(function(){
 //		});
 //}
 
+function getBrandList() 											/*THIS FUNCTION IS TO DISPLAY THE LIST OF BRANDS, USED FOR FILTERING*/
+{
+	var getdata = "Get Brands";
+	$.get('descriptionServlet', 
+	{
+		method : getdata				
+	},
+		function(response){		
+			var cboBrands = $("#view-cboBrands");
+			$.each(response, function(index, value) 
+			{
+				$('<option class="brand-list">').val(index).text(value).appendTo(cboBrands);
+			});	
+			
+			$("#view-cboBrands").on("change", addEvent);
+		});	
+	
+}
 
 function getAllBrands(id){								/*THIS IS FUNCTION IS CREATED BY DISPLAYING THE RECORDS OF THE BRANDS,*/
 														/*USED TO SHOW THE COMPLETE INFORMATION FOR THE BRANDIG*/

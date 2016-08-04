@@ -5,6 +5,7 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -73,7 +74,12 @@ public class brandServlet extends HttpServlet{
 			List<viewBrandModel> brands = methods.getAllBrands(brand_ID);
 	    	json = new Gson().toJson(brands);
     	}
-    	
+		else if(method.equals("View Brands"))
+    	{
+    		Map<Integer,String> view_brands = methods.getBrands();
+			json = new Gson().toJson(view_brands);
+			System.out.println(json = new Gson().toJson(view_brands));
+    	}
     	response.setContentType("application/json");
 	    response.setCharacterEncoding("UTF-8");
         response.getWriter().write(json);

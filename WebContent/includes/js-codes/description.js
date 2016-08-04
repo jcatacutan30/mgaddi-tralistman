@@ -342,7 +342,6 @@ function strDescription(str){
 
 function updateDescriptionValidation(){
 	
-	var result;
 	var brand = document.getElementById("cboBrands").value;
 	var prodType = document.getElementById("cboProductTypes").value;
 	var language = document.getElementById("cboLanguages").value;

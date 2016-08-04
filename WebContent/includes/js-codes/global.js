@@ -4,6 +4,8 @@
 
 function getBrands(id)
 {
+	console.log(id);
+
 	var getdata = "Get Brands";
 	$.get('descriptionServlet', 
 	{
@@ -11,6 +13,7 @@ function getBrands(id)
 	},
 		function(response) 
 		{		
+
 			var cboBrands = $("#"+id+"");
 			cboBrands.find('option').remove();
 			var select = document.getElementById(''+id+'');
@@ -164,3 +167,24 @@ function clear(type){
 	
 }
 
+
+function getAllColors(id){
+	var getdata = "Get All Colors";	
+	$.get('productServlet', 
+	{
+		method : getdata
+	},	
+		function(response) 
+		{
+			var colors = $("#"+id+"");
+			colors.find('option').remove();
+			var select = document.getElementById(''+id+'');
+			select.options[select.options.length] = new Option('SELECT', '0');
+			$.each(response, function(index, value) 
+			{
+				$('<option>').val(index).text(value).appendTo(colors);
+			});	
+		
+		});
+	
+}
