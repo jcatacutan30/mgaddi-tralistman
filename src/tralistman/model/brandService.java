@@ -105,16 +105,20 @@ public class brandService {
 	
 	public List<viewBrandModel> getAllBrands(String brandID) 
 	{
+		String condition = null;
 		List<viewBrandModel> data = new ArrayList<viewBrandModel>();
 		conn = DbConnection.PALServerCFXb2b();
+		String limit = "";
+		if(brandID.equals("0")){
+			limit = " LIMIT 10";
+			condition = limit;
+		}
+		else{
+			condition = "WHERE BrandID ="+brandID;				
+		}
 		try 
-		{
-			String limit = "";
-			if(brandID == "0"){
-				limit = " LIMIT 10";
-			}
-			String filter = "WHERE BrandID ="+brandID+limit;
-			query = conn.prepareStatement("SELECT BrandID, NAME, label, TemplateDirectory, BrandFPID, HasPackaging, HasMaxSizePackaging FROM brands"+ filter);
+		{		
+			query = conn.prepareStatement("SELECT BrandID, NAME, label, TemplateDirectory, BrandFPID, HasPackaging, HasMaxSizePackaging FROM brands"+ condition);
 			System.out.println("check this" + query);
 			rs = query.executeQuery();
 			int i = 0;

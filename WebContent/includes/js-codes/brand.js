@@ -2,12 +2,12 @@
  * 
  */
 $(document).ready(function(){
-	displayBrands();
+	getAllBrands(0);
 	
 	$("#btn-add-brand").on("click", addEvent);
 	$("#btn-update-description").on("click", addEvent);
 
-	getBrandID();
+	
 	
 	document.getElementById("add-txt-brand_directory").value = "templates_ebay/";
 	$('#add-txt-brand_label').on('input',function() {		
@@ -27,73 +27,79 @@ function getAllBrands(id){
 		},
 		function(response) 
 		{	
-			return response;
+			$.each(response, function(index, value){
+				var brandID = value.Brand_id;
+				var BrandFPID = null;
+				var brandLabel = value.Brand_Label;
+				var brandName = value.Brand_name;
+				var templateURL = value.Template_directory;
+				var packageStatus = value.Brand_packaging;
+				var maxPackage = value.Brand_max_packaging;
+				var packStatus = "Off";
+				var maxPackageStatus = "Off";
+				if(packageStatus == 0)
+					packStatus = '<i class="fa fa-toggle-off fa-3 brand-package-status" ></i>';
+				else if(packageStatus == 1)
+					packStatus = '<i class="fa fa-toggle-on fa-3 brand-package-status" ></i>';
+				
+				if(maxPackage == 0)
+					maxPackageStatus = '<i class="fa fa-toggle-off fa-3 brand-package-status"></i>';
+				else if(maxPackage == 1)
+					maxPackageStatus = '<i class="fa fa-toggle-on fa-3 brand-package-status"></i>';
+				
+				
+				var theme = styleType(brandLabel);
+				
+				$("#view-brand").append('<div class="col-md-3 '+theme+'">'+
+											 '<div class="col-md-12 brand-header '+theme+'-header ">'+
+											 		'<h1>'+ brandLabel +'</h1>'+
+											 		'<small>Brand Label</small>'+
+											 '</div>'+
+											 '<div class="col-md-12 brand-body">'+
+											 	'<small> Brand Name</small>'+
+											 	'<h3>'+ brandName +'</h3>'+
+											 '</div>'+
+											 '<div class="row brand-information">'+
+										 		'<div class="col-md-12 brand-feat">'+
+										 			'<small> Feature Photo </small>'+
+										 			'<h5>'+ brandName +'</h5>'+
+										 		'</div>'+
+										 		'<div class="col-md-12 brand-template">'+
+									 				'<small> Template URL </small>'+
+									 				'<a href="#"><h4>'+ templateURL +'</h4></a>'+
+								 				'</div>'+
+								 				'<div class="col-md-6 brand-package">'+
+								 					'<small> Package Status   </small>'+
+								 					maxPackageStatus +
+								 				'</div>'+
+								 				'<div class="col-md-6 brand-package">'+
+							 						'<small> Package Maximum   </small>'+
+							 						maxPackageStatus +
+							 					 '</div>'+
+							 					'<div class="col-md-12 update">'+
+							 						'<button type="button" class="update-brand" id="'+brandID+'">UPDATE</button>'+
+							 						
+							 					'</div>'+
+										 	'</div>'+
+										 '</div>'
+									);
+			
+				$(".update-brand").on("click", addEvent);
+				
+			});
+			
+			
 		}
 	);
 }
 
-function displayBrands(id){
-	var response = getAllBrands(id);
-	$.each(response, function(index, value){
+/*function displayBrands(id){
+	console.log(id);
+	var value = getAllBrands(id);
+	console.log(value);
+
 		
-		var brandID = value.Brand_id;
-		var BrandFPID = null;
-		var brandLabel = value.Brand_Label;
-		var brandName = value.Brand_name;
-		var templateURL = value.Template_directory;
-		var packageStatus = value.Brand_packaging;
-		var maxPackage = value.Brand_max_packaging;
-		var packStatus = "Off";
-		var maxPackageStatus = "Off";
-		if(packageStatus == 0)
-			packStatus = '<i class="fa fa-toggle-off fa-3 brand-package-status" ></i>';
-		else if(packageStatus == 1)
-			packStatus = '<i class="fa fa-toggle-on fa-3 brand-package-status" ></i>';
-		
-		if(maxPackage == 0)
-			maxPackageStatus = '<i class="fa fa-toggle-off fa-3 brand-package-status"></i>';
-		else if(maxPackage == 1)
-			maxPackageStatus = '<i class="fa fa-toggle-on fa-3 brand-package-status"></i>';
-		
-		
-		var theme = styleType(brandLabel);
-		
-		$("#view-brand").append('<div class="col-md-3 '+theme+'">'+
-									 '<div class="col-md-12 brand-header '+theme+'-header ">'+
-									 		'<h1>'+ brandLabel +'</h1>'+
-									 		'<small>Brand Label</small>'+
-									 '</div>'+
-									 '<div class="col-md-12 brand-body">'+
-									 	'<small> Brand Name</small>'+
-									 	'<h3>'+ brandName +'</h3>'+
-									 '</div>'+
-									 '<div class="row brand-information">'+
-								 		'<div class="col-md-12 brand-feat">'+
-								 			'<small> Feature Photo </small>'+
-								 			'<h5>'+ brandName +'</h5>'+
-								 		'</div>'+
-								 		'<div class="col-md-12 brand-template">'+
-							 				'<small> Template URL </small>'+
-							 				'<a href="#"><h4>'+ templateURL +'</h4></a>'+
-						 				'</div>'+
-						 				'<div class="col-md-6 brand-package">'+
-						 					'<small> Package Status   </small>'+
-						 					maxPackageStatus +
-						 				'</div>'+
-						 				'<div class="col-md-6 brand-package">'+
-					 						'<small> Package Maximum   </small>'+
-					 						maxPackageStatus +
-					 					 '</div>'+
-					 					'<div class="col-md-12 update">'+
-					 						'<button type="button" class="update-brand" id="'+brandID+'">UPDATE</button>'+
-					 						
-					 					'</div>'+
-								 	'</div>'+
-								 '</div>'
-							);
-		});
-		$(".update-brand").on("click", addEvent);
-}
+}*/
 
 function styleType(brandLabel){
 	
@@ -311,7 +317,8 @@ function displayBrandInfo(brandID){
 function addEvent(e){
 	var eventClass = e.currentTarget.className;
 	
-	if(eventClass == 'btn-add-brand'){			
+	if(eventClass == 'btn-add-brand'){	
+		getBrandID();
 		$('#add-brand-modal').modal({show:true})
 	}
 	

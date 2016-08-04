@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
+
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -11,6 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
 
 import tralistman.model.brandService;
+import tralistman.model.viewBrandModel;
 
 public class brandServlet extends HttpServlet{
 
@@ -51,6 +54,8 @@ public class brandServlet extends HttpServlet{
 		boolean brandLabel_status;
 		String method = request.getParameter("data");		
 		String brand_label = request.getParameter("brandLabel");
+		String brand_ID = request.getParameter("brandID");
+
 		int brandID;
 		
 		if(method.equals("check-BrandLabel"))
@@ -62,6 +67,11 @@ public class brandServlet extends HttpServlet{
     	{
 			brandID = methods.getBrandID();
 	    	json = new Gson().toJson(brandID);
+    	}
+		else if(method.equals("Get All"))
+    	{
+			List<viewBrandModel> brands = methods.getAllBrands(brand_ID);
+	    	json = new Gson().toJson(brands);
     	}
     	
     	response.setContentType("application/json");

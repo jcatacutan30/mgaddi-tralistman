@@ -21,7 +21,7 @@ public class viewBrandService {
 		try 
 		{
 			String limit = "";
-			if(brandID == 0){
+			if(brandID == "0"){
 				
 			}
 			String filter = "WHERE BrandID ="+brandID;
