@@ -5243,3 +5243,92 @@ p.note {
     padding-bottom: 2%;
     color: #fff;
 }
+
+
+/*Branding CSS*/
+.branding-style{
+	color:#1f282f;
+	margin-left: 2%;
+}
+#view-brand .brand-header{
+	text-align: center;
+}
+#view-brand .brand-body{
+	
+}
+#view-brand .brand-information{
+	
+}
+#view-brand .brand-information .brand-feat{
+	 margin-bottom: 3%;
+}
+#view-brand .brand-header h1 ,#view-brand .brand-body h2, #view-brand .brand-body h3, #view-brand .brand-body h4, #view-brand .brand-information h5,  #view-brand .brand-information h4{
+	margin: 0px 0px;
+}
+
+
+#view-brand .brand-information .brand-template .h4{
+	color: blue;
+	margin: 0px 0px;
+}
+/*Default Themme*/
+.theme-HeadCaseDesign{
+	margin-bottom: 3%;
+}
+.theme-HeadCaseDesign .theme-HeadCaseDesign-header{
+	background-color:#4183D7;
+	padding: 5%;
+    color: #fff;
+}
+.brand-package-status, .brand-max-status{
+	color:#fff;
+	margin-left: 5%;
+}
+.theme-HeadCaseDesign .brand-body{
+	border-left: 2px solid #4183D7;
+	border-right: 2px solid #4183D7;
+	padding-bottom: 20%;
+}
+#view-brand .theme-HeadCaseDesign .brand-information{
+	margin: 0px;
+    border: 2px solid #4183D7;
+    padding-bottom: 4%;
+    background-color:#89C4F4;
+}
+#view-brand .theme-HeadCaseDesign .brand-information .brand-template{
+    border-top: 2px solid #4183D7;
+    border-bottom: 2px solid #4183D7;
+    margin-bottom: 3%;
+    padding-bottom: 2%;
+}
+
+/*Soldier template*/
+.theme-soldier{
+	margin-bottom: 3%;
+}
+.theme-soldier .theme-soldier-header{
+	background-color:#D64541;
+	padding: 5%;
+    color: #fff;
+}
+.brand-package-status, .brand-max-status{
+	color:#fff;
+	margin-left: 5%;
+}
+.theme-soldier .brand-body{
+	border-left: 2px solid #D64541;
+	border-right: 2px solid #D64541;
+	padding-bottom: 20%;
+}
+#view-brand .theme-soldier .brand-information{
+	margin: 0px;
+    border: 2px solid #D64541;
+    padding-bottom: 4%;
+    background-color:#F1A9A0;
+}
+#view-brand .theme-soldier .brand-information .brand-template{
+    border-top: 2px solid #D64541;
+    border-bottom: 2px solid #D64541;
+    margin-bottom: 3%;
+    padding-bottom: 2%;
+}
