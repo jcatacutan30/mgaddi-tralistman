@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 
 import tralistman.config.DbConnection;
 
-public class addBrandService {
+public class brandService {
 
 	public static PreparedStatement query = null;
 	public static ResultSet rs = null;

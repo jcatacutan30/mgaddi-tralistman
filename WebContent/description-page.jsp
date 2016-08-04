@@ -159,8 +159,7 @@
 				<div class="modal-footer">
 					<button data-dismiss="modal" class="btn btn-default" type="button">Close</button>
 					<button class="btn btn-success" type="button" id = "btn-update-description">Save changes</button>  
-					<div id='chkcomments'>
-               	</div>                                  
+                             
 				</div>
 		</div>
 	</div>

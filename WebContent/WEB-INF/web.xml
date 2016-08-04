@@ -63,13 +63,22 @@
 		<url-pattern>/addDescriptionServlet</url-pattern>
 	</servlet-mapping>
 	
-		<servlet>
+	<servlet>
 		<servlet-name>viewBrandServlet</servlet-name>
 		<servlet-class>tralistman.controller.viewBrandServlet</servlet-class>
 	</servlet>
 	<servlet-mapping>
 		<servlet-name>viewBrandServlet</servlet-name>
 		<url-pattern>/viewBrandServlet</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>brandServlet</servlet-name>
+		<servlet-class>tralistman.controller.brandServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>brandServlet</servlet-name>
+		<url-pattern>/brandServlet</url-pattern>
 	</servlet-mapping>
 	
 

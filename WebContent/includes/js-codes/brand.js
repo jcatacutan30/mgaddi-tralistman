@@ -1,6 +1,23 @@
 /**
  * 
  */
+$(document).ready(function(){
+	getAllBrands();
+	
+	$("#btn-add-brand").on("click", addEvent);
+	$("#btn-update-description").on("click", addEvent);
+
+	getBrandID();
+	
+	document.getElementById("add-txt-brand_directory").value = "templates_ebay/";
+	$('#add-txt-brand_label').on('input',function() {		
+		var brand_label = document.getElementById("add-txt-brand_label").value;
+		brand_label = brand_label.toUpperCase();
+		checkBrandLabel(brand_label);
+		document.getElementById("add-txt-brand_label").value = brand_label;				
+	});
+	
+});
 function getAllBrands(){
 	var getdata = "Get All";
 	$.get('viewBrandServlet',
@@ -30,7 +47,7 @@ function getAllBrands(){
 				
 				
 				var theme = styleType(brandLabel);
-
+				console.log('this is '+theme);
 				$("#view-brand").append('<div class="col-md-3 '+theme+'">'+
 												 '<div class="col-md-12 brand-header '+theme+'-header ">'+
 												 		'<h1>'+ brandLabel +'</h1>'+
@@ -49,50 +66,22 @@ function getAllBrands(){
 										 				'<small> Template URL </small>'+
 										 				'<a href="#"><h4>'+ templateURL +'</h4></a>'+
 									 				'</div>'+
-									 				'<div class="col-md-6 brand-package">'+
+									 				'<div class="col-md-6">'+
 									 					'<small> Package Status   </small>'+
 									 					maxPackageStatus +
 									 				'</div>'+
-									 				'<div class="col-md-6 brand-package">'+
-								 						'<small> Package Maximum   </small>'+
-								 						maxPackageStatus +
-								 					 '</div>'+
-								 					'<div class="col-md-12 update">'+
-								 						'<button type="button" class="update-brand">UPDATE</button>'+
-								 					'</div>'+
+									 				'<div class="col-md-6">'+
+								 					'<small> Package Maximum   </small>'+
+								 					 maxPackageStatus +
+								 				'</div>'+
 											 	'</div>'+
 											 '</div>'
 											);
 			});
-			$(".update-brand").on("click", addEvent);
 		}
 	);
 }
 
-function addEvent(e){
-	var eventClass = e.currentTarget.className;
-		if(eventClass == 'update-group'){			
-			description_update_modal(e);
-		}
-		
-		else if(eventClass == 'btn-add-description'){
-			description_add_modal();
-		}
-		
-		else if(eventClass == 'btn-description-save'){
-			var status = descriptionValidation();
-		}
-		
-		else if(e.delegateTarget.id == 'btn-update-description'){
-			updateDescription();
-		}
-		else if(e.delegateTarget.id == 'btn-save-description'){
-			addDescription();
-		}
-			
-}
-
-/*Selecting what theme for the brands*/
 function styleType(brandLabel){
 	
 	var selected_theme = 'theme-HeadCaseDesign';
@@ -145,4 +134,175 @@ function search_array(stringToSearch, listOfString) {
         
     }
     return type;
+}
+
+
+function checkValue(evt)
+{
+   var charCode = (evt.which) ? evt.which : event.keyCode
+   if (charCode > 31 && (charCode < 48 || charCode > 57))
+      return false;
+
+   return true;
+}
+
+function checkBrandLabel(label)
+{
+	var getdata = "check-BrandLabel";	
+	$.get('brandServlet', 
+	{
+		brandLabel : label,
+		data : getdata
+	},	
+		function(response) 
+		{		
+			if(response)
+				{
+					document.getElementById("status-brand_label").innerHTML = " Brand label already exist.";
+					document.getElementById("add-txt-brand_directory").value = "templates_ebay/" + label.toLowerCase();
+				}
+			else
+				{
+				
+					document.getElementById("status-brand_label").innerHTML = "";
+					document.getElementById("add-txt-brand_directory").value = "templates_ebay/" + label.toLowerCase();
+				}	
+		});
+}
+
+function BrandValidation()
+{
+	var brand_name = document.getElementById("add-txt-brand_name").value;
+	var brand_label = document.getElementById("add-txt-brand_label").value;
+	var brand_directory = document.getElementById("add-txt-brand_directory").value;
+	var brand_FPID = document.getElementById("add-txt-brand_FPID").value;
+	var brand_label_status = document.getElementById('status-brand_label').innerHTML;
+	if(brand_name.length < 1)
+		{
+			window.alert("Brand name section should not be empty.");
+			document.getElementById("add-txt-brand_name").focus();
+			return false;
+		}
+	
+	else if(brand_label.length < 1)
+		{
+			window.alert("Brand label section should not be empty.");
+			document.getElementById("add-txt-brand_label").focus();
+			return false;
+		}
+	
+	else if((brand_directory.length < 1) ||(brand_directory == "templates_ebay/"))
+		{
+			window.alert("Brand directory section should not be empty.");
+			document.getElementById("add-txt-brand_directory").focus();
+			return false;
+		}
+	
+	else if(brand_FPID.length < 1)
+		{
+			window.alert("Brand FPID section should not be empty.");
+			document.getElementById("add-txt-brand_FPID").focus();
+			return false;
+		}
+	
+	else if (brand_label_status != "")
+		{
+			window.alert("Please change brand label.");
+			document.getElementById("add-txt-brand_label").select();
+			return false;		
+		}
+	else
+		{
+			return true;
+		}
+}
+
+
+function getBrandID()
+{
+	var getdata = "Get BrandID";	
+	$.get('brandServlet', 
+	{
+		data : getdata
+	},	
+		function(response) 
+		{		
+		console.log(response);
+			if(response)
+				{
+					document.getElementById("add-txt-brand_FPID").value = response;
+				}
+			else
+				{
+				document.getElementById("add-txt-brand_FPID").value = "";
+				}	
+		});
+}
+function addBrandValidation(){
+	var brand_name = document.getElementById("add-txt-brand_name").value;
+	var brand_label = document.getElementById("add-txt-brand_label").value;
+	var brand_directory = document.getElementById("add-txt-brand_directory").value;
+	var brand_FPID = document.getElementById("add-txt-brand_FPID").value;
+	var brand_packaging = 0;
+	var brand_max_packaging = 0;
+		if ($('#add-cbo-packaging').is(":checked"))
+		{
+			brand_packaging = 1;
+		}
+		else
+		if ($('#add-cbo-max_packaging').is(":checked"))
+		{
+			brand_max_packaging = 1;
+		}
+		
+	
+	var status = BrandValidation();
+	if(status){
+		addBrandTable(brand_name,brand_label,brand_directory,brand_FPID,brand_packaging,brand_max_packaging);
+		
+	}
+	
+}
+function addBrandTable(brand_name,brand_label,brand_directory,brand_FPID,brand_packaging,brand_max_packaging){
+	var data = "Add Brand";
+	$.post('brandServlet',
+			{
+				method : data,
+				brand_name : brand_name,
+				brand_label : brand_label,
+				brand_directory : brand_directory,
+				brand_FPID : brand_FPID,
+				brand_packaging : brand_packaging,
+				brand_max_packaging : brand_max_packaging				
+			},	
+				function(response) 
+				{	
+					console.log("If descriptio added" + response);
+					if(response){
+						alert("OMG! may error :(!");
+					}
+					else{
+					
+					alert("Done adding new brand!");
+					$('#add-brand-modal').modal('hide');
+					
+					}
+				
+				
+			});
+}
+
+
+function brand_add_modal(){
+	$('#add-brand-modal').modal({show:true})
+}
+function addEvent(e){
+	var eventClass = e.currentTarget.className;
+	if(eventClass == 'btn-add-brand'){			
+		brand_add_modal(e);
+	}
+	
+	else if(e.delegateTarget.id == 'btn-update-description'){
+		addBrandValidation();
+	}
 }
