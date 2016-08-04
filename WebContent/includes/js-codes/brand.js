@@ -1,24 +1,54 @@
 /**
+ * THIS IS USED FOR THE PAGE OF BRAND.JSP
+ * ############### GUIDELINES IN UPDATING THE SCRIPT ###################
  * 
+ * 	#USED TO "ENTER" WHEN CREATING FUNCTION
+ * 	#USED "8 TABS" FOR THE COMMENT PER ROW
+ * 
+ * ###############         ***  END  ***             ###################
  */
 $(document).ready(function(){
-	getAllBrands(0);
+	/*THIS WILL LOAD ONCE THE BRANDING PAGE IS CLICK*/
+	getBrands();								/*THIS WILL DISPLAY THE LIST OF BRANDS FOR THE COMBO-BOX*/
+	getAllBrands(0);							/*THIS WILL SHOW THE BRAND INFORMATION, BY DEFUALT IT WILL DISPLAY 12 BRANDS*/
 	
-	$("#btn-add-brand").on("click", addEvent);
-	$("#btn-update-description").on("click", addEvent);
-
+	$('#btn-add-brand').click(function(){  		/*THIS WILL SHOW THE MODAL FOR THE ADD*/
+		$('#add-brand-modal').modal({show:true});
 	
-	
-	document.getElementById("add-txt-brand_directory").value = "templates_ebay/";
-	$('#add-txt-brand_label').on('input',function() {		
-		var brand_label = document.getElementById("add-txt-brand_label").value;
-		brand_label = brand_label.toUpperCase();
-		checkBrandLabel(brand_label);
-		document.getElementById("add-txt-brand_label").value = brand_label;				
 	});
 	
+	
+
+	//$("#btn-update-description").on("click", addEvent);
+//	document.getElementById("add-txt-brand_directory").value = "templates_ebay/";
+//	$('#add-txt-brand_label').on('input',function() {		
+//		var brand_label = document.getElementById("add-txt-brand_label").value;
+//		brand_label = brand_label.toUpperCase();
+//		checkBrandLabel(brand_label);
+//		document.getElementById("add-txt-brand_label").value = brand_label;				
+//	});
+	
 });
-function getAllBrands(id){
+
+//function load_cboReady(){
+//	getBrands();
+//	$('#view-cboBrands').change(function(event){
+//		console.log("click");
+//		var brandID = document.getElementById('view-cboBrands').value;
+//			if(brandID == "0"){		
+//				var productTypes = $("#view-cboProductTypes");
+//				productTypes.find('option').remove();		
+//				var select = document.getElementById('view-cboProductTypes');
+//				select.options[select.options.length] = new Option('Product Type', '0');	
+//				document.getElementById("view-cboProductTypes").disabled = true;	
+//				clear("filter-brand-page");
+//			}			
+//		});
+//}
+
+
+function getAllBrands(id){								/*THIS IS FUNCTION IS CREATED BY DISPLAYING THE RECORDS OF THE BRANDS,*/
+														/*USED TO SHOW THE COMPLETE INFORMATION FOR THE BRANDIG*/
 	var getdata = "Get All";
 	$.get('brandServlet',
 		{
@@ -93,13 +123,45 @@ function getAllBrands(id){
 	);
 }
 
-/*function displayBrands(id){
-	console.log(id);
-	var value = getAllBrands(id);
-	console.log(value);
 
-		
-}*/
+function displayBrandInformation(id){ 					/*THIS IS FUNCTION WILL CALLED FOR EVERY CLICK ON THE UPDATE BUTTON FOR THE BRANDING*/
+	var getdata = "Get All";
+	$.get('brandServlet',
+		{
+			data : getdata,
+			brandID : id
+		},
+		function(response) 
+		{
+			$.each(response, function(index, value){
+				var brandID = value.Brand_id;
+				var BrandFPID = null;
+				var brandLabel = value.Brand_Label;
+				var brandName = value.Brand_name;
+				var templateURL = value.Template_directory;
+				var packageStatus = value.Brand_packaging;
+				var maxPackage = value.Brand_max_packaging;
+				var packStatus = "Off";
+				var maxPackageStatus = "Off";
+				if(packageStatus == '1'){
+					packStatus = "true";
+				}
+				
+				if(maxPackage == '1'){
+					maxPackageStatus = "true"; 
+				}
+				
+				console.log(value);
+				
+				$("#update-txt-brand_name").val(brandName);
+				$("#update-txt-brand_label").val(brandLabel);
+				$("#update-txt-brand_directory").val(templateURL);
+				$("#update-txt-brand_FPID").val(brandName);
+				$("#update-cbo-packaging").prop("checked",packStatus );
+				$("#update-cbo-max_packaging").prop("checked",packStatus );
+			});
+		});
+}
 
 function styleType(brandLabel){
 	
@@ -311,21 +373,10 @@ function addBrandTable(brand_name,brand_label,brand_directory,brand_FPID,brand_p
 
 
 function displayBrandInfo(brandID){
-	clear("update-brand-modal");
+	clearHTMLTAGS("update-brand-modal");
+	displayBrandInformation(brandID);
 	
 }
-function addEvent(e){
-	var eventClass = e.currentTarget.className;
-	
-	if(eventClass == 'btn-add-brand'){	
-		getBrandID();
-		$('#add-brand-modal').modal({show:true})
-	}
-	
-	else if(eventClass == 'update-brand'){
-		$('#update-brand-modal').modal();
-		var brandID = e.currentTarget.id
-		displayBrandInfo(brandID);
-		addBrandValidation();
-	}
-}
+
+
+

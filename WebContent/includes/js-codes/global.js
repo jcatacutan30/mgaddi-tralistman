@@ -1,3 +1,7 @@
+
+
+
+
 function getBrands(id)
 {
 	var getdata = "Get Brands";
@@ -14,7 +18,8 @@ function getBrands(id)
 			$.each(response, function(index, value) 
 			{
 				$('<option>').val(index).text(value).appendTo(cboBrands);
-			});	
+			});
+			
 		});		
 }
 
@@ -71,8 +76,10 @@ function getBrandsDescriptionView()
 			var cboBrands = $("#view-cboBrands");
 			$.each(response, function(index, value) 
 			{
-				$('<option>').val(index).text(value).appendTo(cboBrands);
+				$('<option class="brand-list">').val(index).text(value).appendTo(cboBrands);
 			});	
+			$(".brand-list").on("click", addEvent);
+			
 		});		
 }
 
@@ -115,6 +122,7 @@ function getLanguageDescriptionView(brandID,productID){
 		});
 }
 
+
 function clear(type){
 	if(type=='brands'){
 		
@@ -138,6 +146,10 @@ function clear(type){
 		
 	}
 	else if(type == 'brand-view'){
+		document.getElementById("view-brand").innerHTML="";
+	}
+	else if("filter-brand-page"){
+		console.log("in");
 		document.getElementById("view-brand").innerHTML="";
 	}
 	

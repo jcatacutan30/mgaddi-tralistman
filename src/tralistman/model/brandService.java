@@ -110,7 +110,7 @@ public class brandService {
 		conn = DbConnection.PALServerCFXb2b();
 		String limit = "";
 		if(brandID.equals("0")){
-			limit = " LIMIT 10";
+			limit = " LIMIT 12";
 			condition = limit;
 		}
 		else{
@@ -118,7 +118,7 @@ public class brandService {
 		}
 		try 
 		{		
-			query = conn.prepareStatement("SELECT BrandID, NAME, label, TemplateDirectory, BrandFPID, HasPackaging, HasMaxSizePackaging FROM brands"+ condition);
+			query = conn.prepareStatement("SELECT BrandID, NAME, label, TemplateDirectory, BrandFPID, HasPackaging, HasMaxSizePackaging FROM brands "+ condition);
 			System.out.println("check this" + query);
 			rs = query.executeQuery();
 			int i = 0;
