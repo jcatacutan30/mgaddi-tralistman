@@ -316,12 +316,14 @@ function updateDescription()
 		var response = checkDescription(brandID,productID,languageID,descriptionID);
 		if(response)
 		{
-			alert("description already exist.");	
+			updateDescriptionTable(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save);
+			
 		}
 		else
 		{
+			alert("description already exist.");	
 			
-			updateDescriptionTable(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save);
+			
 
 		}
 	}	
@@ -589,13 +591,19 @@ function updateDescriptionTable(descriptionID, brandID, productID, languageID, s
 	},	
 		function(response) 
 		{	
-			alert(response + "DONE UPDATING DESCRIPTION");	
+		if(response){
+			alert("DONE UPDATING DESCRIPTION");	
+			/*var brands =  ("view-cboBrands");
+			var product = ("view-cboProductTypes");
+			var language = ("view-cboLanguages");*/
 		    $('#update-description-modal').modal('hide');
 			location.reload();
+		}
+		else{
+			alert("existing description");
+		}
 
-		    var brands =  ("view-cboBrands");
-			var product = ("view-cboProductTypes");
-			var language = ("view-cboLanguages");
+		    
 			
 			/*getBrands(brands);
 			getProductType(product);

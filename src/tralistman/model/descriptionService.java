@@ -131,7 +131,7 @@ public class descriptionService {
 	
 	public boolean checkDescription(String brandID, String productID, String languageID, String descriptionID,String method) {
 		PreparedStatement query = null;
-		int rs;
+		ResultSet rs;
 		Connection conn = null;
 		String value = null;
 		if(method.equals("Check Description")){
@@ -153,8 +153,8 @@ public class descriptionService {
 				try {
 					query = conn.prepareStatement(value);
 					System.out.println(query);
-					rs = query.executeUpdate();
-					if(rs > 0){
+					rs = query.executeQuery();
+					if(rs.next()){
 						return true;
 					}
 					query.close();
@@ -307,7 +307,7 @@ public class descriptionService {
 
 		if(method.equals("View All Description"))
 		{
-			condition = ("WHERE a.BrandID = '"+ brandID +"' AND a.ProductColorID = '"+ productID +"'"+language);
+			condition = ("WHERE a.BrandID = '"+ brandID +"' AND a.ProductColorID = '"+ productID +"'"+language + " ORDER BY LANGUAGE");
 		}
 		else if(method.equals("View Description"))
 		{

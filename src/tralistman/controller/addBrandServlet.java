@@ -9,7 +9,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
-import tralistman.model.addBrandService;
+import tralistman.model.brandService;
 
 public class addBrandServlet extends HttpServlet{
 
@@ -20,7 +20,7 @@ public class addBrandServlet extends HttpServlet{
 		boolean addBrand;
 		DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 		Date date = new Date();
-		addBrandService method = new addBrandService();
+		brandService method = new brandService();
 		String brand_name = request.getParameter("txt-brand_name");
 		String brand_label = (request.getParameter("txt-brand_label")).toUpperCase();
 		String brand_directory = request.getParameter("txt-brand_directory");
@@ -42,7 +42,7 @@ public class addBrandServlet extends HttpServlet{
 	
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 	{
-		addBrandService methods = new addBrandService();
+		brandService methods = new brandService();
 		String json = null;
 		boolean brandLabel_status;
 		String method = request.getParameter("data");		
