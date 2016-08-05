@@ -1,6 +1,6 @@
 $(document).ready(function(){
 	load_cboReady();
-	
+	viewAllDescription(2,9,0);
 	$("#btn-update-description").on("click", addEvent);
 	$("#btn-add-description").on("click", addEvent);
 	$("#btn-save-description").on("click", addEvent);
@@ -60,6 +60,7 @@ function load_cboReady(){
 		var brandID = document.getElementById("view-cboBrands").value;
 		var productID = document.getElementById("view-cboProductTypes").value;
 		var languageID = document.getElementById("view-cboLanguages").value;
+		
 			if(productID == "0"){
 				var productTypes = $("#view-cboProductTypes");
 				clearLanguageView();

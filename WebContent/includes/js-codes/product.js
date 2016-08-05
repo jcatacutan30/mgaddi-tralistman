@@ -1,4 +1,5 @@
 $(document).ready(function(){
+	getBrandList(brand);
 	getAllProducts();
 	$('#btn-add-products').on('click',function() {											//DISPLAY MODAL	
 		var colors = "add-cbo-color_id";
@@ -18,7 +19,24 @@ $(document).ready(function(){
 	});
 	
 });
-
+function getProductList() 											/*THIS FUNCTION IS TO DISPLAY THE LIST OF BRANDS, USED FOR FILTERING*/
+{
+	var getdata = "Get Product type";
+	$.get('descriptionServlet', 
+	{
+		method : getdata				
+	},
+		function(response){		
+			var cboBrands = $("#view-cboBrands");
+			$.each(response, function(index, value) 
+			{
+				$('<option class="brand-list">').val(index).text(value).appendTo(cboBrands);
+			});	
+			
+			$("#view-cboBrands").on("change", addEvent);
+		});	
+	
+}
 function productValidation(){
 	var product_code = document.getElementById("add-txt-product_code").value;
 	var product_description = document.getElementById("add-txt-product_description").value;

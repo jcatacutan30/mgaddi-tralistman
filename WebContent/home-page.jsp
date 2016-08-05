@@ -24,7 +24,7 @@
                 </ol>
 
                 <!-- Wrapper for slides -->
-                <div class="carousel-inner" style="height: 300px;">
+                <div class="carousel-inner" style="height:110px;;">
                     <div class="item active">
                         <div class="fill" style="background-image:url('includes/images/banner-GOT-KeyArt.jpg');"></div>
                         <div class="carousel-caption">
@@ -54,117 +54,123 @@
                 </a>
             </header>
 
-		
-                <div class="row" style="    margin: 0;">
-                    <div class="col-lg-12">
-                        <h1 class="page-header">
-                            Welcome to Management System
-                        </h1>
+				<div class="row" style="height: 800px;overflow-y: auto;width: 101%;margin-top: 0%;">
+                    
+                    <div class="row" style="margin:0px;padding: 0% 2%;">
+                    	<div class="col-lg-12">
+	                        <h1 class="page-header">
+	                            Welcome to Management System
+	                        </h1>
+	                    </div>
                     </div>
-                    <div class="col-lg-4">
-                        <div class="panel panel-default" style="text-align: center;">
-                            <div class="panel-heading">
-                                <h4>HBO Game of Thrones</h4>
-                            </div>
-                            <div class="panel-body">
-                                <img src="http://www.elcellonline.com/atg/GTKYART/TP-CR-IPH6-2.jpg" width="250px" height="250px">
-                                <a href="#" class="btn btn-default">Display all</a>
-                            </div>
-                        </div>
+                    <div class="row"style="margin:0px;padding:0% 2%;">
+                    	<div class="col-lg-4">
+	                        <div class="panel panel-default" style="text-align: center;">
+	                            <div class="panel-heading">
+	                                <h4>HBO Game of Thrones</h4>
+	                            </div>
+	                            <div class="panel-body">
+	                                <img src="http://www.elcellonline.com/atg/GTKYART/TP-CR-IPH6-2.jpg" width="250px" height="250px">
+	                                <a href="#" class="btn btn-default">Display all</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="col-lg-4">
+	                        <div class="panel panel-default" style="text-align: center;">
+	                            <div class="panel-heading">
+	                                <h4>Photo Doodle</h4>
+	                            </div>
+	                            <div class="panel-body">
+	                                <img src="http://www.elcellonline.com/atg/1DPHTDO/TP-CR-IPH6-2.jpg" width="250px" height="250px">
+	                                <a href="#" class="btn btn-default">Display all</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="col-lg-4">
+	                        <div class="panel panel-default" style="text-align: center;">
+	                            <div class="panel-heading">
+	                                <h4>Song Titles</h4>
+	                            </div>
+	                            <div class="panel-body">
+	                                <img src="http://www.elcellonline.com/atg/ACDCHEL/TP-CR-IPH5-2.jpg" width="250px" height="250px">
+	                                <a href="#" class="btn btn-default">Display all</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="col-lg-4">
+	                        <div class="panel panel-default" style="text-align: center;">
+	                            <div class="panel-heading">
+	                                <h4>Cosmic Swirls</h4>
+	                            </div>
+	                            <div class="panel-body">
+	                                <img src="http://www.elcellonline.com/atg/AGCSWIR/TP-CR-G9300-2.jpg" width="250px" height="250px">
+	                                <a href="#" class="btn btn-default">Display all</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="col-lg-4">
+	                        <div class="panel panel-default" style="text-align: center;">
+	                            <div class="panel-heading">
+	                                <h4>Aztec Animal Faces</h4>
+	                            </div>
+	                            <div class="panel-body">
+	                                <img src="http://www.elcellonline.com/atg/AZAN2/TP-CR-IPADMINI2-2.jpg" width="250px" height="250px">
+	                                <a href="#" class="btn btn-default">Display all</a>
+	                            </div>
+	                        </div>
+	                    </div>
+	                    <div class="col-lg-4">
+	                        <div class="panel panel-default" style="text-align: center;">
+	                            <div class="panel-heading">
+	                                <h4>Bearded Bravado</h4>
+	                            </div>
+	                            <div class="panel-body">
+	                                <img src="http://www.elcellonline.com/atg/BEARD/TP-CR-IPH6-2.jpg" width="250px" height="250px">
+	                                <a href="#" class="btn btn-default">Display all</a>
+	                            </div>
+	                        </div>
+	                    </div>
                     </div>
-                    <div class="col-lg-4">
-                        <div class="panel panel-default" style="text-align: center;">
-                            <div class="panel-heading">
-                                <h4>HBO Game of Thrones</h4>
-                            </div>
-                            <div class="panel-body">
-                                <img src="http://www.elcellonline.com/atg/GTKYART/TP-CR-IPH6-2.jpg" width="250px" height="250px">
-                                <a href="#" class="btn btn-default">Display all</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="panel panel-default" style="text-align: center;">
-                            <div class="panel-heading">
-                                <h4>HBO Game of Thrones</h4>
-                            </div>
-                            <div class="panel-body">
-                                <img src="http://www.elcellonline.com/atg/GTKYART/TP-CR-IPH6-2.jpg" width="250px" height="250px">
-                                <a href="#" class="btn btn-default">Display all</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="panel panel-default" style="text-align: center;">
-                            <div class="panel-heading">
-                                <h4>HBO Game of Thrones</h4>
-                            </div>
-                            <div class="panel-body">
-                                <img src="http://www.elcellonline.com/atg/GTKYART/TP-CR-IPH6-2.jpg" width="250px" height="250px">
-                                <a href="#" class="btn btn-default">Display all</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="panel panel-default" style="text-align: center;">
-                            <div class="panel-heading">
-                                <h4>HBO Game of Thrones</h4>
-                            </div>
-                            <div class="panel-body">
-                                <img src="http://www.elcellonline.com/atg/GTKYART/TP-CR-IPH6-2.jpg" width="250px" height="250px">
-                                <a href="#" class="btn btn-default">Display all</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="panel panel-default" style="text-align: center;">
-                            <div class="panel-heading">
-                                <h4>HBO Game of Thrones</h4>
-                            </div>
-                            <div class="panel-body">
-                                <img src="http://www.elcellonline.com/atg/GTKYART/TP-CR-IPH6-2.jpg" width="250px" height="250px">
-                                <a href="#" class="btn btn-default">Display all</a>
-                            </div>
-                        </div>
-                    </div>
+                    
+                     <div class="row" style="margin:0px;padding:0% 2%;">
+	                    <div class="col-lg-12">
+	                        <h2 class="page-header">Product Types Available</h2>
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-9.png" alt="">
+	
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-3.png" alt="">
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-10.png" alt="">
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-5.png" alt="">
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-6.png" alt="">
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-7.png" alt="">
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-8.png" alt="">
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-4.png" alt="">
+	                    </div>
+	                    <div class="col-md-4 col-sm-6">
+	                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-1.png" alt="">
+	                    </div>
+	                </div>
 
                 </div>
                 <!-- /.row -->
 
                 <!-- Portfolio Section -->
-                <div class="row">
-                    <div class="col-lg-12">
-                        <h2 class="page-header">Product Types Available</h2>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-9.png" alt="">
-
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-3.png" alt="">
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-10.png" alt="">
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-5.png" alt="">
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-6.png" alt="">
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-7.png" alt="">
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-8.png" alt="">
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-4.png" alt="">
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <img class="img-responsive img-portfolio img-hover" src="http://elcellonline.com/listingimages2/templates_ebay/constantimages/casestyles/main-nav-1.png" alt="">
-                    </div>
-                </div>
+               
                 <!-- /.row -->
 
                 <!-- Features Section -->
@@ -217,6 +223,8 @@
 	                </footer>
 
            	 	</div>
+				</div>
+               
 			
                
 
