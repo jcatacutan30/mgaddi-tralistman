@@ -282,8 +282,9 @@ function viewDescriptionModal(descriptionID,subtitleID,languageID)
     		suppliedVal = suppliedVal.replace(/<\/p><p class=note>/g,"</p><p><em>");
     		
 			console.log("asdasd " + value.brandID);
-			brand.selectedIndex = document.getElementById("view-cboBrands").value;
-			productType.selectedIndex = value.productID;
+			$('#cboBrands').val(value.brandID);
+/*			brand.selectedIndex = document.getElementById("view-cboBrands").value;
+*/			productType.selectedIndex = value.productID;
 			language.selectedIndex = value.languageID;
 			subtitle.value = value.subtitle;
 			description.setData(descriptionVal);

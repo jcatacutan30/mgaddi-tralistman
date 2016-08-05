@@ -140,7 +140,7 @@ public class descriptionService {
 											+"WHERE BrandID = "+ brandID + " "
 											+"AND ProductColorID = " + productID + " "
 											+"AND LanguageID = " + languageID + " "
-											+"AND BrandID != "+ descriptionID +"");			
+											+"AND BrandDescriptionID != "+ descriptionID +"");			
 		}
 		else if(method.equals("Add Check Description")){
 			value = ("SELECT BrandDescriptionID "

@@ -25,7 +25,7 @@
 <!--  ###### Modal for Adding new Brand ###### -->
 <div class="modal fade in" id="add-brand-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
 	<div class="modal-dialog">
-		<div class="modal-content">
+		<div class="modal-content" id = "modal-content-brand">
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
 					<h4 class="modal-title">
@@ -59,7 +59,7 @@
 <!-- ###### Modal for Updating the Brand -->
 <div class="modal fade in" id="update-brand-modal" tabindex="-1" role="dialog" aria-labelledby="updateBrandModal" aria-hidden="false" style="display: none;">
 	<div class="modal-dialog">
-		<div class="modal-content">
+		<div class="modal-content" id = "modal-content-brand">
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
 					<h4 class="modal-title">
