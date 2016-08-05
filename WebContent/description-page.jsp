@@ -31,7 +31,7 @@
 					<div id="display-record">						
 					</div>
 					
-<div class="modal fade in" id="add-description-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
+<div class="modal fade in" id="add-description-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;overflow-y:hidden;">
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -41,7 +41,7 @@
 							<span>Add Description</span>
 					</h4>
 			</div>
-			<div class="modal-body">
+			<div class="modal-body" style="height: 80%;overflow-y: auto;">  
 			       <%
 					    CkEditorData ckEditor = new CkEditorData();
 					%>
@@ -99,7 +99,7 @@
 </div>
 				
 <!-- UPDATE DESCRIPTION MODAL     -->
-<div class="modal fade in" id="update-description-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
+<div class="modal fade in" id="update-description-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;overflow-y:hidden;">
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -109,7 +109,7 @@
 							<span>Description Update</span>
 					</h4>
 			</div>
- 			<div class="modal-body">                  
+ 			<div class="modal-body" style="height: 80%;overflow-y: auto;">                  
                      <div id = "descriptionID" ></div>
                         <label>Brands: </label>
                             <select class="form-control"  name = "cboBrands"  id ="cboBrands" autofocus>

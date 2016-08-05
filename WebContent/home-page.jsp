@@ -54,7 +54,7 @@
                 </a>
             </header>
 
-				<div class="row" style="height: 800px;overflow-y: auto;width: 101%;margin-top: 0%;">
+				<div class="row" style="height: 800px;overflow-y: auto;width: 101%;margin-top: 0.5%;">
                     
                     <div class="row" style="margin:0px;padding: 0% 2%;">
                     	<div class="col-lg-12">
