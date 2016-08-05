@@ -4968,7 +4968,7 @@ span.customSelect.changed {
 /* Home Page Carousel */
 
 header.carousel {
-    height: 50%;
+    height: 30%;
 }
 
 header.carousel .item,
@@ -5258,9 +5258,7 @@ p.note {
 #view-brand .brand-body{
 	
 }
-#view-brand .brand-information{
-	
-}
+
 #view-brand .brand-information .brand-feat{
 	 margin-bottom: 3%;
 }
@@ -5379,4 +5377,77 @@ p.note {
     font-size:14px !important; 
     width: 335px;
     
+}
+
+
+#view-product .brand-information{
+	padding-bottom: 4%;
+	border: 2px solid #4183D7;
+	    height: 130px;
+}
+#view-product.brand-header{
+	text-align: center;
+}
+#view-product.brand-body{
+	
+}
+
+#view-product.brand-information .brand-feat{
+	 margin-bottom: 3%;
+}
+#view-product.brand-header h1 ,#view-product.brand-body h2, #view-product.brand-body h3, #view-product.brand-body h4, #view-product.brand-information h5,  #view-product.brand-information h4{
+	margin: 0px 0px;
+}
+
+
+#view-product.brand-information .brand-template .h4{
+	color: blue;
+	margin: 0px 0px;
+}
+/*Default Themme*/
+#view-product .theme-HeadCaseDesign{
+	margin-bottom: 3%;
+	    padding: 0% 2%;
+	
+}
+.theme-HeadCaseDesign .theme-HeadCaseDesign-header{
+	background-color:#4183D7;
+	padding: 5%;
+    color: #fff;
+}
+.brand-package-status, .brand-max-status{
+	color:#fff;
+	margin-left: 5%;
+}
+.theme-HeadCaseDesign .brand-body{
+	border-left: 2px solid #4183D7;
+	border-right: 2px solid #4183D7;
+	padding-bottom: 20%;
+}
+#view-product.theme-HeadCaseDesign .brand-information{
+	margin: 0px;
+    border: 2px solid #4183D7;
+    background-color:#89C4F4;
+}
+#view-product.theme-HeadCaseDesign .brand-information .brand-template{
+    border-top: 2px solid #4183D7;
+    border-bottom: 2px solid #4183D7;
+    margin-bottom: 3%;
+    padding-bottom: 2%;
+}
+#view-product.theme-HeadcaseDesign .brand-information .brand-package{
+	border-bottom: 2px solid #4183D7;
+    padding-bottom: 3%;
+}
+#view-product.theme-HeadcaseDesign .brand-information .update{
+	padding:0;
+}
+#view-product.theme-HeadcaseDesign .brand-information .update button{
+    background-color: #4183D7;
+    border: none;
+    width: inherit;
+    color: #fff;
+}
+#view-product.theme-HeadcaseDesign .brand-information .update button:hover{
+	background-color: #3972bb;
 }

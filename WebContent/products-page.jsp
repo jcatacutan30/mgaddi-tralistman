@@ -6,7 +6,7 @@
 	<div class = "row">
 	   		<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="display: flex;">
 		     	<select class="form-control"  name = "view-cboBrands"  id ="view-cboBrands" autofocus>
-	                 <option value="0">Brands</option>
+	                 <option value="0">Produsct Type</option>
 	            </select>
 	     	</div>
 	     	<div class="col-lg-1 col-md-2 col-sm-12 col-xs-12"  style="display: flex;">
@@ -17,7 +17,9 @@
 	     	
 	     </div>
 	<br>
-	
+	<!--  ###### Display Brand ###### -->
+<div id="view-product" class="branding-style">
+</div>
 	
 	
 <div class="modal fade in" id="add-product-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">

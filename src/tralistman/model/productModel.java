@@ -1,9 +1,9 @@
 package tralistman.model;
 
 public class productModel {
-	public String product_colorID, 	productID, product_code, product_description, colorID, color_code, color_description;
+	public String product_colorID, 	productID, product_code, product_description, colorID, color_code, color_description, has_strawberry_image;
 	
-	public productModel(String product_colorID, String productID, String product_code, String product_description, String colorID, String color_code, String color_description)
+	public productModel(String product_colorID, String productID, String product_code, String product_description, String colorID, String color_code, String color_description,String has_strawberry_image)
 	{
 		this.product_colorID = product_colorID;
 		this.productID = productID;
@@ -12,6 +12,7 @@ public class productModel {
 		this.colorID = colorID;
 		this.color_code = color_code;
 		this.color_description = color_description;
+		this.has_strawberry_image = has_strawberry_image;
 	}	
 
 		public productModel() {
@@ -72,6 +73,11 @@ public class productModel {
 
 	public void setColor_description(String color_description) {
 		this.color_description = color_description;
+	}
+
+	public void setHas_Strawberry(String has_strawberry_image) {
+		this.has_strawberry_image = has_strawberry_image;
+		
 	}
 
 

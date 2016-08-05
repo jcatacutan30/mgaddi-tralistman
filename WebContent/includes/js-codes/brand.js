@@ -13,7 +13,7 @@ $(document).ready(function(){
 	var brand = 'view-cboBrands';
 	console.log(brand);
 	getBrandList(brand);								/*THIS WILL DISPLAY THE LIST OF BRANDS FOR THE COMBO-BOX*/
-	//getAllBrands(0);							/*THIS WILL SHOW THE BRAND INFORMATION, BY DEFUALT IT WILL DISPLAY 12 BRANDS*/
+	getAllBrands(0);							/*THIS WILL SHOW THE BRAND INFORMATION, BY DEFUALT IT WILL DISPLAY 12 BRANDS*/
 	
 	$('#btn-add-brand').click(function(){  		/*THIS WILL SHOW THE MODAL FOR THE ADD*/
 		$('#add-brand-modal').modal({show:true});

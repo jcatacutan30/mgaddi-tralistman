@@ -34,6 +34,12 @@
                             <span>Branding</span>
                         </a>
                     </li>
+                    <li class="sub-menu">
+                        <a class="" href="products-page.jsp">
+                            <i class="icon_document_alt"></i>
+                            <span>Product Type</span>
+                        </a>
+                    </li>
 
 
 

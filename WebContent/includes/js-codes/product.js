@@ -1,5 +1,5 @@
 $(document).ready(function(){
-	getAllProducts()
+	getAllProducts();
 	$('#btn-add-products').on('click',function() {											//DISPLAY MODAL	
 		var colors = "add-cbo-color_id";
 		getAllColors(colors);
@@ -114,7 +114,8 @@ function check_product_code(product_code){
 	
 }
 
-function getAllProducts(){																				//GET ALL PRODUCT TYPES
+function getAllProducts(){	
+	//GET ALL PRODUCT TYPES
 	var getdata = "Get All Products";	
 	$.get('productServlet', 
 	{
@@ -124,13 +125,46 @@ function getAllProducts(){																				//GET ALL PRODUCT TYPES
 		{		
 		$.each(response, function(index, value) 
 				{
-					console.log(value.product_colorID);
-					console.log(value.productID);
-					console.log(value.product_code);
-					console.log(value.product_description);
-					console.log(value.colorID);
-					console.log(value.color_code);
-					console.log(value.color_description);
+					console.log(value);
+					var colorID = value.colorID;
+					var colorCode = value.color_code;
+					var colorName = value.color_description;
+					var productID = value.productID;
+					var productCode = value.product_code;
+					var productColorID = value.product_colorId;
+					var productName = value.product_description;
+					var productLabel = productCode+'-'+colorCode;
+					$("#view-product").append('<div class="col-md-3 theme-HeadCaseDesign">'+
+													'<div class="row brand-information">'+
+														'<div class="row" style="padding: 0px;margin: 0px;border-bottom: 2px solid #4183D7;">'+
+															'<div class="col-md-4" style="margin-bottom: 2%;padding-top: 0px;">'+
+																'<small> Color Code</small>'+
+															 	'<h3 style="margin-top: 0;">'+ colorCode +'</h3>'+
+															'</div>'+
+															'<div class="col-md-8" style="text-align: right;margin-bottom: 2%;">'+
+																'<small> Color Name</small>'+
+																'<h3 style="margin-top: 0;">'+ colorName +'</h3>'+
+															 '</div>'+
+														'</div>'+
+														'<div class="row" style="padding: 0px;margin: 0px;">'+
+														'<div class="col-md-4" style="margin-bottom: 2%;padding-top: 0px;">'+
+																'<small> Product Code</small>'+
+																'<h3 style="margin-top: 0;">'+ productCode +'</h3>'+
+															'</div>'+
+															'<div class="col-md-8" style="text-align: right;margin-bottom: 2%;">'+
+																'<small> Product Name</small>'+
+																'<h5 style="margin-top: 0;">'+ productName +'</h5>'+
+															 '</div>'+
+														'</div>'+
+													'</div>'+
+													
+													'<div class="row brand-header theme-HeadCaseDesign-header ">'+
+												 		'<h1>'+ productLabel +'</h1>'+
+												 		'<small>Brand Label</small>'+
+											 		'</div>'+
+											'</div>'
+											
+											);
 
 				});
 			

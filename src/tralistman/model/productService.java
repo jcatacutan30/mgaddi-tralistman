@@ -139,7 +139,7 @@ public class productService {
 		conn = DbConnection.PALServerCFXb2b();		
 		try 
 		{		
-			query = conn.prepareStatement("SELECT ProductColorID, ColorID, ProductID, ProductCode, ColorCode, ColorDescription, ProductDescription FROM uv_product_colors");
+			query = conn.prepareStatement("SELECT a.ProductColorID, a.ColorID, a.ProductID, a.ProductCode, a.ColorCode, a.ColorDescription, a.ProductDescription, b.HasStrawberryImage FROM uv_product_colors AS `a` INNER JOIN products AS `b` USING(ProductID)");
 			
 			System.out.println("check this" + query);
 			rs = query.executeQuery();
@@ -153,6 +153,7 @@ public class productService {
 				data.setColorID(rs.getString("ColorID"));
 				data.setColor_code(rs.getString("ColorCode"));
 				data.setColor_description(rs.getString("ColorDescription"));
+				data.setHas_Strawberry(rs.getString("HasStrawberryImage"));
 				values.add(i,data);
 				i++;				
 			}
