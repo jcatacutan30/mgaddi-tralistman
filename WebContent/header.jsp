@@ -1,12 +1,12 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-	pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=utf-8"
+	pageEncoding="utf-8"%>
 <%@page import="tralistman.config.CkEditor"%>
 <%@page import="tralistman.model.CkEditorData"%>
 <%@taglib uri="http://ckeditor.com" prefix="ckeditor"%>
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+<meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Centralized Content Listing Management">
     <meta name="author" content="Edwin Abuan && Ma. Edralyn Rose Gaddi">
@@ -55,6 +55,7 @@
     <script src="includes/js/jquery.placeholder.min.js"></script>
     <script src="includes/js/sparklines.js"></script>
     <script src="includes/js/jquery.slimscroll.min.js"></script>
+    
 	<!--  <script src="includes/js-codes/global.js"></script> -->
  
     

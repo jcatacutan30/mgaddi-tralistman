@@ -1,107 +1,93 @@
-$(document).ready(function(){
-	load_cboReady();
-	viewAllDescription(2,9,0);
-	$("#btn-update-description").on("click", addEvent);
-	$("#btn-add-description").on("click", addEvent);
-	$("#btn-save-description").on("click", addEvent);
+/*FUNCTIONS 
+	getAllData
+	filterDescriptionBrands
+	filterDescriptionProducts
+	filterDescriptionLanguages
+FILE: global.js
+*/
 	
-	$("#add-txtFeatures").mouseout(function() {
-		var str = document.getElementById("add-txtFeatures").value;
-		str = str.replace(/(?:\r\n|\r|\n)/g, ';');	
-		str = strDescription(str);
-		document.getElementById("add-txtFeatures").value = str;
-	});	
-	
-	$("#add-txtSubtitle").on('input',function() {
-		var str = document.getElementById("add-txtSubtitle").value;
-		str = strDescription(str);
-		str = str.toUpperCase();
-		document.getElementById("add-txtSubtitle").value = str;
-	});
 
-	$("#txtFeatures").mouseout(function() {
-		var str = document.getElementById("txtFeatures").value;
-		str = str.replace(/(?:\r\n|\r|\n)/g, ';');	
-		str = strDescription(str);
-		document.getElementById("txtFeatures").value = str;
-	});	
-	
-	$("#txtSubtitle").on('input',function() {
-		var str = document.getElementById("txtSubtitle").value;
-		str = strDescription(str);
-		str = str.toUpperCase();
-		document.getElementById("txtSubtitle").value = str;
-	});	
-
+$(document).ready(function() {
+	filterDescriptionBrands();
+	displayDescriptionFilter(9,9,0);
+	$('#view-description-BrandID').on('change',addEvent);												//FILTERING : DROPDOWN BRANDS
+	$('#view-description-ProductID').on('change',addEvent);												//FILTERING : DROPDOWN PRODUCT TYPE
+	$('#view-description-LanguageID').on('change',addEvent);											//FILTERING : DROPDOWN LANGUAGE
+	$("#view-description-add-modal").on("click", addEvent);												//BUTTON THAT DISPLAY -- ADD NEW DESCRIPTION MODAL
+	$("#update-new-description").on("click", addEvent);													//MODAL BUTTON : UPDATE DESCRIPTION
+    $("#add-new-description").on("click", addEvent);													//MODAL BUTTON : ADD NEW DESCRIPTION
 });
 
-function load_cboReady(){
-	getBrandsDescriptionView();
-	$('#view-cboBrands').change(function(event){
-		var brandID = document.getElementById('view-cboBrands').value;
-			if(brandID == "0"){		
-				var productTypes = $("#view-cboProductTypes");
-				productTypes.find('option').remove();		
-				var select = document.getElementById('view-cboProductTypes');
-				select.options[select.options.length] = new Option('Product Type', '0');	
-				document.getElementById("view-cboProductTypes").disabled = true;	
-				clearLanguageView();
-				$('#display-record').html('');
-			}
-			else{
-				document.getElementById("view-cboProductTypes").disabled = false;	
-				getProductTypesDescriptionView(brandID);
-				clearLanguageView();	
-				$('#display-record').html('');
-			}			
-		});
+function addEvent(e) {
+	var eventClass = e.currentTarget.className;
+	var eventId = e.delegateTarget.id;
 	
-	$('#view-cboProductTypes').change(function(event){	
-		var brandID = document.getElementById("view-cboBrands").value;
-		var productID = document.getElementById("view-cboProductTypes").value;
-		var languageID = document.getElementById("view-cboLanguages").value;
-		
-			if(productID == "0"){
-				var productTypes = $("#view-cboProductTypes");
-				clearLanguageView();
-				$('#display-record').html('');
-				
-			}
-			else{
-				var brandID = document.getElementById("view-cboBrands").value; 
-				document.getElementById("view-cboLanguages").disabled = false;
-				getLanguageDescriptionView(brandID,productID);
-				$('#display-record').html('');
-				viewAllDescription(brandID, productID, languageID);
-				
-				
-			}
-	});
-	
-	$('#view-cboLanguages').change(function(event){	
-		var brandID = document.getElementById("view-cboBrands").value;
-		var productID = document.getElementById("view-cboProductTypes").value;
-		var languageID = document.getElementById("view-cboLanguages").value;
-		$('#display-record').html('');
-		viewAllDescription(brandID, productID, languageID);
-	});
+	if (eventId == 'view-description-add-modal') {
+		displayAddDescriptionModal();																	//DISPLAY : ADD DESCRIPTION MODAL
+	} else if (eventClass == 'update-group'){
+		getUpdateDescriptionElem(e);
+	} else if (eventId == 'add-new-description'){			
+		addNewDescription();
+	} else if (eventId == 'update-new-description'){
+		updateDescriptionValidation();
+	}else if ((eventId == 'view-description-BrandID') || (eventId == 'view-description-ProductID') || (eventId == 'view-description-LanguageID')){
+		filterDescription(eventId);																		//DESCRIPTION FILTER : POPULATE DROPDOWN
+	}
 }
 
-function clearLanguageView()
-{
-	var language = $("#view-cboLanguages");
-	language.find('option').remove();		
-	var select = document.getElementById('view-cboLanguages');
-	select.options[select.options.length] = new Option('Language', '0');	
-	document.getElementById("view-cboLanguages").disabled = true;	
-};
-
-function viewAllDescription(brandID, productID, languageID){
-	var getdata = "View All Description";
+/*############################ DESCRIPTION FILTER #############################*/
+/*description page filtering*/
+function filterDescription(eventId, e){
 	
+		if (eventId == "view-description-BrandID"){
+			var brandID = $('#view-description-BrandID').val();
+			if(brandID == "0"){																			//if brandID = 0 : productID && languageID set disabled = true
+				$('#view-description-ProductID')
+					.find('option')
+					.remove()
+					.end()
+					.append('<option value="0"> SELECT - Product Type</option>'
+				);
+				$('#view-description-ProductID').prop('disabled', true);
+				clearLanguage();
+				$('#display-description-filter').html('');
+			}
+			else{																						//if brandID != 0 : productID set disabled = false
+				$('#view-description-ProductID').prop('disabled', false);
+				filterDescriptionProducts(brandID);														//populate all products where brandID =  selected brandID
+				$('#display-description-filter').html('');															
+		}
+		}else if(eventId == "view-description-ProductID"){
+			if(productID == "0"){
+				clearLanguage();
+				$('#display-description-filter').html('');
+
+			} else{
+				var productID = $('#view-description-ProductID').val();
+				var brandID = $('#view-description-BrandID').val();
+				var languageID = $('#view-description-LanguageID').val();
+				$('#view-description-LanguageID').prop('disabled', false);
+				filterDescriptionLanguages(brandID, productID);
+				$('#display-description-filter').html('');
+				displayDescriptionFilter(brandID, productID, languageID);
+			}
+
+		}else if(eventId == "view-description-LanguageID"){
+			var productID = $('#view-description-ProductID').val();
+			var brandID = $('#view-description-BrandID').val();
+			var languageID = $('#view-description-LanguageID').val();
+			$('#display-description-filter').html('');
+			displayDescriptionFilter(brandID, productID, languageID)
+		}	
+}
+
+
+/*FILTERING DISPLAY IN DESCRIPTION PAGE*/
+function displayDescriptionFilter(brandID, productID, languageID){
+	var method = "display-description-filter";	
 	$.get('descriptionServlet', 
 	{		
-		method : getdata,
+		method : method,
 		brandID : brandID,
 		productID: productID,
 		languageID : languageID
@@ -109,147 +95,161 @@ function viewAllDescription(brandID, productID, languageID){
 	function(response) 
 	{	
 		$.each(response, function(index, value) 
-		{
-			var producttype_Code = "H"+value.productType;
-			if(producttype_Code == "HHCCR") producttype_Code= "HC";
-			var description_content = value.description;
-			var feat = value.features;
-			var supplied = value.supplied;
-			var brand = value.brand;
-			if((brand == '') || (brand == ' '))
-				brand = 'HCD';
-			
-			var language = value.language;
-			var bgColor = "";
-			var header_style = "";
-			//console.log(language);
-			if((language == 'English (UK)') ||(language == 'English(UK)')){
-				language = 'UK';
-				bgColor= 'bgColor-UK';
-				header_style ='header-descript-UK';
-			}
+				{
+					var producttype_Code = "H"+value.productType;
+					if(producttype_Code == "HHCCR") producttype_Code= "HC";
+					var description_content = value.description;
+					var feat = value.features;
+					var supplied = value.supplied;
+					var brand = value.brand;
+					if((brand == '') || (brand == ' '))
+						brand = 'HCD';
+					
+					var language = value.language;
+					var bgColor = "";
+					var header_style = "";
+					if((language == 'English (UK)') ||(language == 'English(UK)')){
+						language = 'UK';
+						bgColor= 'bgColor-UK';
+						header_style ='header-descript-UK';
+					}
+						
+					else if((language == 'English (US)') ||(language == 'English(US)')){
+						language = 'US';
+						bgColor= 'bgColor-US';
+					}
+					else if(language == 'French'){
+						language = 'FR';
+						bgColor= 'bgColor-FR';
+					}
+					else if(language == 'German'){
+						language = 'DE';
+						bgColor= 'bgColor-DE';
+					}
+					else if(language == 'Italian'){
+						language = 'IT';
+						bgColor= 'bgColor-IT';
+					}
+					else if(language == 'Spanish'){
+						language = 'ES';
+						bgColor= 'bgColor-ES';
+					}
+					else{
+						language = 'JP';
+						bgColor= 'bgColor-JP';
+					}
+					feat = feat.replace(/;/g,'</li><li>');
+					
+					supplied = supplied.replace(/%0d%0a/g,'');
+					description_content = description_content.replace("</p>%0d%0a %0d%0a<p>", "</p><p>");
+					description_content = description_content.replace(/%0d%0a/g,'');
+					description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
+					description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
+					description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
+					description_content = description_content.replace("</p>%0d%0a", "</p><p>");
+					description_content = description_content.replace("</p>%0d%0a%0d%0a<p>", "</p><p>");
+					description_content = description_content.replace("</p>%0d%0a%0d%0a<p>", "</p><p>");
+					$('#display-description-filter').append('<div class="row description-ID">'+
+													'<div id="'+value.descriptionID+'" class="description-container">'+
+														'<div class="row-eq-height">'+
+															'<div class="col-lg-3 description-information '+bgColor+'">'+
+																'<div class="col-lg-6 descript-product">'+
+																	'<span>'+producttype_Code+'</span>'+
+																'</div>'+
+																'<div class="col-lg-4 descript-brand">'+
+																	'<span>'+brand+'</span>'+
+																'</div>'+
+																'<div class="col-lg-2 descript-language" id = "view-description">'+
+																	'<span>'+language+'</span>'+
+																'</div>'+
+																'<div class="col-lg-12 subtitle-text">'+
+																	'<h3>'+value.subtitle+'</h3>'+
+																'</div>'+
+															'</div>'+
+															'<div class="col-lg-9 description-content">'+
+																'<div class="description-data col-lg-6">'+
+																	'<h5>Description: </h5>'+
+																	description_content+
+																'</div>'+
+																'<div class="col-lg-6 description-feature-supplied-part">'+
+																	'<div class="row feature-supplied-group">'+
+																		'<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 feature-group">'+
+																			'<h5>Features</h5>'+
+																			'<ul style="padding-left: 6%;">'+
+																				'<li>'+feat+'</li>'+
+																			'</ul>'+
+																		'</div>'+
+																		'<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 supplied-group" >'+
+																			'<h5>Supplied</h5>'+
+																			supplied+
+																		'</div>'+
+																	'</div>'+
+																	'<div class="row description-save-update-group">'+
+																		'<div class="col-lg-9 col-md-8 save-group">'+
+																			'<h5>Save:</h5>'+
+																			value.save+
+																		'</div>'+
+																		'<div class="col-lg-3">'+
+																			'<div class="update-group" data-grp="'+value.descriptionID+'" data-toggle="modal" href="#update-description-modal">'+
+																				'<i class="fa fa-pencil fa-3x "></i>'+
+																				'<input type= "text" id = "subtitleID" value = "'+value.subtitleID+'" style="display:none;"/>'+
+																				'<input type= "text" id = "languageID" value = "'+value.languageID+'" style="display:none;"/>'+
+																			'</div'+
+																		'</div>'+
+																	'</div>'+
+																'</div>'+
+															'</div>'+
+														'</div>'+
+													'</div>'+
+												'</div>');
 				
-			else if((language == 'English (US)') ||(language == 'English(US)')){
-				language = 'US';
-				bgColor= 'bgColor-US';
-			}
-			else if(language == 'French'){
-				language = 'FR';
-				bgColor= 'bgColor-FR';
-			}
-			else if(language == 'German'){
-				language = 'DE';
-				bgColor= 'bgColor-DE';
-			}
-			else if(language == 'Italian'){
-				language = 'IT';
-				bgColor= 'bgColor-IT';
-			}
-			else if(language == 'Spanish'){
-				language = 'ES';
-				bgColor= 'bgColor-ES';
-			}
-			else{
-				language = 'JP';
-				bgColor= 'bgColor-JP';
-			}
-			feat = feat.replace(/;/g,'</li><li>');
-			
-			supplied = supplied.replace(/%0d%0a/g,'');
-			description_content = description_content.replace("</p>%0d%0a %0d%0a<p>", "</p><p>");
-			description_content = description_content.replace(/%0d%0a/g,'');
-			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
-			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
-			description_content = description_content.replace("</p>%0d%0a<p>", "</p><p>");
-			description_content = description_content.replace("</p>%0d%0a", "</p><p>");
-			description_content = description_content.replace("</p>%0d%0a%0d%0a<p>", "</p><p>");
-			description_content = description_content.replace("</p>%0d%0a%0d%0a<p>", "</p><p>");
-			$('#display-record').append('<div class="row description-ID">'+
-											'<div id="'+value.descriptionID+'" class="description-container">'+
-												'<div class="row-eq-height">'+
-													'<div class="col-lg-3 description-information '+bgColor+'">'+
-														'<div class="col-lg-6 descript-product">'+
-															'<span>'+producttype_Code+'</span>'+
-														'</div>'+
-														'<div class="col-lg-4 descript-brand">'+
-															'<span>'+brand+'</span>'+
-														'</div>'+
-														'<div class="col-lg-2 descript-language" id = "view-description">'+
-															'<span>'+language+'</span>'+
-														'</div>'+
-														'<div class="col-lg-12 subtitle-text">'+
-															'<h3>'+value.subtitle+'</h3>'+
-														'</div>'+
-													'</div>'+
-													'<div class="col-lg-9 description-content">'+
-														'<div class="description-data col-lg-6">'+
-															'<h5>Description: </h5>'+
-															description_content+
-														'</div>'+
-														'<div class="col-lg-6 description-feature-supplied-part">'+
-															'<div class="row feature-supplied-group">'+
-																'<div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 feature-group">'+
-																	'<h5>Features</h5>'+
-																	'<ul style="padding-left: 6%;">'+
-																		'<li>'+feat+'</li>'+
-																	'</ul>'+
-																'</div>'+
-																'<div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 supplied-group" >'+
-																	'<h5>Supplied</h5>'+
-																	supplied+
-																'</div>'+
-															'</div>'+
-															'<div class="row description-save-update-group">'+
-																'<div class="col-lg-9 col-md-8 save-group">'+
-																	'<h5>Save:</h5>'+
-																	value.save+
-																'</div>'+
-																'<div class="col-lg-3">'+
-																	'<div class="update-group" data-grp="'+value.descriptionID+'" data-toggle="modal" href="#update-description-modal">'+
-																		'<i class="fa fa-pencil fa-3x "></i>'+
-																		'<input type= "text" id = "subtitleID" value = "'+value.subtitleID+'" style="display:none;"/>'+
-																		'<input type= "text" id = "languageID" value = "'+value.languageID+'" style="display:none;"/>'+
-																	'</div'+
-																'</div>'+
-															'</div>'+
-														'</div>'+
-													'</div>'+
-												'</div>'+
-											'</div>'+
-										'</div>');
-		
-			
-		});
-		
-		
-		$(".update-group").on("click", addEvent);
+					
+				});
+				$(".update-group").on("click", addEvent);
 	});
+}/*############################################################################*/
+
+
+/*################# DISPLAY DESCRIPTION MODAL : ADD || UPDATE ################*/
+function displayAddDescriptionModal() {
+	clearAddDescriptionModal();
+	
+	var params = {
+	   	'add-description-BrandID': 'get-all-brands',
+	   	'add-description-ProductID': 'get-all-products',
+	   	'add-description-LanguageID': 'get-all-languages'
+	}   
+	getAllData(params);
+    $('#add-description-modal').modal({
+    	show: true
+    });
+    readyDescription("add-description-Features", "add-description-Subtitle");
 }
 
-function description_update_modal(e){
+
+/*get descriptionID, subtitleID and languageID 
+ 	once update-group button clicked*/
+function getUpdateDescriptionElem(e){
 	var groupID = e.currentTarget.dataset.grp;
 	$("#groupID span").text(groupID);
 	var subtitleID = $("#subtitleID").val();
 	var languageID = $("#languageID").val();
-	viewDescriptionModal(groupID,subtitleID,languageID);
-    
+	readyDescription("update-description-Features", "update-description-Subtitle");
+	displayUpdateDescriptionModal(groupID,subtitleID,languageID);
 }
 
-function viewDescriptionModal(descriptionID,subtitleID,languageID)
-{
-	var brands =  ("cboBrands");
-	var product = ("cboProductTypes");
-	var language = ("cboLanguages");
-	getBrands(brands);
-	getProductType(product);
-	getLanguage(language);
-	
-	var getdata = "View Description";
-    
+function displayUpdateDescriptionModal(descriptionID,subtitleID,languageID){
+	var params = {
+			'update-description-BrandID': 'get-all-brands',
+		   	'update-description-ProductID': 'get-all-products',
+		   	'update-description-LanguageID': 'get-all-languages'
+		} 
+	getAllData(params);
+	var getData = "description-filter-by-language";
     $.get('descriptionServlet', 
     {
         
-        method : getdata,
+        method : getData,
         descriptionID : descriptionID,
         subtitleID : subtitleID,
         languageID : languageID
@@ -257,366 +257,281 @@ function viewDescriptionModal(descriptionID,subtitleID,languageID)
     function(response) 
     {    
         $.each(response, function(index, value) 
-        { 	
-        	var brand = document.getElementById("cboBrands");
-        	var productType = document.getElementById("cboProductTypes");
-        	var language = document.getElementById("cboLanguages");
-        	var subtitle = document.getElementById("txtSubtitle");
-			var description = CKEDITOR.instances.txtDescription;
-			var features = document.getElementById("txtFeatures");
-			var supplied = CKEDITOR.instances.txtSupplied;
-			var save = document.getElementById("txtSave");
-			var descriptionID  = document.getElementById("updateDescriptionID");
-			console.log(value.descriptionID);
-        	var descriptionVal = value.description;
-        	descriptionVal =  descriptionVal.replace(/%0d%0a/g,'');
-        	descriptionVal = descriptionVal.replace(/<\/p> <p><span class=\"emphasize\">/g,"</p><p><strong>");  
-        	descriptionVal = descriptionVal.replace(/<\/p><p><span class=\"emphasize\">/g,"</p><p><strong>");        		
-        	descriptionVal = descriptionVal.replace(/<\/span>/g,"</strong>");
-    		
-        	var suppliedVal = value.supplied;
-        	suppliedVal = suppliedVal.replace(/%0d%0a/g,'');
-        	suppliedVal = suppliedVal.replace("</p><p>","<br>");
-        	suppliedVal = suppliedVal.replace(/<\/p><p class=\"note\">/g,"</p><p><em>");
-    		suppliedVal = suppliedVal.replace(/<\/p><p class=note>/g,"</p><p><em>");
-    		suppliedVal = suppliedVal.replace(/<\/p><p class=note>/g,"</p><p><em>");
-    		
-			console.log("asdasd " + value.brandID);
-			$('#cboBrands').val(value.brandID);
-/*			brand.selectedIndex = document.getElementById("view-cboBrands").value;
-*/			productType.selectedIndex = value.productID;
-			language.selectedIndex = value.languageID;
-			subtitle.value = value.subtitle;
-			description.setData(descriptionVal);
-			features.value = value.features;
-			supplied.setData(suppliedVal);
-			save.value = value.save;  
-			descriptionID.value = value.descriptionID;
-            
+        {  	
+            var description = value.description;
+            description = description.replace(/<\/p>%0d%0a%0d%0a<p><span class=\"emphasize\">/g,"<\/p><p><strong>");  
+            description = description.replace(/<\/span>/g,"<\/strong>");   	
+            description = description.replace(/%0d%0a/g,"");
+            description = description.replace(/<span class=\"emphasize\">/g,"<strong>");
+            description = description.replace(/<\/span>/g,"<\/strong>");
+        	var supplied = value.supplied;
+        	supplied = supplied.replace(/<\/p>%0d%0a<p>/g,'<br \/>');
+        	supplied = supplied.replace("<\/p>%0d%0a%0d%0a<p class=\"note\">","<\/p><p><em>");
+        	supplied = supplied.replace(/%0d%0a/g,"");
+        	$('#update-description-DescriptionID').val(value.descriptionID);
+        	$('#update-description-BrandID').val(value.brandID);
+			$('#update-description-ProductID').val(value.productID);
+			$('#update-description-LanguageID').val(value.languageID);
+			$('#update-description-Subtitle').val(value.subtitle);
+			CKEDITOR.instances['update-description-Description'].setData(description);
+        	$('#update-description-Features').val(value.features);
+        	CKEDITOR.instances['update-description-Supplied'].setData(supplied);
+        	$('#update-description-Save').val(value.save);
+        	$('#update-description-BrandID').focus();
+			
         });
         
     });
-}
+    
 
-function updateDescription()
-{
-	var status = updateDescriptionValidation();
-	
-	var brandID = document.getElementById("cboBrands").value;
-	var productID = document.getElementById("cboProductTypes").value;
-	var languageID = document.getElementById("cboLanguages").value;
-	var subtitle = document.getElementById("txtSubtitle").value;
-	var description = CKEDITOR.instances.txtDescription.getData();
-	var features = document.getElementById("txtFeatures").value;
-	var supplied = CKEDITOR.instances.txtSupplied.getData();
-	var save = document.getElementById("txtSave").value;
-	var descriptionID = document.getElementById("updateDescriptionID").value;
-	console.log(descriptionID);
-	
-	if (status)
-	{
-		var response = checkDescription(brandID,productID,languageID,descriptionID);
-		if(response)
-		{
-			updateDescriptionTable(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save);
-			
-		}
-		else
-		{
-			alert("description already exist.");	
-			
-			
+}/*############################################################################*/
 
-		}
-	}	
-}
-
-function strDescription(str){		
-	str = str.replace(/""/g, '"');
-    str = str.replace(/ \• |^"\• |\•|\"/g,"");
-    str = str.replace(/^"|^ |^[ ]*|"$/gm, "");
-    str = str.replace(/‘|’/g, "'");
-	str = str.replace("–", "-");
-	str = str.replace(/“/g, '"');
-	str = str.replace(/”/g, '"');
-	i = 0, strLength = str.length;
-	str = str.replace(/  /g, " ");
-	return str;
-}
-
-function updateDescriptionValidation(){
-	
-	var brand = document.getElementById("cboBrands").value;
-	var prodType = document.getElementById("cboProductTypes").value;
-	var language = document.getElementById("cboLanguages").value;
-	var subtitle = document.getElementById("txtSubtitle").value;
-	var description = CKEDITOR.instances.txtDescription.getData();
-	var features = document.getElementById("txtFeatures").value;
-	var supplied = CKEDITOR.instances.txtSupplied.getData();
-	var save = document.getElementById("txtSave").value;
-
-	if (brand == "0"){
-		window.alert("Please select brand");
-		document.getElementById("cboBrands").focus();
-		return false;
+/*############################# ADD DESCRIPTION MODAL - VALIDATION #############################*/
+function descriptionValidation(eventID) {
+	var elem_brandID = null;
+	var elem_productID = null;
+	var elem_languageID = null;
+	var elem_subtitle = null;
+	var elem_description = null;
+	var elem_features = null;
+	var elem_supplied = null;
+	var elem_save = null;
+	if (eventID == "add-new-description"){
+		elem_brandID = "add-description-BrandID";
+		elem_productID = "add-description-ProductID";
+		elem_languageID = "add-description-LanguageID";
+		elem_subtitle = "add-description-Subtitle";
+		elem_description = "add-description-Description";
+		elem_features = "add-description-Features";
+		elem_supplied = "add-description-Supplied";
+		elem_save = "add-description-Save";
+	} else if (eventID == "update-new-description"){
+		elem_brandID = "update-description-BrandID";
+		elem_productID = "update-description-ProductID";
+		elem_languageID = "update-description-LanguageID";
+		elem_subtitle = "update-description-Subtitle";
+		elem_description = "update-description-Description";
+		elem_features = "update-description-Features";
+		elem_supplied = "update-description-Supplied";
+		elem_save = "update-description-Save";
 	}
-	else if (prodType == "0"){
-		window.alert("Please select product type.");
-		document.getElementById("cboProductTypes").focus();
-		return false;
-	}
-	else if (language == "0"){
-		window.alert("Please select language.");
-		document.getElementById("cboLanguages").focus();
-		return false;
-	}
-	else if (subtitle.length < 1){
-		window.alert("Subtitle section should not be empty.");
-		document.getElementById("txtSubtitle").focus();
-		return false;
-	}
-	else if (description.length < 1){
-		window.alert("Description section should not be empty.");
-		CKEDITOR.instances.txtDescription.focus();
-		return false;
-	}
-	else if (features.length < 1){
-		window.alert("Features section should not be empty.");
-		features = document.getElementById("txtFeatures").focus();
-		return false;
-	}
-	else if (supplied.length < 1){
-		window.alert("Supplied section should not be empty.");
-		CKEDITOR.instances.txtSupplied.focus();
-		return false;
-	}	
-	else if (save.length < 1){
-		window.alert("Save section should not be empty.");
-		document.getElementById("txtSave").focus();
-		return false;
-	}	
-	else{
-		return true;
-	}	
-}
-function addEvent(e){
-	var eventClass = e.currentTarget.className;
-		if(eventClass == 'update-group'){			
-			description_update_modal(e);
-		}
-		
-		else if(eventClass == 'btn-add-description'){
-			description_add_modal();
-		}
-		
-		else if(eventClass == 'btn-description-save'){
-			var status = descriptionValidation();
-		}
-		
-		else if(e.delegateTarget.id == 'btn-update-description'){
-			updateDescription();
-		}
-		else if(e.delegateTarget.id == 'btn-save-description'){
-			addDescription();
-		}
-			
-}
-/*ADD DESCRIPTION*/
-function description_add_modal(){
-	var brands =  ("add-cboBrands");
-	var product = ("add-cboProductTypes");
-	var language = ("add-cboLanguages");
-	getBrands(brands);
-	getProductType(product);
-	getLanguage(language);
-	$('#add-description-modal').modal({show:true})
-}
-function addDescription(){
-	var status = addDescriptionValidation();
-	var brandID = document.getElementById("add-cboBrands").value;
-	var productID = document.getElementById("add-cboProductTypes").value;
-	var languageID = document.getElementById("add-cboLanguages").value;
-	var subtitle = document.getElementById("add-txtSubtitle").value;
-	var description = CKEDITOR.instances.addtxtDescription.getData();
-	var features = document.getElementById("add-txtFeatures").value;
-	var supplied = CKEDITOR.instances.addtxtSupplied.getData();
-	var save = document.getElementById("add-txtSave").value;
 	
-	if(status){
-		checkDescriptionIDs(brandID,productID,languageID,subtitle,description,features,supplied,save);
-			
-	}	
-}
-
-function addDescriptionTable(brandID,productID,languageID,subtitle,description,features,supplied,save){
-	var data = "Add Description";	
-	$.post('descriptionServlet',
-	{
-		method : data,
-		brandID : brandID,
-		productID : productID,
-		languageID : languageID,
-		subtitle : subtitle,
-		description : description,
-		features : features,
-		supplied : supplied,
-		save : save
-		
-	},	
-		function(response) 
-		{	
-		console.log("If descriptio added" + response);
-		if(response){
-			alert("Done adding Description template!");
-			$('#add-description-modal').modal('hide');
-		}
-		else{
-			alert("OMG! may error :(!");
-			
-		}
-		
-		
-	});
+	var brandID = $('#' + elem_brandID + '').val();
+	var productID = $('#' + elem_productID + '').val();
+	var languageID = $('#' + elem_languageID + '').val();
+	var subtitle = $('#' + elem_subtitle + '').val();
+	var description = CKEDITOR.instances['' + elem_description + ''].getData();
+	var features = $('#' + elem_features + '').val();
+	var supplied = CKEDITOR.instances['' + elem_supplied + ''].getData();
+	var save = $('#' + elem_save + '').val();
+	features = features.replace(/ ; /g, ';');
+	features = features.replace(/; /g, ';');
+	features = features.replace(/ ;/g, ';');
+	console.log(subtitle);
+	console.log(description);
+	console.log(features);
+	console.log(supplied);
+	console.log(save);	
 	
-}
-function checkDescriptionIDs(brandID,productID,languageID,subtitle,description,features,supplied,save){
-	var data = "Add Check Description";
-	$.get('descriptionServlet',
-	{
-		method : data,
-		brandID : brandID,
-		productID : productID,
-		languageID : languageID,
-	},	
-		function(response){
-			if(response){
-				alert("Description already exist.");
-			}
-			else{
-				addDescriptionTable(brandID,productID,languageID,subtitle,description,features,supplied,save)	
-			}						
-		});	
-}
-
-function addDescriptionValidation(){
-	
+	description = format(description);	
+	supplied = format(supplied);	
+	features = format(features);
+	save = format(save);
+	subtitle = format(subtitle);
 	var result;
-	var brand = document.getElementById("add-cboBrands").value;
-	var prodType = document.getElementById("add-cboProductTypes").value;
-	var language = document.getElementById("add-cboLanguages").value;
-	var subtitle = document.getElementById("add-txtSubtitle").value;
-	var description = CKEDITOR.instances.addtxtDescription.getData();
-	var features = document.getElementById("add-txtFeatures").value;
-	var supplied = CKEDITOR.instances.addtxtSupplied.getData();
-	var save = document.getElementById("add-txtSave").value;
-
-	if (brand == "0"){
-		window.alert("Please select brand");
-		document.getElementById("add-cboBrands").focus();
-		return false;
+	if (brandID == "0") {
+		$('#' + elem_brandID + '').focus();
+		result = { status : false, message : 'Please select brand.'	};
+	} else if (productID == "0") {
+		result = { status : false, message : 'Please select product.'};
+		$('#' + elem_productID + '').focus();
+	} else if (languageID == "0") {
+		result = { status : false, message : 'Please select language.'};
+		$('#' + elem_languageID + '').focus();
+	} else if (subtitle.length < 1) {
+		result = { status : false, message : 'Subtitle section should not be empty.'};
+		$('#' + elem_subtitle + '').focus();
+	} else if (description.length < 1) {
+		result = { status : false, message : 'Description section should not be empty.'};
+		CKEDITOR.instances['' + elem_description + ''].focus();
+	} else if (features.length < 1) {
+		result = { status : false, message : 'Features section should not be empty.'};
+		$('#' + elem_features + '').focus();
+	} else if (supplied.length < 1) {
+		result = { status : false, message : 'Supplied section should not be empty.'};
+		CKEDITOR.instances['' + elem_supplied + ''].focus();
+	} else if (save.length < 1) {
+		result = { status : false, message : 'Save section should not be empty.'};
+		$('#' + elem_save + '').focus();
 	}
-	else if (prodType == "0"){
-		window.alert("Please select product type.");
-		document.getElementById("add-cboProductTypes").focus();
-		return false;
-	}
-	else if (language == "0"){
-		window.alert("Please select language.");
-		document.getElementById("add-cboLanguages").focus();
-		return false;
-	}
-	else if (subtitle.length < 1){
-		window.alert("Subtitle section should not be empty.");
-		document.getElementById("add-txtSubtitle").focus();
-		return false;
-	}
-	else if (description.length < 1){
-		window.alert("Description section should not be empty.");
-		CKEDITOR.instances.addtxtDescription.focus();
-		return false;
-	}
-	else if (features.length < 1){
-		window.alert("Features section should not be empty.");
-		features = document.getElementById("add-txtFeatures").focus();
-		return false;
-	}
-	else if (supplied.length < 1){
-		window.alert("Supplied section should not be empty.");
-		CKEDITOR.instances.addtxtSupplied.focus();
-		return false;
-	}	
-	else if (save.length < 1){
-		window.alert("Save section should not be empty.");
-		document.getElementById("add-txtSave").focus();
-		return false;
-	}	
 	else{
-		return true;
-	}	
+		result =  {
+			status : true,
+			values : {
+				method : eventID,
+				brandID : brandID,
+				productID : productID,
+				languageID : languageID,
+				subtitle : subtitle,
+				description : description,
+				features : features,
+				supplied : supplied,
+				save : save
+			}			
+		};
+	}
+		return result;
+}/*############################# /ADD DESCRIPTION MODAL - VALIDATION #############################
+
+/*######################## DESCRIPTION MODAL #########################*/
+function readyDescription(elem_features, elem_subtitle){
+	$('#' + elem_features + '').mouseout(function() {
+		var str = $('#' + elem_features + '').val()
+		str = str.replace(/(?:\r\n|\r|\n)/g, ';');
+		str = str.replace(/;;/g, ';');
+		str = str.replace(/""/g, '"');
+	    str = str.replace(/ \• |^"\• |\•/g,"");
+	    str = str.replace(/^"|^ |^[ ]*|"$/gm, "");
+	    str = str.replace(/‘|’/g, "'");
+	    str = str.replace(/ +(?= )/g,'');
+		str = str.replace(/  /g, " ");
+		str = str.replace("–", "-");
+		$('#' + elem_features + '').val(str);
+	});	
+	
+	$('#' + elem_subtitle + '').on('input',function() {
+		var str = $('#' + elem_subtitle + '').val()
+		str = str.toUpperCase();
+		str = str.replace(/""/g, '"');
+	    str = str.replace(/ \• |^"\• |\•/g,"");
+	    str = str.replace(/^"|^ |^[ ]*|"$/gm, "");
+	    str = str.replace(/‘|’/g, "'");
+	    str = str.replace(/ +(?= )/g,'');
+		str = str.replace(/  /g, " ");
+		str = str.replace("–", "-");
+		$('#' + elem_subtitle + '').val(str);
+	});
+}/*#############################################################################*/
+
+/*########################## ADDING NEW DESCRIPTION ###########################*/
+/*add description to description_template_content table*/
+function addNewDescription(){
+	var params = null;
+	var result = descriptionValidation("add-new-description");
+	if (result.status){
+		params = result.values;	
+		$.post('descriptionServlet',{
+	           method : params.method,
+	           brandID : params.brandID,
+	           productID : params.productID,
+	           languageID : params.languageID,
+	           subtitle : params.subtitle,
+	           description : params.description,
+	           features : params.features,
+	           supplied : params.supplied,
+	           save : params.save
+	       },	       
+	        function(response) {
+	        	if(response){
+	    			alert("Done adding Description template!");
+	    			clearAddDescriptionModal();	    			     			
+	    		}
+	    		else{
+	    			alert("Duplicate entry '" + params.brandID + "-" + params.productID + "-" + params.languageID + "' for key 'unique_description.'");
+	    		}
+	        });
+		
+	} else {
+		alert(result.message);
+	}
+	
+}/*############################################################################*/
+
+/*############################ UPDATE DESCRIPTION #############################*/
+/*add description to description_template_content table*/
+function updateDescriptionValidation(){
+	var params = null;
+	var result = descriptionValidation("update-new-description");
+	var descriptionID = $('#update-description-DescriptionID').val();
+	if (result.status){
+		params = result.values;	
+		checkDescriptionTable(descriptionID, params.method, params.brandID, params.productID, params.languageID, params.subtitle, params.description, params.features, params.supplied, params.save);	
+	} else {
+		alert(result.message);
+	}
 }
 
 
-/*UPDATE DESCRIPTION*/
-function checkDescription(brandID,productID,languageID,descriptionID)
-{
-	var data = "Check Description";
+/*this function will check if you can update the description or not*/
+function checkDescriptionTable(descriptionID, method, brandID, productID, languageID, subtitle, description, features, supplied, save){
+	var getData = "update-description-validation";
 	$.get('descriptionServlet',
 	{
-		method : data,
+		method : getData,
 		brandID : brandID,
 		productID : productID,
 		languageID : languageID,
 		descriptionID : descriptionID
 	},	
 		function(response){
-			return response;					
+			if(response){
+				alert("Description already exists.");
+			} else {
+				updateDescriptionTable(descriptionID, method, brandID, productID, languageID, subtitle, description, features, supplied, save);
+			}
 		});	
 	
 }
 
+/*update description to description_template_content table*/
+function updateDescriptionTable(descriptionID, method, brandID, productID, languageID, subtitle, description, features, supplied, save){
+	$.post('descriptionServlet',{
+		 method : method,
+	     brandID : brandID,
+	     productID : productID,
+	     languageID : languageID,
+	     subtitle : subtitle,
+	     description : description,
+	     features : features,
+	     supplied : supplied,
+	     save : save,
+	     descriptionID : descriptionID
+    },	       
+     function(response) {
+     	if(response){
+ 			alert("Done updating Description template!");
+ 			$('#update-description-modal').modal('hide');
+			//location.reload();    			     			
+ 		}
+ 		/*else{
+ 			alert("Description already exists.");
+ 		}*/
+     });
+}/*############################################################################*/
 
-function updateDescriptionTable(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save){	
-	var data = "Update Description";	
-	$.post('descriptionServlet',
-	{
-		method : data,
-		descriptionID : descriptionID,
-		brandID : brandID,
-		productID : productID,
-		languageID : languageID,
-		subtitle : subtitle,
-		description : description,
-		features : features,
-		supplied : supplied,
-		save : save
-		
-	},	
-		function(response) 
-		{	
-		if(response){
-			alert("DONE UPDATING DESCRIPTION");	
-			/*var brands =  ("view-cboBrands");
-			var product = ("view-cboProductTypes");
-			var language = ("view-cboLanguages");*/
-		    $('#update-description-modal').modal('hide');
-			location.reload();
-		}
-		else{
-			alert("existing description");
-		}
-
-		    
-			
-			/*getBrands(brands);
-			getProductType(product);
-			getLanguage(language);
-			brand = document.getElementById("view-cboBrands");
-			product = document.getElementById("view-cboProductTypes");
-			language = document.getElementById("view-cboLanguages");
-			brand.selectedIndex = brandID;
-			product.selectedIndex = productID;
-			language.selectedIndex = languageID*/
-
-		});	
+/*this function will reset the Add Description modal
+except for Brands, Products and Language*/
+function clearAddDescriptionModal(){
+	$('#add-description-Subtitle').val('');
+	CKEDITOR.instances['add-description-Description'].setData('');
+	$('#add-description-Features').val('');
+	CKEDITOR.instances['add-description-Supplied'].setData('');
+	$('#add-description-Save').val('');
+	$('#add-description-BrandID').focus();	
 }
-/*END UPDATE DESCRIPTION*/
+
+/*this function will disable the filtering for language
+if no brand/product type selected*/
+function clearLanguage(){
+	$('#view-description-LanguageID')
+		.find('option')
+		.remove()
+		.end()
+		.append('<option value="0"> SELECT - Language</option>'
+	);
+	$('#view-description-LanguageID').prop('disabled', true);
+}
+
+
+
+

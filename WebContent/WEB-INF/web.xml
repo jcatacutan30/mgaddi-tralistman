@@ -90,6 +90,24 @@
 		<url-pattern>/productServlet</url-pattern>
 	</servlet-mapping>
 	
+	<servlet>
+		<servlet-name>logoutServlet</servlet-name>
+		<servlet-class>tralistman.controller.logoutServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>logoutServlet</servlet-name>
+		<url-pattern>/logoutServlet</url-pattern>
+	</servlet-mapping>
+	
+		<servlet>
+		<servlet-name>globalServlet</servlet-name>
+		<servlet-class>tralistman.controller.globalServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>globalServlet</servlet-name>
+		<url-pattern>/globalServlet</url-pattern>
+	</servlet-mapping>
+	
 
 
 </web-app>	

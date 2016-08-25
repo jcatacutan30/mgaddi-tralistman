@@ -1,4 +1,4 @@
-package tralistman.model;
+/*package tralistman.model;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,9 +10,9 @@ import tralistman.config.DbConnection;
 
 public class descriptionService { 
 
-	/*public static PreparedStatement query = null;
+	public static PreparedStatement query = null;
 	public static ResultSet rs = null;
-	public static Connection conn = null;*/
+	public static Connection conn = null;
 	
 	public boolean updateDescription(String descriptionID, String brandID, String productID, String languageID, String subtitle, String description, String features, String supplied, String save ) 
 	{
@@ -82,7 +82,7 @@ public class descriptionService {
 		conn = DbConnection.PALServerCFXb2b();
 		
 		try {
-			query = conn.prepareStatement("INSERT INTO Subtitles " + "(BrandID,LanguageID,ProductColorID, Subtitle)"
+			query = conn.prepareStatement("INSERT INTO subtitles " + "(BrandID,LanguageID,ProductColorID, Subtitle)"
 					+ "VALUES('" + BrandID + "','" + LanguageID + "','" + ProductID + "','" + Subtitle + "')");
 			System.out.println(query);
 			rs = query.executeUpdate();
@@ -428,6 +428,14 @@ public class descriptionService {
 		description = decodeTemplate(description);	
 		
 		features = features.replaceAll("'", "''");
+		
+		String last_features = features.substring(features.length() - 1);
+		if (last_features.equals(";")){
+			features = features.substring(0, features.length() - 1);
+		}
+		
+		System.out.println("New Features" + features);
+		
 		features = decodeTemplate(features);
 		supplied = decodeTemplate(supplied);
 		subtitle = decodeTemplate(subtitle);
@@ -498,104 +506,104 @@ public class descriptionService {
 		  data = data.replaceAll("&lt;","<");
 		  data = data.replaceAll("&gt;",">");
 		  data = data.replaceAll("&nbsp;","");
-		  data = data.replaceAll("&iexcl;","¡");
-		  data = data.replaceAll("&cent;","¢");
-		  data = data.replaceAll("&pound;","£");
-		  data = data.replaceAll("&curren;","¤");
-		  data = data.replaceAll("&yen;","¥");
-		  data = data.replaceAll("&brvbar;","¦");
-		  data = data.replaceAll("&sect;","§");
-		  data = data.replaceAll("&uml;","¨");
-		  data = data.replaceAll("&copy;","©");
-		  data = data.replaceAll("&ordf;","ª");
-		  data = data.replaceAll("&laquo;","«");
-		  data = data.replaceAll("&not;","¬");
+		  data = data.replaceAll("&iexcl;","ï¿½");
+		  data = data.replaceAll("&cent;","ï¿½");
+		  data = data.replaceAll("&pound;","ï¿½");
+		  data = data.replaceAll("&curren;","ï¿½");
+		  data = data.replaceAll("&yen;","ï¿½");
+		  data = data.replaceAll("&brvbar;","ï¿½");
+		  data = data.replaceAll("&sect;","ï¿½");
+		  data = data.replaceAll("&uml;","ï¿½");
+		  data = data.replaceAll("&copy;","ï¿½");
+		  data = data.replaceAll("&ordf;","ï¿½");
+		  data = data.replaceAll("&laquo;","ï¿½");
+		  data = data.replaceAll("&not;","ï¿½");
 		  data = data.replaceAll("&shy;","");
-		  data = data.replaceAll("&reg;","®");
-		  data = data.replaceAll("&macr;","¯");
-		  data = data.replaceAll("&deg;","°");
-		  data = data.replaceAll("&plusmn;","±");
-		  data = data.replaceAll("&sup2;","²");
-		  data = data.replaceAll("&sup3;","³");
-		  data = data.replaceAll("&acute;","´");
-		  data = data.replaceAll("&micro;","µ");
-		  data = data.replaceAll("&para;","¶");
-		  data = data.replaceAll("&middot;","·");
-		  data = data.replaceAll("&cedil;","¸");
-		  data = data.replaceAll("&sup1;","¹");
-		  data = data.replaceAll("&ordm;","º");
-		  data = data.replaceAll("&raquo;","»");
-		  data = data.replaceAll("&frac14;","¼");
-		  data = data.replaceAll("&frac12;","½");
-		  data = data.replaceAll("&frac34;","¾");
-		  data = data.replaceAll("&iquest;","¿");
-		  data = data.replaceAll("&times;","×");
-		  data = data.replaceAll("&divide;","÷");
-		  data = data.replaceAll("&Agrave;","À");
-		  data = data.replaceAll("&Aacute;","Á");
-		  data = data.replaceAll("&Acirc;","Â");
-		  data = data.replaceAll("&Atilde;","Ã");
-		  data = data.replaceAll("&Auml;","Ä");
-		  data = data.replaceAll("&Aring;","Å");
-		  data = data.replaceAll("&AElig;","Æ");
-		  data = data.replaceAll("&Ccedil;","Ç");
-		  data = data.replaceAll("&Egrave;","È");
-		  data = data.replaceAll("&Eacute;","É");
-		  data = data.replaceAll("&Ecirc;","Ê");
-		  data = data.replaceAll("&Euml;","Ë");
-		  data = data.replaceAll("&Igrave;","Ì");
-		  data = data.replaceAll("&Iacute;","Í");
-		  data = data.replaceAll("&Icirc;","Î");
-		  data = data.replaceAll("&Iuml;","Ï");
-		  data = data.replaceAll("&ETH;","Ð");
-		  data = data.replaceAll("&Ntilde;","Ñ");
-		  data = data.replaceAll("&Ograve;","Ò");
-		  data = data.replaceAll("&Oacute;","Ó");
-		  data = data.replaceAll("&Ocirc;","Ô");
-		  data = data.replaceAll("&Otilde;","Õ");
-		  data = data.replaceAll("&Ouml;","Ö");
-		  data = data.replaceAll("&Oslash;","Ø");
-		  data = data.replaceAll("&Ugrave;","Ù");
-		  data = data.replaceAll("&Uacute;","Ú");
-		  data = data.replaceAll("&Ucirc;","Û");
-		  data = data.replaceAll("&Uuml;","Ü");
-		  data = data.replaceAll("&Yacute;","Ý");
-		  data = data.replaceAll("&THORN;","Þ");
-		  data = data.replaceAll("&szlig;","ß");
-		  data = data.replaceAll("&agrave;","à");
-		  data = data.replaceAll("&aacute;","á");
-		  data = data.replaceAll("&acirc;","â");
-		  data = data.replaceAll("&atilde;","ã");
-		  data = data.replaceAll("&auml;","ä");
-		  data = data.replaceAll("&aring;","å");
-		  data = data.replaceAll("&aelig;","æ");
-		  data = data.replaceAll("&ccedil;","ç");
-		  data = data.replaceAll("&egrave;","è");
-		  data = data.replaceAll("&eacute;","é");
-		  data = data.replaceAll("&ecirc;","ê");
-		  data = data.replaceAll("&euml;","ë");
-		  data = data.replaceAll("&igrave;","ì");
-		  data = data.replaceAll("&iacute;","í");
-		  data = data.replaceAll("&icirc;","î");
-		  data = data.replaceAll("&iuml;","ï");
-		  data = data.replaceAll("&eth;","ð");
-		  data = data.replaceAll("&ntilde;","ñ");
-		  data = data.replaceAll("&ograve;","ò");
-		  data = data.replaceAll("&oacute;","ó");
-		  data = data.replaceAll("&ocirc;","ô");
-		  data = data.replaceAll("&otilde;","õ");
-		  data = data.replaceAll("&ouml;","ö");
-		  data = data.replaceAll("&oslash;","ø");
-		  data = data.replaceAll("&ugrave;","ù");
-		  data = data.replaceAll("&uacute;","ú");
-		  data = data.replaceAll("&ucirc;","û");
-		  data = data.replaceAll("&uuml;","ü");
-		  data = data.replaceAll("&yacute;","ý");
-		  data = data.replaceAll("&thorn;","þ");
-		  data = data.replaceAll("&yuml;","ÿ");
+		  data = data.replaceAll("&reg;","ï¿½");
+		  data = data.replaceAll("&macr;","ï¿½");
+		  data = data.replaceAll("&deg;","ï¿½");
+		  data = data.replaceAll("&plusmn;","ï¿½");
+		  data = data.replaceAll("&sup2;","ï¿½");
+		  data = data.replaceAll("&sup3;","ï¿½");
+		  data = data.replaceAll("&acute;","ï¿½");
+		  data = data.replaceAll("&micro;","ï¿½");
+		  data = data.replaceAll("&para;","ï¿½");
+		  data = data.replaceAll("&middot;","ï¿½");
+		  data = data.replaceAll("&cedil;","ï¿½");
+		  data = data.replaceAll("&sup1;","ï¿½");
+		  data = data.replaceAll("&ordm;","ï¿½");
+		  data = data.replaceAll("&raquo;","ï¿½");
+		  data = data.replaceAll("&frac14;","ï¿½");
+		  data = data.replaceAll("&frac12;","ï¿½");
+		  data = data.replaceAll("&frac34;","ï¿½");
+		  data = data.replaceAll("&iquest;","ï¿½");
+		  data = data.replaceAll("&times;","ï¿½");
+		  data = data.replaceAll("&divide;","ï¿½");
+		  data = data.replaceAll("&Agrave;","ï¿½");
+		  data = data.replaceAll("&Aacute;","ï¿½");
+		  data = data.replaceAll("&Acirc;","ï¿½");
+		  data = data.replaceAll("&Atilde;","ï¿½");
+		  data = data.replaceAll("&Auml;","ï¿½");
+		  data = data.replaceAll("&Aring;","ï¿½");
+		  data = data.replaceAll("&AElig;","ï¿½");
+		  data = data.replaceAll("&Ccedil;","ï¿½");
+		  data = data.replaceAll("&Egrave;","ï¿½");
+		  data = data.replaceAll("&Eacute;","ï¿½");
+		  data = data.replaceAll("&Ecirc;","ï¿½");
+		  data = data.replaceAll("&Euml;","ï¿½");
+		  data = data.replaceAll("&Igrave;","ï¿½");
+		  data = data.replaceAll("&Iacute;","ï¿½");
+		  data = data.replaceAll("&Icirc;","ï¿½");
+		  data = data.replaceAll("&Iuml;","ï¿½");
+		  data = data.replaceAll("&ETH;","ï¿½");
+		  data = data.replaceAll("&Ntilde;","ï¿½");
+		  data = data.replaceAll("&Ograve;","ï¿½");
+		  data = data.replaceAll("&Oacute;","ï¿½");
+		  data = data.replaceAll("&Ocirc;","ï¿½");
+		  data = data.replaceAll("&Otilde;","ï¿½");
+		  data = data.replaceAll("&Ouml;","ï¿½");
+		  data = data.replaceAll("&Oslash;","ï¿½");
+		  data = data.replaceAll("&Ugrave;","ï¿½");
+		  data = data.replaceAll("&Uacute;","ï¿½");
+		  data = data.replaceAll("&Ucirc;","ï¿½");
+		  data = data.replaceAll("&Uuml;","ï¿½");
+		  data = data.replaceAll("&Yacute;","ï¿½");
+		  data = data.replaceAll("&THORN;","ï¿½");
+		  data = data.replaceAll("&szlig;","ï¿½");
+		  data = data.replaceAll("&agrave;","ï¿½");
+		  data = data.replaceAll("&aacute;","ï¿½");
+		  data = data.replaceAll("&acirc;","ï¿½");
+		  data = data.replaceAll("&atilde;","ï¿½");
+		  data = data.replaceAll("&auml;","ï¿½");
+		  data = data.replaceAll("&aring;","ï¿½");
+		  data = data.replaceAll("&aelig;","ï¿½");
+		  data = data.replaceAll("&ccedil;","ï¿½");
+		  data = data.replaceAll("&egrave;","ï¿½");
+		  data = data.replaceAll("&eacute;","ï¿½");
+		  data = data.replaceAll("&ecirc;","ï¿½");
+		  data = data.replaceAll("&euml;","ï¿½");
+		  data = data.replaceAll("&igrave;","ï¿½");
+		  data = data.replaceAll("&iacute;","ï¿½");
+		  data = data.replaceAll("&icirc;","ï¿½");
+		  data = data.replaceAll("&iuml;","ï¿½");
+		  data = data.replaceAll("&eth;","ï¿½");
+		  data = data.replaceAll("&ntilde;","ï¿½");
+		  data = data.replaceAll("&ograve;","ï¿½");
+		  data = data.replaceAll("&oacute;","ï¿½");
+		  data = data.replaceAll("&ocirc;","ï¿½");
+		  data = data.replaceAll("&otilde;","ï¿½");
+		  data = data.replaceAll("&ouml;","ï¿½");
+		  data = data.replaceAll("&oslash;","ï¿½");
+		  data = data.replaceAll("&ugrave;","ï¿½");
+		  data = data.replaceAll("&uacute;","ï¿½");
+		  data = data.replaceAll("&ucirc;","ï¿½");
+		  data = data.replaceAll("&uuml;","ï¿½");
+		  data = data.replaceAll("&yacute;","ï¿½");
+		  data = data.replaceAll("&thorn;","ï¿½");
+		  data = data.replaceAll("&yuml;","ï¿½");
 
 
 		
 		return data;
 	}
-}
+}*/

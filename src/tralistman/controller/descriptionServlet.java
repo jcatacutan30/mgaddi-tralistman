@@ -2,19 +2,14 @@ package tralistman.controller;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import com.google.gson.Gson;
-
 import tralistman.model.descriptionModel;
-import tralistman.model.descriptionService;
 
 public class descriptionServlet extends HttpServlet {
 	
@@ -23,9 +18,9 @@ public class descriptionServlet extends HttpServlet {
 	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 	{
 		String json = null;
-		response.setContentType("text/html");
+		boolean DescriptionStatus = false;
+		descriptionService methods = new descriptionService();
 		String method = request.getParameter("method");
-		String descriptionID = request.getParameter("descriptionID");
 		String brandID = request.getParameter("brandID");
 		String productID = request.getParameter("productID");
 		String languageID = request.getParameter("languageID");
@@ -34,102 +29,73 @@ public class descriptionServlet extends HttpServlet {
 		String features = request.getParameter("features");
 		String supplied = request.getParameter("supplied");
 		String save = request.getParameter("save");
-		descriptionService methods = new descriptionService();
-		if (method.equals("Update Description"))
-		{
-			boolean updateStatus = methods.formatDescription(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save,method);			
-			 System.out.println(updateStatus);
-             json = new Gson().toJson(updateStatus);                   
-         }	
-		else if (method.equals("Add Description"))
-		{
-			boolean updateStatus = methods.formatDescription(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save,method);			
-			 System.out.println(updateStatus);
-             json = new Gson().toJson(updateStatus);                   
-         }
-	    	response.setContentType("application/json");
-		    response.setCharacterEncoding("UTF-8");
-	        response.getWriter().write(json);
+		String descriptionID = request.getParameter("descriptionID");
+		String last_features = features.substring(features.length() - 1);
+		if (last_features.equals(";")){
+			features = features.substring(0, features.length() - 1);
+		}
+		if (method.equals("add-new-description")){
+			boolean addDescriptionStatus = methods.addDescription(brandID, productID, languageID, subtitle, description, features, supplied, save);
+			boolean addSubtitleStatus = methods.addSubtitle(method, brandID, productID, languageID, subtitle);
+			if((addDescriptionStatus) && (addSubtitleStatus)){
+				DescriptionStatus = true;
+			}
+            json = new Gson().toJson(DescriptionStatus); 
+            
+		} else if (method.equals("update-new-description")){
+			boolean subtitleStatus = false;
+			boolean updateDescriptionStatus = methods.updateDescription(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save);
+			boolean checkSubtitleStatus = methods.checkSubtitle(brandID, productID, languageID);
+			if(checkSubtitleStatus){
+				subtitleStatus = methods.updateSubtitle(brandID, productID, languageID, subtitle);
+			}
+			else{
+				subtitleStatus = methods.addSubtitle(method, brandID, productID, languageID, subtitle);
+			}
+			
+			if((updateDescriptionStatus) && (subtitleStatus)){
+				DescriptionStatus = true;
+			}
+            json = new Gson().toJson(DescriptionStatus); 
+		}
+		response.setContentType("application/json");
+	    response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(json);
 
 	}
 	
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String json = null;
+		descriptionService methods = new descriptionService();
 		String method = request.getParameter("method");
 		String brandID = request.getParameter("brandID");
 		String productID = request.getParameter("productID");
 		String languageID = request.getParameter("languageID");
 		String descriptionID = request.getParameter("descriptionID");
 		String subtitleID = request.getParameter("subtitleID");
-		descriptionService methods = new descriptionService();
-    	if(method.equals("Check Description"))
+
+
+    	if (method.equals("get-description-brands")) {
+    		Map<Integer, String> brands = methods.getDescriptionBrands();
+			json = new Gson().toJson(brands);
+			
+    	} else if (method.equals("get-description-products")) {
+    		Map<Integer, String> products = methods.getDescriptionProducts(brandID);
+			json = new Gson().toJson(products);
+			
+    	} else if(method.equals("get-description-languages")) {
+    		Map<Integer, String> languages = methods.getDescriptionLanguages(brandID, productID);
+			json = new Gson().toJson(languages);
+			
+    	} else if ((method.equals("display-description-filter")) || (method.equals("description-filter-by-language")))
     	{
-    		boolean status = methods.checkDescription(brandID, productID, languageID,descriptionID,method);
-			json = new Gson().toJson(status);
-			System.out.println(json = new Gson().toJson(status));
+    		List<descriptionModel> filterDesriptionValues = new ArrayList<descriptionModel>();
+    		filterDesriptionValues = methods.filterDescription(method, brandID, productID, languageID, descriptionID, subtitleID);
+    		json = new Gson().toJson(filterDesriptionValues);
+    	} else if (method.equals("update-description-validation")){
+    		boolean status = methods.checkDescription(method, brandID, productID, languageID, descriptionID);
+    		json = new Gson().toJson(status);
     	}
-    	
-    	else if(method.equals("View Brands"))
-    	{
-    		Map<Integer,String> view_brands = methods.getBrandsDescriptionView(method);
-			json = new Gson().toJson(view_brands);
-			System.out.println(json = new Gson().toJson(view_brands));
-    	}
-    	
-    	else if(method.equals("View Product type"))
-    	{
-    		Map<Integer,String> view_product_type = methods.getProductTypesDescriptionView(brandID,method);
-			json = new Gson().toJson(view_product_type);
-			System.out.println(json = new Gson().toJson(view_product_type));
-    	}
-    	else if(method.equals("View Language"))
-    	{
-    		Map<Integer,String> view_language = new HashMap<Integer, String>();
-    		view_language = methods.getLanguageDescriptionView(brandID, productID,method);
-			System.out.println(view_language);
-			json = new Gson().toJson(view_language);
-    	}
-    	else if(method.equals("View All Description"))
-    	{
-    		List<descriptionModel> description_values = new ArrayList<descriptionModel>();
-    		description_values = methods.viewAllDescription(brandID, productID, languageID,method,descriptionID,subtitleID);
-			System.out.println(description_values);
-			json = new Gson().toJson(description_values);
-    	}
-    	
-    	else if(method.equals("View Description"))
-    	{
-    		List<descriptionModel> description_values = new ArrayList<descriptionModel>();
-    		description_values = methods.viewAllDescription(brandID, productID, languageID, method,descriptionID,subtitleID);
-			System.out.println(description_values);
-			json = new Gson().toJson(description_values);
-    	}
-    	else if(method.equals("Get Brands"))
-    	{
-    		Map<Integer,String> get_brands = methods.getBrandsDescriptionView(method);
-			json = new Gson().toJson(get_brands);
-			System.out.println(json = new Gson().toJson(get_brands));
-    	}
-    	else if(method.equals("Get Product type"))
-    	{
-    		Map<Integer,String> get_brands = methods.getProductTypesDescriptionView(brandID, method);
-			json = new Gson().toJson(get_brands);
-			System.out.println(json = new Gson().toJson(get_brands));
-    	}
-    	else if(method.equals("Get Language"))
-    	{
-    		Map<Integer,String> get_brands = methods.getLanguageDescriptionView(brandID,productID,method);
-			json = new Gson().toJson(get_brands);
-			System.out.println(json = new Gson().toJson(get_brands));
-    	}
-    	if(method.equals("Add Check Description"))
-    	{
-    		boolean status = methods.checkDescription(brandID, productID, languageID,descriptionID,method);
-			json = new Gson().toJson(status);
-			System.out.println(json = new Gson().toJson(status));
-    	}
-    	
-      
     	response.setContentType("application/json");
 	    response.setCharacterEncoding("UTF-8");
         response.getWriter().write(json);

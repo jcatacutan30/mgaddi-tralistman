@@ -5055,7 +5055,7 @@ header.carousel .fill {
 	cursor: pointer !important;
 }
 
-#display-record{
+#display-description-filter{
     padding: 0px 20px;
     height: 835px;
     overflow-y: auto;
@@ -5190,13 +5190,13 @@ p.note {
 	border-right: 2px solid #6ca6d3;
 	height: 70px;
 }
-.description-save-update-group .update-group{
+.description-save-update-group .view-description-update-modal{
 	padding: 2% 0%;
 	margin-right: 0px;
 	text-align:center;
 	margin-bottom: 0;
 }
-.description-save-update-group .update-group .fa-pencil{
+.description-save-update-group .view-description-update-modal .fa-pencil{
 	color: #6CA6D3;
 	webkit-transition: all 0.3s ease;
     -moz-transition: all 0.3s ease;
@@ -5206,30 +5206,36 @@ p.note {
     display: flex;
 }
 
-.description-save-update-group .update-group .fa-pencil:hover{
+.description-save-update-group .view-description-update-modal .fa-pencil:hover{
 	color: #2e3b46;
 }
 .bgColor-UK{
-	background-color:#446CB3;
+	/* background-color:#446CB3; */
+	background-color:#003366;
 }
 .bgColor-US{
-	background-color:#D64541;
+	/* background-color:#D64541; */
+	background-color:#0060a3;
 }
-.bgColor-DE{
-	
-	background-color:#F9BF3B;
+.bgColor-DE{	
+	/* background-color:#F9BF3B; */
+	background-color:#a4c639;
 }
 .bgColor-IT{
-	background-color:#26A65B;
+	/* background-color:#26A65B; */
+	background-color:#ff80c0;
 }
 .bgColor-FR{
-	background-color:#1F3A93;
+	/* background-color:#1F3A93; */
+	background-color:#8000ff;
 }
 .bgColor-ES{
-	background-color:#F5AB35;
+	/* background-color:#F5AB35; */
+	background-color:#800080;
 }
 .bgColor-JP{
-	background-color:#D24D57;
+	/* background-color:#D24D57; */
+	background-color:#ff8040;
 }
 .header-descript-UK{
 	padding-left: 2%;
