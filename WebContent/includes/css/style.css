@@ -39,7 +39,7 @@ a, a:hover, a:focus {
     outline: 0;
 }
 input:focus, textarea:focus { outline: none; }
-table tr th { color: #688a7e;}
+table tr th { color: #000000;}
 *:focus {outline: none;}
 ::selection {
     background: #688a7e;
@@ -255,24 +255,7 @@ table tr th { color: #688a7e;}
     box-shadow: 0 4px #2bb4e8;
 	float:left;
 }
-/*Modal Content*/
-.modal-content{
-	color: #1F282F;
-    font-family: 'Lato', sans-serif;
-    padding: 0px !important;
-    margin: 0px !important;
-    font-size:14px !important; 
-    
-}
 
-.modal iframe {
-    width: 100%;
-    height: 100%;
-}
-.modal-header .close{
-    font-weight: 300;
-    font-size: 30px;
-}
 
 /*sidebar navigation*/
 
@@ -5145,7 +5128,7 @@ p.note {
 	border-right: 2px solid #6CA6D3;
 	background-color: #fff;
 	padding: 0;
-	color:#2E3B46;
+	color:#000000;
 }
 .description-content .description-data{
 	border-right: 2px solid #6CA6D3;
@@ -5376,18 +5359,6 @@ p.note {
 	
 }
 
-
-#modal-add-product_type{
-	color: #1F282F;
-    font-family: 'Lato', sans-serif;
-    padding: 0px !important;
-    margin: 0px !important;
-    font-size:14px !important; 
-    width: 335px;
-    
-}
-
-
 #view-product .brand-information{
 	padding-bottom: 4%;
 	border: 2px solid #4183D7;
@@ -5460,11 +5431,159 @@ p.note {
 	background-color: #3972bb;
 }
 
+
+
+#add-brand-BrandLabelStatus{
+    color: #ff0000;
+}
+.form-control{
+	color: #000000;
+}
+
+
+/* FOR FILTERING */
+
+.form-search{
+	color: #000000;
+}
+.form-search:-moz-placeholder {
+	color: #999
+}
+
+.form-search::-moz-placeholder {
+	color: #999
+}
+
+.form-search:-ms-input-placeholder {
+	color: #999
+}
+
+.form-search::-webkit-input-placeholder {
+	color: #999
+}
+
+.form-search {
+	display: block;
+	width: 100%;
+	height: 34px;
+	padding: 6px 12px;
+	font-size: 14px;
+	line-height: 1.428571429;
+	color: #555;
+	vertical-align: middle;
+	background-color: #fff;
+	border: 1px solid #ccc;
+	border-radius: 1px;
+	-webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+	-webkit-transition: border-color ease-in-out .15s, box-shadow
+		ease-in-out .15s;
+	transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s
+}
+
+.form-search:focus {
+	border-color: #767676;
+	outline: 0;
+	/* -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px
+		rgba(102, 175, 233, 0.6);
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px
+		rgba(102, 175, 233, 0.6) */
+}
+
+.form-search[disabled], .form-search[readonly], fieldset[disabled] .form-search
+	{
+	cursor: not-allowed;
+	background-color: #eee
+}
+
+textarea.form-search {
+	height: auto
+}
+
+.form-search-select{
+	padding-left: 5px;
+	left: 10px;
+	height: 34px;
+	width: 120px;
+	color: #555;
+	margin-left: -30px;
+	
+	background-color: #fff;
+	border: 1px solid #ccc;
+	border-radius: 1px;
+	-webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+	-webkit-transition: border-color ease-in-out .15s, box-shadow
+		ease-in-out .15s;
+	transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s
+}
+.form-search-select:focus {
+	border-color: #767676;
+	outline: 0;
+}
+
+
+#main-page-header{
+	font-size: 20px;
+	color : #394a59;
+}
+/* end FOR FILTERING */
+
+
+
+/* *******************MODAL FORMAT******************* */
+/* BRAND modal format */
 #modal-content-brand{
-color: #1F282F;
+	color: #1F282F;
     font-family: 'Lato', sans-serif;
     padding: 0px !important;
     margin: 0px !important;
     font-size:14px !important; 
     width: 335px;	
 }
+
+#modal-content-productype{
+	color: #1F282F;
+    font-family: 'Lato', sans-serif;
+    padding: 0px !important;
+    margin: 0px !important;
+    font-size:14px !important; 
+    width: 335px;
+}
+
+#modal-content-brandTitles{
+	color: #1F282F;
+    font-family: 'Lato', sans-serif;
+    padding: 0px !important;
+    margin: 0px !important;
+    font-size:14px !important; 
+    vertical-align: center; 	
+    width: 500px;
+}
+
+/*use for brand && brand_titles*/
+.button-add-modal{
+	margin-left: -340px;
+}
+/* *******************end MODAL FORMAT******************* */
+
+/* *******************TABLE FORMAT******************* */
+.table {
+	width: 100%; 
+	background-color: #fff;
+	font-size: 14px;
+}
+.filter-table{
+  height:90%;
+  width: 90%;
+  position: absolute;
+  overflow-y: auto;
+  padding: 20px;
+  left: 9%;
+ /*  margin-top:10px; */
+}
+.table-header{
+	color: #ffffff;
+	text-align: center;
+}
+/* *******************end TABLE FORMAT******************* */
