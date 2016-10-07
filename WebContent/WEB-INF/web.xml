@@ -25,53 +25,7 @@
 		<servlet-name>descriptionServlet</servlet-name>
 		<url-pattern>/descriptionServlet</url-pattern>
 	</servlet-mapping>
-
-	<servlet>
-		<servlet-name>createDescriptionServlet</servlet-name>
-		<servlet-class>tralistman.controller.createDescriptionServlet</servlet-class>
-	</servlet>
-	<servlet-mapping>
-		<servlet-name>createDescriptionServlet</servlet-name>
-		<url-pattern>/createDescriptionServlet</url-pattern>
-	</servlet-mapping>
-
-	<servlet>
-		<servlet-name>updateDescriptionServlet</servlet-name>
-		<servlet-class>tralistman.controller.updateDescriptionServlet</servlet-class>
-	</servlet>
-	<servlet-mapping>
-		<servlet-name>updateDescriptionServlet</servlet-name>
-		<url-pattern>/updateDescriptionServlet</url-pattern>
-	</servlet-mapping>
-	
-	
-	<servlet>
-		<servlet-name>addBrandServlet</servlet-name>
-		<servlet-class>tralistman.controller.addBrandServlet</servlet-class>
-	</servlet>
-	<servlet-mapping>
-		<servlet-name>addBrandServlet</servlet-name>
-		<url-pattern>/addBrandServlet</url-pattern>
-	</servlet-mapping>
-	
-	<servlet>
-		<servlet-name>addDescriptionServlet</servlet-name>
-		<servlet-class>tralistman.controller.addDescriptionServlet</servlet-class>
-	</servlet>
-	<servlet-mapping>
-		<servlet-name>addDescriptionServlet</servlet-name>
-		<url-pattern>/addDescriptionServlet</url-pattern>
-	</servlet-mapping>
-	
-	<servlet>
-		<servlet-name>viewBrandServlet</servlet-name>
-		<servlet-class>tralistman.controller.viewBrandServlet</servlet-class>
-	</servlet>
-	<servlet-mapping>
-		<servlet-name>viewBrandServlet</servlet-name>
-		<url-pattern>/viewBrandServlet</url-pattern>
-	</servlet-mapping>
-	
+			
 	<servlet>
 		<servlet-name>brandServlet</servlet-name>
 		<servlet-class>tralistman.controller.brandServlet</servlet-class>
@@ -99,13 +53,22 @@
 		<url-pattern>/logoutServlet</url-pattern>
 	</servlet-mapping>
 	
-		<servlet>
+	<servlet>
 		<servlet-name>globalServlet</servlet-name>
 		<servlet-class>tralistman.controller.globalServlet</servlet-class>
 	</servlet>
 	<servlet-mapping>
 		<servlet-name>globalServlet</servlet-name>
 		<url-pattern>/globalServlet</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>brandTitleServlet</servlet-name>
+		<servlet-class>tralistman.controller.brandTitleServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>brandTitleServlet</servlet-name>
+		<url-pattern>/brandTitleServlet</url-pattern>
 	</servlet-mapping>
 	
 

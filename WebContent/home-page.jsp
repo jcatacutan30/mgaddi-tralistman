@@ -9,10 +9,28 @@
             <section class="wrapper" style="padding: 0px 15px; border-bottom: 5px solid #1f282f;background-color: #67A4C1;">
                 <!--overview start-->
                 <div class="row" style="height: 45px; ">
-                    <div class="col-lg-12">
+                    <!-- <div class="col-lg-12"> -->
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">	
                         <h3 class="page-header"><i class="fa fa-laptop"></i> Dashboard</h3>
                     </div>
-
+                         <%
+							String userName = null;
+							Cookie[] cookies = request.getCookies();
+							if(cookies !=null){
+							for(Cookie cookie : cookies){
+								if(cookie.getName().equals("username")) userName = cookie.getValue();
+							}
+							}
+							if(userName == null) response.sendRedirect("index.jsp");
+							%>
+					<div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">							
+						<h3 class="page-header"><i class="fa fa-user"></i>Hi <%=userName %></h3>
+                    </div>     
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">							
+							<form action="logoutServlet" method="post">
+								<input type="submit" value="Logout" >
+							</form>
+                    </div>         
                 </div>
             </section>
             <header id="myCarousel" class="carousel slide">

@@ -63,7 +63,7 @@
                         <label>Description: </label>
                         <br>
                             <textarea name="add-description-Description" id="add-description-Description"></textarea>
-                            <ckeditor:replace replace="add-description-Description" basePath="CKEditor/" config="<%=ckEditor.getCkDescription()%>"></ckeditor:replace>
+                            <ckeditor:replace replace="add-description-Description" basePath="CKEditor/" config="<%=ckEditor.getCkDescription()%>" ></ckeditor:replace>
                             
                         <br>                           
                         <label>Features: </label>
@@ -74,13 +74,12 @@
                         <label>Supplied: </label>                        
                         <br>
                             <textarea name="add-description-Supplied" id="add-description-Supplied"></textarea>
-                            <ckeditor:replace replace="add-description-Supplied" basePath="CKEditor/" config="<%=ckEditor.getCkSupplied()%>" ></ckeditor:replace>
+                            <ckeditor:replace replace="add-description-Supplied" basePath="CKEditor/" config="<%=ckEditor.getCkSupplied()%>"></ckeditor:replace>
                         
                         <br>
                         <label>Save: </label>
                         <br>
                             <input class="form-control" style="height: 30px; width: 700px;" name="add-description-Save" id="add-description-Save">	
-                            	
 				</div>
 				<div class="modal-footer">
 					<button data-dismiss="modal" class="btn btn-default" type="button">Close</button>

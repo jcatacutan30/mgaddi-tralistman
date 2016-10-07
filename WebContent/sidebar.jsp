@@ -23,7 +23,7 @@
                         </ul>
                     </li>
                     <li class="sub-menu">
-                        <a class="" href="description-page.jsp">
+                        <a class="" href="description.jsp">
                             <i class="icon_document_alt"></i>
                             <span>Description</span>
                         </a>
@@ -38,6 +38,12 @@
                         <a class="" href="products-page.jsp">
                             <i class="icon_document_alt"></i>
                             <span>Product Type</span>
+                        </a>
+                    </li>
+                     <li class="sub-menu">
+                        <a class="" href="brand_titles.jsp">
+                            <i class="icon_document_alt"></i>
+                            <span>Brand Titles</span>
                         </a>
                     </li>
 

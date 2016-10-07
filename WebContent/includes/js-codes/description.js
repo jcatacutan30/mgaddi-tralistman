@@ -8,14 +8,26 @@ FILE: global.js
 	
 
 $(document).ready(function() {
+	$('#main-page-header').html('DESCRIPTION PAGE');
 	filterDescriptionBrands();
-	displayDescriptionFilter(9,9,0);
+	displayDescriptionFilter(2,9,0);
 	$('#view-description-BrandID').on('change',addEvent);												//FILTERING : DROPDOWN BRANDS
 	$('#view-description-ProductID').on('change',addEvent);												//FILTERING : DROPDOWN PRODUCT TYPE
 	$('#view-description-LanguageID').on('change',addEvent);											//FILTERING : DROPDOWN LANGUAGE
+	/*$('#add-description-BrandID').on('change',addEvent);												//ADD MODAL : DROPDOWN BRANDS
+	*/$('#add-description-ProductID').on('change',addEvent);												//ADD MODAL : DROPDOWN PRODUCT TYPE
+	$('#add-description-LanguageID').on('change',addEvent);											//ADD MODAL : DROPDOWN LANGUAGE
+	$('#update-description-ProductID').on('change',addEvent);												//UPDATE MODAL : DROPDOWN PRODUCT TYPE
+	$('#update-description-LanguageID').on('change',addEvent);											//UPDATE MODAL : DROPDOWN LANGUAGE
 	$("#view-description-add-modal").on("click", addEvent);												//BUTTON THAT DISPLAY -- ADD NEW DESCRIPTION MODAL
 	$("#update-new-description").on("click", addEvent);													//MODAL BUTTON : UPDATE DESCRIPTION
     $("#add-new-description").on("click", addEvent);													//MODAL BUTTON : ADD NEW DESCRIPTION
+	CKEDITOR.instances['add-description-Description'].on('blur', function() {
+		getAddDescription("add-description");
+     });
+	CKEDITOR.instances['update-description-Description'].on('blur', function() {
+		getAddDescription("update-description");
+     });
 });
 
 function addEvent(e) {
@@ -30,8 +42,13 @@ function addEvent(e) {
 		addNewDescription();
 	} else if (eventId == 'update-new-description'){
 		updateDescriptionValidation();
-	}else if ((eventId == 'view-description-BrandID') || (eventId == 'view-description-ProductID') || (eventId == 'view-description-LanguageID')){
+	} else if ((eventId == 'view-description-BrandID') || (eventId == 'view-description-ProductID') || (eventId == 'view-description-LanguageID')){
 		filterDescription(eventId);																		//DESCRIPTION FILTER : POPULATE DROPDOWN
+	} else if ((eventId == 'add-description-LanguageID') || (eventId == 'add-description-ProductID')){
+		getAddDescription("add-description");
+	}
+	else if ((eventId == 'update-description-LanguageID') || (eventId == 'update-description-ProductID')){
+		getAddDescription("update-description");
 	}
 }
 
@@ -58,6 +75,7 @@ function filterDescription(eventId, e){
 				$('#display-description-filter').html('');															
 		}
 		}else if(eventId == "view-description-ProductID"){
+			var productID = $('#view-description-ProductID').val();
 			if(productID == "0"){
 				clearLanguage();
 				$('#display-description-filter').html('');
@@ -65,9 +83,10 @@ function filterDescription(eventId, e){
 			} else{
 				var productID = $('#view-description-ProductID').val();
 				var brandID = $('#view-description-BrandID').val();
+				clearLanguage();
+				filterDescriptionLanguages(brandID, productID);
 				var languageID = $('#view-description-LanguageID').val();
 				$('#view-description-LanguageID').prop('disabled', false);
-				filterDescriptionLanguages(brandID, productID);
 				$('#display-description-filter').html('');
 				displayDescriptionFilter(brandID, productID, languageID);
 			}
@@ -205,8 +224,21 @@ function displayDescriptionFilter(brandID, productID, languageID){
 				
 					
 				});
+				
 				$(".update-group").on("click", addEvent);
 	});
+}
+
+/*this function will disable the filtering for language
+if no brand/product type selected*/
+function clearLanguage(){
+	$('#view-description-LanguageID')
+		.find('option')
+		.remove()
+		.end()
+		.append('<option value="0"> SELECT - Language</option>'
+	);
+	$('#view-description-LanguageID').prop('disabled', true);
 }/*############################################################################*/
 
 
@@ -238,7 +270,7 @@ function getUpdateDescriptionElem(e){
 	displayUpdateDescriptionModal(groupID,subtitleID,languageID);
 }
 
-function displayUpdateDescriptionModal(descriptionID,subtitleID,languageID){
+function displayUpdateDescriptionModal(descriptionID, subtitleID, languageID){
 	var params = {
 			'update-description-BrandID': 'get-all-brands',
 		   	'update-description-ProductID': 'get-all-products',
@@ -267,23 +299,38 @@ function displayUpdateDescriptionModal(descriptionID,subtitleID,languageID){
         	var supplied = value.supplied;
         	supplied = supplied.replace(/<\/p>%0d%0a<p>/g,'<br \/>');
         	supplied = supplied.replace("<\/p>%0d%0a%0d%0a<p class=\"note\">","<\/p><p><em>");
+        	supplied = supplied.replace("<\/p>%0d%0a<p class=\"note\">","<\/p><p><em>");
         	supplied = supplied.replace(/%0d%0a/g,"");
+        	var subtitle = value.subtitle;
+        	if(subtitle == "Subtitle not available"){
+    			$('#update-description-Subtitle').val('');
+        	} else {
+    			$('#update-description-Subtitle').val(value.subtitle);
+        	}
         	$('#update-description-DescriptionID').val(value.descriptionID);
         	$('#update-description-BrandID').val(value.brandID);
 			$('#update-description-ProductID').val(value.productID);
 			$('#update-description-LanguageID').val(value.languageID);
-			$('#update-description-Subtitle').val(value.subtitle);
 			CKEDITOR.instances['update-description-Description'].setData(description);
         	$('#update-description-Features').val(value.features);
         	CKEDITOR.instances['update-description-Supplied'].setData(supplied);
-        	$('#update-description-Save').val(value.save);
-        	$('#update-description-BrandID').focus();
-			
+        	$('#update-description-Save').val(value.save);			
         });
         
     });
     
 
+}
+
+/*this function will reset the Add Description modal
+except for Brands, Products and Language*/
+function clearAddDescriptionModal(){
+	$('#add-description-Subtitle').val('');
+	CKEDITOR.instances['add-description-Description'].setData('');
+	$('#add-description-Features').val('');
+	CKEDITOR.instances['add-description-Supplied'].setData('');
+	$('#add-description-Save').val('');
+	$('#add-description-BrandID').focus();	
 }/*############################################################################*/
 
 /*############################# ADD DESCRIPTION MODAL - VALIDATION #############################*/
@@ -327,11 +374,6 @@ function descriptionValidation(eventID) {
 	features = features.replace(/ ; /g, ';');
 	features = features.replace(/; /g, ';');
 	features = features.replace(/ ;/g, ';');
-	console.log(subtitle);
-	console.log(description);
-	console.log(features);
-	console.log(supplied);
-	console.log(save);	
 	
 	description = format(description);	
 	supplied = format(supplied);	
@@ -363,6 +405,9 @@ function descriptionValidation(eventID) {
 	} else if (save.length < 1) {
 		result = { status : false, message : 'Save section should not be empty.'};
 		$('#' + elem_save + '').focus();
+	} else if (subtitle.length > 100){
+		result = { status : false, message : 'Please change Subtitle. Maximum number of characters for this field is 100.'};
+		$('#' + elem_subtitle + '').focus();
 	}
 	else{
 		result =  {
@@ -381,10 +426,61 @@ function descriptionValidation(eventID) {
 		};
 	}
 		return result;
-}/*############################# /ADD DESCRIPTION MODAL - VALIDATION #############################
+}
+
+function getAddDescription (param) {
+	console.log(param);
+	var productID = null;
+	var languageID = null;
+	var description = null;
+	var description_value = null;
+	var save = null;
+	var desc = null;
+
+	if (param == "add-description") {
+		productID = $('#add-description-ProductID').val();
+		languageID = $('#add-description-LanguageID').val();
+		description = CKEDITOR.instances['add-description-Description'].getData();
+		save = "add-description-Save";
+		desc = "add-description-Description";
+	} else {
+		productID = $('#update-description-ProductID').val();
+		languageID = $('#update-description-LanguageID').val();
+		description = CKEDITOR.instances['update-description-Description'].getData();
+		console.log(languageID);
+		save = "update-description-Save";
+		desc = "update-description-Description";
+	}	
+	var getData = "get-description-format";
+	$.get('descriptionServlet',
+	{
+		method : getData,
+		productID : productID,
+		languageID : languageID,
+	},	
+		function(response){
+			$.each(response, function(index, value){
+			if (index == "Features") {
+				//$('#add-description-Features').val(value);
+			} else if (index == "Description") {
+				var val= value.split("|");
+				$.each(val, function(index,value) {
+					description = description.replace("<\/p><p>"+value+"","<\/p><p><strong>"+value+"<\/strong>");
+				});
+			} else if (index == "Supplied") {
+				//CKEDITOR.instances['add-description-Supplied'].setData(value);
+			} else if (index == "Save") {
+				$('#'+save+'').val(value);
+			}
+			CKEDITOR.instances[''+desc+''].setData(description);
+		});	
+	});	
+	    
+}
+/*############################# /ADD DESCRIPTION MODAL - VALIDATION #############################
 
 /*######################## DESCRIPTION MODAL #########################*/
-function readyDescription(elem_features, elem_subtitle){
+function readyDescription(elem_features, elem_subtitle){	
 	$('#' + elem_features + '').mouseout(function() {
 		var str = $('#' + elem_features + '').val()
 		str = str.replace(/(?:\r\n|\r|\n)/g, ';');
@@ -396,6 +492,10 @@ function readyDescription(elem_features, elem_subtitle){
 	    str = str.replace(/ +(?= )/g,'');
 		str = str.replace(/  /g, " ");
 		str = str.replace("–", "-");
+		var last_char = str.substring(str.length -1);
+		if(last_char == ";"){
+			str = str.substring(0, str.length -1);
+		}
 		$('#' + elem_features + '').val(str);
 	});	
 	
@@ -410,7 +510,7 @@ function readyDescription(elem_features, elem_subtitle){
 		str = str.replace(/  /g, " ");
 		str = str.replace("–", "-");
 		$('#' + elem_subtitle + '').val(str);
-	});
+	});  
 }/*#############################################################################*/
 
 /*########################## ADDING NEW DESCRIPTION ###########################*/
@@ -434,6 +534,7 @@ function addNewDescription(){
 	        function(response) {
 	        	if(response){
 	    			alert("Done adding Description template!");
+	    			filterDescriptionBrands();
 	    			clearAddDescriptionModal();	    			     			
 	    		}
 	    		else{
@@ -499,39 +600,21 @@ function updateDescriptionTable(descriptionID, method, brandID, productID, langu
     },	       
      function(response) {
      	if(response){
- 			alert("Done updating Description template!");
+ 			alert("Done updating Description template.");
+			$('#display-description-filter').html('');
  			$('#update-description-modal').modal('hide');
-			//location.reload();    			     			
+ 			var brandID = $('#view-description-BrandID').val();
+			var productID = $('#view-description-ProductID').val();
+			var languageID = $('#view-description-LanguageID').val();
+			if ((brandID == "0") && (productID == "0") && (languageID == "0")) {
+				brandID = $('#update-description-BrandID').val();
+				productID = $('#update-description-ProductID').val();
+				languageID = $('#update-description-LanguageID').val();
+			}
+			displayDescriptionFilter(brandID,productID,languageID);
  		}
- 		/*else{
+ 		else{
  			alert("Description already exists.");
- 		}*/
+ 		}
      });
 }/*############################################################################*/
-
-/*this function will reset the Add Description modal
-except for Brands, Products and Language*/
-function clearAddDescriptionModal(){
-	$('#add-description-Subtitle').val('');
-	CKEDITOR.instances['add-description-Description'].setData('');
-	$('#add-description-Features').val('');
-	CKEDITOR.instances['add-description-Supplied'].setData('');
-	$('#add-description-Save').val('');
-	$('#add-description-BrandID').focus();	
-}
-
-/*this function will disable the filtering for language
-if no brand/product type selected*/
-function clearLanguage(){
-	$('#view-description-LanguageID')
-		.find('option')
-		.remove()
-		.end()
-		.append('<option value="0"> SELECT - Language</option>'
-	);
-	$('#view-description-LanguageID').prop('disabled', true);
-}
-
-
-
-

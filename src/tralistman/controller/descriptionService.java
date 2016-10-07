@@ -13,13 +13,70 @@ import tralistman.model.descriptionModel;
 
 public class descriptionService {
 	
+	public boolean checkDescription(String method, String brandID, String productID, String languageID, String descriptionID) {
+		PreparedStatement query = null;
+		ResultSet rs;
+		Connection conn = null;
+		String value = null;
+		if(method.equals("update-description-validation")){
+			value = ("SELECT BrandDescriptionID "
+											+"FROM description_template_content "
+											+"WHERE BrandID = "+ brandID + " "
+											+"AND ProductColorID = " + productID + " "
+											+"AND LanguageID = " + languageID + " "
+											+"AND BrandDescriptionID != "+ descriptionID +"");			
+		}
+		conn = DbConnection.PALServerCFXb2b();
+		try {
+			query = conn.prepareStatement(value);
+			rs = query.executeQuery();
+			if(rs.next()){
+				return true;
+			}
+			query.close();
+			conn.close();					
+
+		} catch (Exception e) {
+			System.out.println(e);
+		}
+	return false;
+
+	}
+	
+	/*check if subtitle is available. if not : ADD SUBTITLE*/
+	public boolean checkSubtitle(String brandID, String productID, String languageID) 
+	{
+		PreparedStatement query = null;
+		ResultSet rs;
+		Connection conn = null;		
+		conn = DbConnection.PALServerCFXb2b();
+		
+		try {
+			query = conn.prepareStatement("SELECT * FROM subtitles"
+											+" WHERE BrandID = '"+ brandID +"' "
+											+"AND ProductColorID = '"+ productID +"' "
+											+"AND LanguageID = '"+ languageID +"'");
+			rs = query.executeQuery();
+			if(rs.next()){
+				return true;
+			}
+			query.close();
+			conn.close();		
+		}
+		catch (Exception e) {
+			System.out.println(e);
+		}
+
+		return false;
+
+	}
+	
 	/*############################ ADD NEW  DESCRIPTION #############################*/
 	public boolean addDescription(String brandID,String productID,String languageID,String subtitle,String description,String features,String supplied,String save) {
 		PreparedStatement query = null;
 		int rs;
 		Connection conn = null;
 		conn = DbConnection.PALServerCFXb2b();
-		
 		
 		try {
 			//PRODUCT TYPE = H11
@@ -35,6 +92,7 @@ public class descriptionService {
 						+ brandID + "','" + productID + "','" + languageID + "','" + description + "','" + features + "','" + supplied + "','" + save + "')");
 			}
 			rs = query.executeUpdate();
+			System.out.println("rs result for adding  " + rs);
 			if(rs > 0){
 				return true;
 			}
@@ -144,64 +202,6 @@ public class descriptionService {
 
 		return false;
 	}
-	
-	public boolean checkDescription(String method, String brandID, String productID, String languageID, String descriptionID) {
-		PreparedStatement query = null;
-		ResultSet rs;
-		Connection conn = null;
-		String value = null;
-		if(method.equals("update-description-validation")){
-			value = ("SELECT BrandDescriptionID "
-											+"FROM description_template_content "
-											+"WHERE BrandID = "+ brandID + " "
-											+"AND ProductColorID = " + productID + " "
-											+"AND LanguageID = " + languageID + " "
-											+"AND BrandDescriptionID != "+ descriptionID +"");			
-		}
-		conn = DbConnection.PALServerCFXb2b();
-		try {
-			query = conn.prepareStatement(value);
-			rs = query.executeQuery();
-			if(rs.next()){
-				return true;
-			}
-			query.close();
-			conn.close();					
-
-		} catch (Exception e) {
-			System.out.println(e);
-		}
-	return false;
-
-	}
-	
-	/*check if subtitle is available. if not : ADD SUBTITLE*/
-	public boolean checkSubtitle(String brandID, String productID, String languageID) 
-	{
-		PreparedStatement query = null;
-		ResultSet rs;
-		Connection conn = null;		
-		conn = DbConnection.PALServerCFXb2b();
-		
-		try {
-			query = conn.prepareStatement("SELECT * FROM subtitles"
-											+" WHERE BrandID = '"+ brandID +"' "
-											+"AND ProductColorID = '"+ productID +"' "
-											+"AND LanguageID = '"+ languageID +"'");
-			rs = query.executeQuery();
-			if(rs.next()){
-				return true;
-			}
-			query.close();
-			conn.close();		
-		}
-		catch (Exception e) {
-			System.out.println(e);
-		}
-
-		return false;
-
-	}
 	/*############################ end UPDATE DESCRIPTION #############################*/
 
 	/*################################ VIEW/FILTER DESCRIPTION ###############################*/
@@ -300,6 +300,29 @@ public class descriptionService {
 		return languages;
 	}
 	
+	public Map<String, String> getDescriptionFormat(String productID, String languageID ) {
+		Map<String, String> values = new HashMap<String, String>();
+		Connection conn = DbConnection.localPALServerCFXb2b();
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;		
+		try {
+			pstmt = conn.prepareStatement("SELECT Description,Features,Supplied,Save FROM description_format WHERE ProductColorID = '"+ productID +"' AND LanguageID = '"+ languageID +"'");
+			rs = pstmt.executeQuery();
+			while (rs.next()) {
+				values.put("Description", rs.getString("Description"));
+				values.put("Features", rs.getString("Features"));
+				values.put("Supplied", rs.getString("Supplied"));
+				values.put("Save", rs.getString("Save"));
+			}
+			rs.close();
+			pstmt.close();
+			conn.close();	
+		}
+		catch (Exception e) {
+			System.out.println(e);
+		}		
+		return values;
+	}
 	public List<descriptionModel> filterDescription (String method, String brandID, String productID, String languageID, String descriptionID, String subtitleID) {
 		ResultSet rs_viewDescription = null;
 		PreparedStatement query_description = null;
@@ -312,7 +335,7 @@ public class descriptionService {
 		}
 
 		if(method.equals("display-description-filter")) {
-			condition = ("WHERE a.BrandID = '"+ brandID +"' AND a.ProductColorID = '"+ productID +"'"+language + " ORDER BY LANGUAGE");
+			condition = ("WHERE a.BrandID = '"+ brandID +"' AND a.ProductColorID = '"+ productID +"'"+language + " ORDER BY LanguageID");
 		}
 		else if(method.equals("description-filter-by-language")) {
 			condition = ("WHERE a.BrandDescriptionID = '"+ descriptionID +"'");

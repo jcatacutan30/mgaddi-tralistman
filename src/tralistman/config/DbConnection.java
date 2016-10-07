@@ -72,7 +72,10 @@ public class DbConnection {
 	public static Connection PALServerCFXb2b() 
 	{
 		conn = null;
-		ConnectionURL = "jdbc:mysql://192.168.24.82/cfxb2b_db";
+		//ConnectionURL = "jdbc:mysql://192.168.24.82/cfxb2b_db";
+		ConnectionURL = "jdbc:mysql://192.168.20.58/cfxb2b_db?useUnicode=true&characterEncoding=utf-8";
+		
+
 		driver = "com.mysql.jdbc.Driver";
 		
 		try 
@@ -80,7 +83,8 @@ public class DbConnection {
 			Class.forName(driver).newInstance();
 			conn = DriverManager.getConnection(ConnectionURL, "elcell", "elcell123$%^");
 
-		} 
+
+		} 	
 		catch (Exception e) 
 		{
 			System.out.println(e);
@@ -89,6 +93,27 @@ public class DbConnection {
 		
 	}
 	
+	public static Connection localPALServerCFXb2b() 
+	{
+		conn = null;
+		ConnectionURL = "jdbc:mysql://192.168.24.82/cfxb2b_db";
+		//ConnectionURL = "jdbc:mysql://192.168.20.58/cfxb2b_db";
+
+		driver = "com.mysql.jdbc.Driver";
+		
+		try 
+		{
+			Class.forName(driver).newInstance();
+			conn = DriverManager.getConnection(ConnectionURL, "elcell", "elcell123$%^");
+
+		} 	
+		catch (Exception e) 
+		{
+			System.out.println(e);
+		} 
+		return conn;
+		
+	}
 	public static void closeDB(Connection conn, PreparedStatement query, ResultSet rs)
 	{
 			if (conn != null) 

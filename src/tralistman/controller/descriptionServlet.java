@@ -36,12 +36,13 @@ public class descriptionServlet extends HttpServlet {
 		}
 		if (method.equals("add-new-description")){
 			boolean addDescriptionStatus = methods.addDescription(brandID, productID, languageID, subtitle, description, features, supplied, save);
-			boolean addSubtitleStatus = methods.addSubtitle(method, brandID, productID, languageID, subtitle);
-			if((addDescriptionStatus) && (addSubtitleStatus)){
+			if (addDescriptionStatus){
 				DescriptionStatus = true;
 			}
-            json = new Gson().toJson(DescriptionStatus); 
-            
+			/*boolean addSubtitleStatus = methods.addSubtitle(method, brandID, productID, languageID, subtitle);
+			if((addDescriptionStatus) && (addSubtitleStatus)){
+				DescriptionStatus = true;
+			}   */    
 		} else if (method.equals("update-new-description")){
 			boolean subtitleStatus = false;
 			boolean updateDescriptionStatus = methods.updateDescription(descriptionID, brandID, productID, languageID, subtitle, description, features, supplied, save);
@@ -56,8 +57,8 @@ public class descriptionServlet extends HttpServlet {
 			if((updateDescriptionStatus) && (subtitleStatus)){
 				DescriptionStatus = true;
 			}
-            json = new Gson().toJson(DescriptionStatus); 
 		}
+		json = new Gson().toJson(DescriptionStatus); 
 		response.setContentType("application/json");
 	    response.setCharacterEncoding("UTF-8");
         response.getWriter().write(json);
@@ -95,6 +96,10 @@ public class descriptionServlet extends HttpServlet {
     	} else if (method.equals("update-description-validation")){
     		boolean status = methods.checkDescription(method, brandID, productID, languageID, descriptionID);
     		json = new Gson().toJson(status);
+    	}
+    	else if (method.equals("get-description-format")){
+    		Map<String, String> descriptionFormat = methods.getDescriptionFormat(productID,languageID);
+    		json = new Gson().toJson(descriptionFormat);
     	}
     	response.setContentType("application/json");
 	    response.setCharacterEncoding("UTF-8");
