@@ -2,7 +2,7 @@ package tralistman.model;
 
 public class loginModel {
 	private String username, password,	usertype;
-	int userid = 0;
+	private int userid;
 	
 	public loginModel()
 	{}
@@ -36,8 +36,8 @@ public class loginModel {
 	public int getUserid() {
 		return userid;
 	}
-	public void setUserid(int userid) {
-		this.userid = userid;
+	public void setUserid(int userid2) {
+		this.userid = userid2;
 	}
 	
 

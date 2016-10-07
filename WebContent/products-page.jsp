@@ -24,7 +24,7 @@
 	
 <div class="modal fade in" id="add-product-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" style="display: none;">
 	<div class="modal-dialog">
-		<div class="modal-content" id = "modal-add-product_type">
+		<div class="modal-content" id = "modal-content-productype">
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
 					<h4 class="modal-title">

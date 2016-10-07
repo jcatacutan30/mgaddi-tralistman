@@ -8,7 +8,6 @@
 
     <meta name="description" content="Centralized Content Listing Management">
     <meta name="author" content="Edwin Abuan && Ma. Edralyn Rose Gaddi">
-
     <!--<link href="../includes/css/normalize.css" rel="stylesheet">-->
     <link href="includes/css/bootstrap.min.css" rel="stylesheet">
     <link href="includes/css/bootstrap-theme.css" rel="stylesheet">
@@ -16,22 +15,17 @@
     <!-- Custom styles -->
     <link href="includes/css/style.css" rel="stylesheet">
     <link href="includes/css/style-responsive.css" rel="stylesheet" />
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 -->
-    <!--[if lt IE 9]>
-        <script src="../includes/js/html5shiv.js"></script>
-        <script src="../includes/js/respond.min.js"></script>
-    <![endif]-->
+    <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
     <title>Tralistman</title>
 <title>Insert title here</title>
 </head>
 <body  class="login-img3-body">
 
-		<div class="container">
-		<div id="login">
+<div class="container">
+	<div id="login">
 		<div id="con">
 			<div id="loginPage">
-				<form method="post" action="loginServlet"  class="login-form">
-				
+				<form class="login-form" method = "post" action = "loginServlet">				
 					<div class="login-wrap">
 		                <h1 class="login-logo-text">TRALISTMAN</h1>
 		                <p>Centralized Content Listing Management</p>
@@ -43,17 +37,13 @@
 		                    <span class="input-group-addon"><i class="icon_key_alt"></i></span>
 		                    <input type="password" class="form-control" id="txt-password" name="txt-password" required="required"  placeholder=" Password">
 		                </div>
-		                <button type="submit" id="button-login"	name="loginout" class="btn btn-primary btn-lg btn-block btn-primary-style"><i class="fa fa-sign-in"></i> Login</button>
-		            </div>
-					
+		                <button type="submit" id="btn-login" name="btn-login" class="btn btn-primary btn-lg btn-block btn-primary-style"><i class="fa fa-sign-in"></i> Login</button>
+		            </div>					
 				</form>
 			</div>
-			
-			
-		</div>
-			
 		</div>
 	</div>
+</div>
 	
 	
 </body>	

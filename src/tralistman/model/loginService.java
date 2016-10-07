@@ -8,74 +8,7 @@ import java.sql.ResultSet;
 
 import tralistman.config.DbConnection;
 
-public class loginService {
-
-		public static PreparedStatement query = null;
-		public static ResultSet rs = null;	
-		public static Connection conn = null;
-		
-		public int validateUserAccount(String username, String password)
-		{
-			int userid = 0;
-			query = null;
-			rs = null;
-			conn = DbConnection.repreaderCon();
-			try {
-				query = conn.prepareStatement(
-						"SELECT f_user_profile_id " + "FROM t_user_profile " + "WHERE f_username = '"+username+"' and f_password =('"+password+"')");
-	/*			query.setString(1, username);
-				query.setString(2, password);*/
-				System.out.println(query);
-				rs = query.executeQuery();
-				// status = rs.next();
-				while (rs.next()) {
-					userid = rs.getInt("f_user_profile_id");
-				}
-
-			}
-
-			catch (Exception e) {
-				System.out.println(e);
-			}
-
-			finally {
-				DbConnection.closeDB(conn, query, rs);
-			}
-
-			return userid;
-		}
-		
-		public String getUserType(int userid)
-		{
-			String UserType = null;
-			query = null;
-			rs = null;
-			conn = DbConnection.PALServerEbayRevision();
-			try {
-				query = conn.prepareStatement("SELECT b.`user_type`  " + "FROM user_names a " + "INNER JOIN user_type b "
-						+ "USING(User_typeID) " + "WHERE userID =" + userid);
-
-				System.out.println(query);
-				rs = query.executeQuery();
-				// status = rs.next();
-				while (rs.next()) {
-					UserType = rs.getString("user_type");
-				}
-			} catch (Exception e) {
-				System.out.println(e);
-			}
-
-			finally {
-				DbConnection.closeDB(conn, query, rs);
-			}
-
-			if (UserType == null) {
-				UserType = "Invalid User!";
-			}
-
-			return UserType;
-		}
-		
+public class loginService {	
 		
 		public String decodePassword(String password) {
 			if (!password.isEmpty()) {
@@ -101,5 +34,31 @@ public class loginService {
 
 		}
 		
+		public int validateUser(String username, String password)
+		{
+			ResultSet rs;
+			Connection conn = null;		
+			conn = DbConnection.repreaderCon();
+			PreparedStatement query = null;
+			int userID = 0;
+			try {
+				query = conn.prepareStatement("SELECT f_user_profile_id FROM t_user_profile "
+												+ "WHERE f_username = '"+username+"' "
+												+ "AND f_password ='"+password+"'");
+				System.out.println(query);
+					rs = query.executeQuery();
+					if (rs.next()) {	
+						userID = rs.getInt("f_user_profile_id");
+					}
+					rs.close();
+					query.close();
+					conn.close();	
+			}
+			catch (Exception e) {
+				System.out.println(e);
+			}		
+		
+			return userID;
+		}		
 
-	}
+}
