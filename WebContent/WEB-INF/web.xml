@@ -71,6 +71,15 @@
 		<url-pattern>/brandTitleServlet</url-pattern>
 	</servlet-mapping>
 	
+	<servlet>
+		<servlet-name>LineupTitleServlet</servlet-name>
+		<servlet-class>tralistman.controller.LineupTitleServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>LineupTitleServlet</servlet-name>
+		<url-pattern>/LineupTitleServlet</url-pattern>
+	</servlet-mapping>
+	
 
 
 </web-app>	

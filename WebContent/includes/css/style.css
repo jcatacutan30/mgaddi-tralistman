@@ -5561,6 +5561,16 @@ textarea.form-search {
     width: 500px;
 }
 
+#modal-content-lineupTitles{
+	color: #1F282F;
+    font-family: 'Lato', sans-serif;
+    padding: 0px !important;
+    margin: 0px !important;
+    font-size:14px !important; 
+    vertical-align: center; 	
+    width: 300px;
+}
+
 /*use for brand && brand_titles*/
 .button-add-modal{
 	margin-left: -340px;

@@ -306,7 +306,7 @@ public class descriptionService {
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;		
 		try {
-			pstmt = conn.prepareStatement("SELECT Description,Features,Supplied,Save FROM description_format WHERE ProductColorID = '"+ productID +"' AND LanguageID = '"+ languageID +"'");
+			pstmt = conn.prepareStatement("SELECT Description,Features,Supplied,Save FROM cfxb2b_db.description_format WHERE ProductColorID = '"+ productID +"' AND LanguageID = '"+ languageID +"'");
 			rs = pstmt.executeQuery();
 			while (rs.next()) {
 				values.put("Description", rs.getString("Description"));

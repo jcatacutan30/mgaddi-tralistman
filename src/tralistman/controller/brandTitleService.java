@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import tralistman.config.DbConnection;
-import tralistman.model.brandModel;
 import tralistman.model.brandTitleModel;
 
 public class brandTitleService {

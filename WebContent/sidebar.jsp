@@ -35,9 +35,9 @@
                         </a>
                     </li>
                     <li class="sub-menu">
-                        <a class="" href="products-page.jsp">
+                        <a class="" href="lineup_titles.jsp">
                             <i class="icon_document_alt"></i>
-                            <span>Product Type</span>
+                            <span>Lineup Titles</span>
                         </a>
                     </li>
                      <li class="sub-menu">
